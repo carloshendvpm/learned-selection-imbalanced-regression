@@ -1,0 +1,161 @@
+{
+  "version": "v5.0",
+  "code_sha256": "b90a52385266bc8ee354e61ad61fa44f2e73873f5d2950e01b5aa9e26f6ef586",
+  "config": {
+    "penalties": [
+      0.01,
+      0.1,
+      1.0
+    ],
+    "alphas": [
+      0.5,
+      1.0
+    ],
+    "correction_prior": 0.1,
+    "distance_decimals": 12,
+    "query_chunk": 64,
+    "max_iter": 300
+  },
+  "source_v4_code_sha256": "02d69f726e4642216f156a2312f3a6be690eea7b293e81bf0a5dcde480a8f8fa",
+  "source_archive_sha256": "4024b8000d58e4da5c24c44ee63201f0125d637cb76c097e34ff059f7dc1dee6",
+  "methods": [
+    "rf_full",
+    "rf_relevance_full",
+    "rf_ro_full",
+    "rf_wercs_full",
+    "pool_mean",
+    "single_best_val",
+    "static_sera_raw",
+    "static_guarded",
+    "dynamic_v4_1",
+    "dynamic_full_stable",
+    "dynamic_correction"
+  ],
+  "primary_candidate": "dynamic_correction",
+  "primary_reference": "static_sera_raw",
+  "primary_metric": "sera_scaled",
+  "scope": "Exploratory follow-up on the same previously examined 30 datasets, seed 101. Not independent confirmation.",
+  "cached_bases": "No new RF fits. Reuse V4.1 P, honest double-exclusion historical banks, final OOF bank, splits and relevance. Baseline predictions are identical.",
+  "neighbors": "Finite numeric predictors; centered population standardization using math.fsum. Squared distances accumulated feature by feature without BLAS, rounded to 12 decimals; ties ordered by original source row ID. Quantized distances also determine proximity weights.",
+  "full_gate_control": "V4.1 36-parameter gate refitted with stable neighbors, same train/validation split, loss, penalties, alpha grid and RF/static alternatives. Legacy V4.1 predictions remain a separate method.",
+  "correction_gate": "Four parameters (intercept + three features), logistic gate with prior 0.1. Prediction f_static + alpha*g(z)*(f_WERCS-f_static); same three penalties and two alphas as full gate. RF/static alternatives identical.",
+  "training_anchor": "For each meta-query fold q, static weights fitted on historical bank H excluding q and labels y_H only. Query static anchor uses those weights and held-out expert predictions. Historical gain features compare RF to WERCS, not an in-sample fitted static residual.",
+  "correction_features": [
+    "historical_rf_to_wercs_gain",
+    "historical_gain_spread",
+    "query_wercs_static_disagreement"
+  ],
+  "ablation_scope": "Correction changes the gate parameterization, three features and cross-fitted training anchor jointly. It does not isolate parameter count from feature design.",
+  "historical_gain": "phi_H(y_h)*[(P_RF-y_h)^2-(P_WERCS-y_h)^2]/scale_H^2; proximity mean and standard deviation. Third feature is abs(P_WERCS-query_static_anchor)/scale_H. No true query target or true query relevance enters features.",
+  "selection": "Same V4.1 selection subset A and 20% group-held-out V. Gates fitted on A; parameters/alpha selected on V only. No new inner CV in this ablation, to isolate the gate.",
+  "final_anchor": "Static weights fitted on V4.1 A OOF predictions are kept for validation/test, as in the static control. Cross-fitted training anchors differ; this distribution shift is explicit.",
+  "relevance": "Same exploratory PCHIP, same selection-fit evaluation relevance as V4.1; not IRon equivalence. Feature relevance fitted only on each history.",
+  "loss": "Same SERA-only objective plus L2. No additional global-error constraint in this ablation; global MAE/RMSE and rare MAE are reported.",
+  "future_changes_not_in_this_round": [
+    "Repeated inner CV",
+    "New expert families",
+    "Global-error constraints",
+    "IRon reference relevance"
+  ],
+  "practical_screen": {
+    "wins_vs_static_raw": 18,
+    "median_sera_gain_vs_static_pct": 2.0,
+    "median_rare_mae_degradation_max_pct": 0.0,
+    "median_sera_gain_vs_rf_positive": true,
+    "note": "Exploratory practical threshold, distinct from Holm significance; stronger static reference than V4.1."
+  },
+  "analysis_sha256": "d57d1657a6c895b270e7a988faf9dc3627e0bb6b6bbfeea1d41d80283d662cea",
+  "comparisons": [
+    [
+      "dynamic_correction",
+      "static_sera_raw"
+    ],
+    [
+      "dynamic_correction",
+      "dynamic_full_stable"
+    ],
+    [
+      "dynamic_correction",
+      "rf_full"
+    ],
+    [
+      "dynamic_correction",
+      "pool_mean"
+    ],
+    [
+      "dynamic_correction",
+      "single_best_val"
+    ],
+    [
+      "dynamic_full_stable",
+      "static_sera_raw"
+    ],
+    [
+      "dynamic_full_stable",
+      "dynamic_v4_1"
+    ],
+    [
+      "static_sera_raw",
+      "pool_mean"
+    ]
+  ],
+  "registered_utc": "2026-11-22T02:36:41.367636+00:00",
+  "datasets": [
+    "a1",
+    "a2",
+    "a3",
+    "a7",
+    "abalone",
+    "acceleration",
+    "airfoild",
+    "analcatdata_apnea3",
+    "available_power",
+    "boston",
+    "california",
+    "cocomo_numeric",
+    "compactiv",
+    "concreteStrength",
+    "cpu_small",
+    "debutanizer",
+    "forestFires",
+    "fuel_consumption_country",
+    "heat",
+    "kdd_coil_1",
+    "lungcancer_shedden",
+    "maximal_torque",
+    "meta",
+    "mortgage",
+    "pdgfr",
+    "sensory",
+    "space_ga",
+    "treasury",
+    "triazines",
+    "wine_quality"
+  ],
+  "pilot_datasets": [
+    "a1",
+    "acceleration",
+    "california",
+    "forestFires",
+    "maximal_torque",
+    "pdgfr",
+    "sensory",
+    "wine_quality"
+  ],
+  "pilot_max_folds": 1,
+  "pilot_purpose": "Integrity/cost verification only; no test metric used for tuning.",
+  "source_archive_verified_sha256": "4024b8000d58e4da5c24c44ee63201f0125d637cb76c097e34ff059f7dc1dee6",
+  "registered_before_colab_utc": "2026-11-22T02:38:35.979919+00:00",
+  "functional_verification": {
+    "functional_folds": 8,
+    "evaluations": 88,
+    "audit_passed": true,
+    "new_rf_fits": 0,
+    "seconds": 11.082656124985078,
+    "code_sha256": "b90a52385266bc8ee354e61ad61fa44f2e73873f5d2950e01b5aa9e26f6ef586",
+    "analysis_sha256": "d57d1657a6c895b270e7a988faf9dc3627e0bb6b6bbfeea1d41d80283d662cea",
+    "test_scores_used_for_tuning": false
+  },
+  "tests_passed": 40,
+  "colab_account": "[conta removida]"
+}

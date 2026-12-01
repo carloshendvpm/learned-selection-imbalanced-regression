@@ -1,0 +1,11 @@
+{
+  "code_sha256": "22e1157432ed60a9e0de8958b4d77205df0343259f5af309581bbdcf4fbf6f75",
+  "analysis_sha256": "0a357268cdb42cf44a8aaad5300b15a5351f2a535079371e276dc49dde5d2ef7",
+  "tests_passed": 29,
+  "functional_folds": 8,
+  "evaluations": 80,
+  "functional_audit_passed": true,
+  "test_scores_used_for_tuning": false,
+  "pilot_rf_trees": 5,
+  "production_rf_trees": 100
+}

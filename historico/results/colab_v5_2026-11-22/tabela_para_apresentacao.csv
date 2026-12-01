@@ -1,0 +1,6 @@
+unit,method,baseline,n_units,wins,ties,losses,median_sera_gain_pct,median_rare_mae_degradation_pct,median_global_mae_degradation_pct,wilcoxon_p,holm_p_all_16
+dataset,dynamic_correction,static_sera_raw,30,14,2,14,0.0,0.0,0.0,0.9455354646923676,1.0
+dataset,dynamic_correction,dynamic_full_stable,30,13,0,17,-0.2423972803151877,0.3673011774548138,0.5626802617761262,0.7921590935438871,1.0
+dataset,dynamic_correction,rf_full,30,21,0,9,7.621375631697575,-9.960128117915191,6.651628366464063,0.0472590494900941,0.756144791841507
+dataset,dynamic_correction,pool_mean,30,12,0,18,-1.29997404989356,-0.6844594896053218,4.755299787206714,0.7000329215079546,1.0
+dataset,dynamic_correction,single_best_val,30,14,0,16,-0.0240483626940658,0.3948770111061683,-1.596961272232861,0.7000329215079546,1.0

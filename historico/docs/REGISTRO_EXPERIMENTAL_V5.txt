@@ -1,0 +1,292 @@
+REGISTRO EXPERIMENTAL — META-DES INSPIRADO PARA REGRESSÃO DESBALANCEADA
+Versão do estudo: V5.0. Data de preparação: 21/11/2026 (America/Recife).
+
+1. PERGUNTA E MOTIVAÇÃO
+
+Pergunta: uma correção dinâmica de baixa complexidade consegue melhorar uma
+combinação estática forte, mantendo os mesmos especialistas em regressão desbalanceada?
+Hipótese: um gate de quatro parâmetros pode estimar quando aumentar a participação
+de um especialista WERCS, com menor liberdade de ajuste que o gate anterior.
+É hipótese exploratória; não há promessa de ganho ou de novidade genérica.
+
+A V4.1 terminou com 30 bases, 150 folds, 1.500 avaliações, uma semente e zero falhas.
+Dinâmico vs RF: 23/30 vitórias, ganho mediano SERA 7,88%, redução MAE raro 10,79%,
+mas aumento MAE geral 5,60%. Contra estático com opção RF: 22/30, ganho 1,16%.
+Contra estático sem opção RF: 16/30, ganho descritivo posterior 0,25%.
+Nenhuma das 16 comparações predefinidas passou Holm. A triagem de 2% não foi atingida.
+Hardness histórica não mostrou vantagem clara (15/30 vs variante simples).
+
+Esses achados motivam uma meta-tarefa mais restrita. Não autorizam concluir que
+a seleção dinâmica já superou combinações estáticas fortes.
+
+2. O QUE FOI PRESERVADO
+
+Fontes fixas das 30 bases do repositório JusciAvelino/imbalancedRegression;
+primeira coluna como alvo; Airfoil canônico UCI, com auditoria de proveniência.
+Grupos de preditores numericamente idênticos ficam juntos em todas as divisões.
+Mesmos cinco folds externos, semente 101 e divisão interna A/V (80%/20% dos grupos).
+Mesmos quatro especialistas RF de 100 árvores: original, ponderado, RO, WERCS.
+Mesmas predições externas, OOF e bancos históricos de dupla exclusão da V4.1.
+Mesmos pesos estáticos globais aprendidos em A e mesma relevância para avaliação.
+Não será treinada nenhuma nova RF nesta rodada: somente gates e pesos âncora internos.
+
+A base congelada foi treinada anteriormente. Zero novos ajustes de RF não significa
+que o método dispensa treinar especialistas numa aplicação nova. Custo total de
+treinamento e custo incremental desta reanálise são grandezas diferentes.
+
+3. CORREÇÃO DINÂMICA
+
+f(x) = f_estatico(x) + alpha * g(z(x)) * [f_WERCS(x) - f_estatico(x)]
+g(z) = sigmoid(logit(0,1) + b + beta^T z)
+alpha pertence a {0,5; 1}. A alternativa estática é avaliada explicitamente.
+São quatro parâmetros aprendidos: intercepto e três coeficientes.
+Penalidades L2: {0,01; 0,1; 1}; padronização no meta-treino, clipping em [-5,5].
+Perda: SERA normalizada pelo risco da âncora no meta-treino, mais L2.
+Relevância degenerada usa o fallback MSE normalizado registrado na V4.1.
+
+O especialista de correção é WERCS fixo, presente desde a V4.1. Não é escolhido
+consultando os resultados de teste desta nova rodada.
+
+As três entradas do gate são:
+ a) ganho histórico local de RF para WERCS, ponderado por proximidade;
+ b) desvio padrão desse ganho;
+ c) desacordo absoluto entre a previsão WERCS e a âncora estática da consulta,
+    dividido pela escala estimada no histórico.
+
+Ganho histórico = phi_H(y_h) * [(P_RF-y_h)^2 - (P_WERCS-y_h)^2] / escala_H^2.
+Esse ganho usa exclusivamente exemplos históricos. A relevância verdadeira do
+alvo da consulta não é observável na inferência e não é usada como entrada.
+O ganho é contra RF, não contra resíduos de pesos estáticos ajustados nos mesmos
+exemplos: evita embutir esse otimismo de ajuste na nova feature de ganho.
+
+4. ISOLAMENTO DOS ALVOS E ÂNCORAS
+
+Para cada consulta do fold q em A, o histórico H exclui q. Os bancos de H foram
+gerados por regressores que excluem tanto q quanto o fold do exemplo histórico.
+Pesos estáticos w_q são ajustados usando somente esse banco e y_H. A âncora da
+consulta é P_query @ w_q. Nem y_query nem estatísticas ajustadas com y_query
+entram nas suas features ou na sua âncora. y_query pode participar da perda
+supervisionada do gate, como é necessário no treinamento.
+
+Na validação, o histórico é A; no teste, o histórico é o treino externo completo,
+com banco OOF final da V4.1. A âncora de validação/teste usa os pesos globais de A,
+idênticos ao controle estático. O gate permanece ajustado em A. A mudança entre
+âncoras cross-fitted e âncora final é uma limitação explícita.
+
+5. VIZINHOS E REPRODUTIBILIDADE
+
+A auditoria estrita passou no Colab para a V4.1. No Mac, previsões, pesos e métricas
+foram verificados, mas features divergiram em 198/750 chamadas. As consultas com
+diferenças acima de 10^-6 tinham empate numérico na fronteira do sétimo vizinho.
+Esse limiar foi diagnóstico posterior e não transformou a auditoria local em aprovação.
+
+A V5 usa centralização e escala populacional com somas math.fsum, distância
+quadrática acumulada atributo por atributo sem produto matricial BLAS, arredondamento
+a 12 casas decimais, desempate pelo ID original da linha e proximidades calculadas
+com as distâncias quantizadas. O ID da linha só desempata; não é preditor do gate.
+Não se afirma invariância universal: a reconstrução será auditada nas plataformas
+efetivamente usadas. A V4.1 permanece intacta como referência histórica.
+
+6. CONTROLES E COMPARAÇÕES REGISTRADAS ANTES DO PILOTO REAL
+
+Onze métodos: os quatro RF, média, melhor especialista escolhido na validação,
+estático sem opção RF, estático com opção RF, dinâmico original V4.1,
+gate completo de 36 parâmetros com vizinhos estáveis e correção de quatro parâmetros.
+
+Comparações pareadas por base:
+ 1) correção vs estático sem opção RF — comparação primária;
+ 2) correção vs gate completo com vizinhos estáveis;
+ 3) correção vs RF;
+ 4) correção vs média;
+ 5) correção vs melhor especialista da validação;
+ 6) gate completo estável vs estático sem opção RF;
+ 7) gate completo estável vs dinâmico V4.1 — controle da mudança numérica;
+ 8) estático sem opção RF vs média.
+
+As oito comparações são repetidas na sensibilidade de 27 famílias mínimas.
+Holm sobre as 16 comparações. Folds não são tratados como datasets independentes.
+SERA é o endpoint primário; MAE raro, MAE geral e RMSE descrevem as trocas de erro.
+Ganho relativo é calculado em cada base, depois resumido pela mediana.
+
+Triagem prática exploratória: pelo menos 18/30 vitórias contra estático sem opção RF,
+ganho mediano SERA >=2%, ausência de piora mediana no MAE raro e ganho mediano
+positivo em SERA contra RF. É separada de significância corrigida e mais exigente
+que a V4.1 por usar um controle estático mais forte.
+
+7. VALIDAÇÃO TÉCNICA E CONGELAMENTO
+
+Testes: gradiente por diferenças finitas, problema sintético contextual,
+correção nula, empate por ID, permutação do histórico e tamanho de blocos,
+coordenadas grandes, mutação dos alvos da consulta/validação/teste,
+preservação das predições dos especialistas, pesos convexos, retomada sem ajuste
+e auditoria que rejeita previsão adulterada.
+
+Piloto funcional pré-especificado: fold 0 de a1, acceleration, california,
+forestFires, maximal_torque, pdgfr, sensory e wine_quality. Serve para integridade
+e custo. Seus escores de teste não serão usados para escolher configurações.
+O registro JSON guarda hashes do motor, análise, arquivo fonte e horário UTC.
+Checkpoints são gravados por fold, com marcador de conclusão por último.
+Mudanças após o congelamento exigem nova versão e registro de motivo.
+
+8. ALTERAÇÕES ADIADAS PARA OUTROS ESTUDOS
+
+Validação cruzada interna repetida, restrição do erro global, boosting/SERA,
+relevância de referência IRon e novas bases não entram nesta rodada.
+O gate de correção muda parametrização, features e âncora de treino em conjunto;
+a comparação não atribui eventual ganho somente à quantidade de parâmetros.
+
+9. LIMITES PARA ARTIGO E APRESENTAÇÃO
+
+As 30 bases já foram vistas, há somente uma semente e a hipótese foi motivada
+por resultados anteriores. Esta é investigação exploratória, não confirmação.
+META-DES.W já usa ponderação em classificação e seleção dinâmica em regressão
+já existe. Não reivindicar novidade genérica de usar pesos ou especialistas.
+Hardness e raridade são conceitos diferentes. A ablação anterior não reproduz
+InHaR, e nenhum resultado deve ser apresentado como reprodução desse artigo.
+SERA/PCHIP atual é exploratória e não idêntica à função automática do IRon.
+
+Referências de motivação (não prova de eficácia desta nova adaptação):
+META-DES.W/H: https://www.cin.ufpe.br/~gdcc/papers/2015-ijcnn-cruz.pdf
+Survey Juscimara: https://doi.org/10.1007/s10462-024-10724-3
+Meta-IR: https://doi.org/10.1007/s10994-025-06766-5
+InHaR: https://arxiv.org/html/2607.20173v1
+Otimização SERA: https://arxiv.org/abs/2206.09991
+MINE: https://www.sciencedirect.com/science/article/pii/S0020025520307192
+
+10. EVIDÊNCIAS E ATUALIZAÇÃO DE RESULTADOS
+
+V4.1: results/colab_v4_1_2026-11-21/RESULTADOS_V4_1.html.
+Registro pré-piloto V5: validation/v5_protocol_before_pilot.json.
+Validação funcional: validation/v5_functional_verification.json.
+Registro pré-Colab: validation/v5_protocol_before_colab.json.
+Resultados V5 e roteiro de apresentação serão gerados somente a partir dos
+checkpoints concluídos e auditados, sem preencher números esperados como resultados.
+
+11. EXECUÇÃO SEM MCP E SEM AUTOMAÇÃO DO NAVEGADOR
+
+Após a solicitação do usuário sobre consumo do Codex, foi identificada a ferramenta
+oficial Google Colab CLI, disponível para macOS/Linux. Ela permite executar scripts,
+enviar/baixar arquivos e exportar logs pelo terminal. A autenticação inicial pode
+exigir navegador; isso não implica automatizar a página durante os experimentos.
+Fonte oficial consultada em 21/11/2026:
+https://github.com/googlecolab/google-colab-cli
+https://developers.googleblog.com/en/introducing-the-google-colab-cli/
+
+Status nesta decisão: o CLI ainda não está instalado/configurado; a rodada V5
+completa ainda não foi iniciada. Motor, análise, 40 testes e piloto funcional de
+oito bases estão prontos. A tentativa de envio do notebook pelo navegador foi
+interrompida. O notebook atual contém operações interativas de upload/download;
+para o CLI, o lançamento deverá usar um script com caminhos explícitos e transferir
+os arquivos pelo próprio CLI, preservando hashes, protocolo e checkpoints.
+
+A mesma rodada pode rodar localmente com Python e os arquivos já preservados,
+sem autenticação remota. Isso muda o ambiente de execução, não a hipótese ou os
+hiperparâmetros congelados; o ambiente e suas versões devem ser registrados.
+O uso de scripts em lote reduz as interações do agente. A elaboração de código e
+a interpretação de resultados pelo Codex continuam consumindo o limite do produto.
+
+12. PREPARAÇÃO CONCLUÍDA DO CLI
+
+Google Colab CLI 0.8.0 instalado isoladamente em .tools/. Verificação whoami
+sem entrada confirmou ausência de autenticação; o fluxo foi abortado sem criar VM.
+O default observado no executável é OAuth2; a menção a ADC como default no skill
+empacotado está desatualizada. O lançador usa --auth=oauth2 explicitamente.
+Não foi aceito consentimento pelo agente, nem recebido código de autorização no chat.
+
+run_v5_batch.py executa sem upload/download interativo, valida os hashes congelados
+e exporta resultados completos/parciais em finally. run_v5_colab_cli.py envia os
+arquivos, rejeita conta diferente da solicitada, recupera artefatos, verifica hashes,
+exporta o log e solicita parada somente da nova sessão que ele próprio nomeou.
+O encerramento é tentado mesmo se a recuperação de arquivos falhar.
+Configuração/sessões locais e instalação foram excluídas do Git.
+
+Validação adicional: cinco testes do lançador/lote, incluindo rejeição de conta
+incorreta, ZIP inseguro, integridade do pacote, plano sem criar VM e execução não
+interativa de um fold real previamente registrado (11 avaliações, auditadas).
+Suíte total: 45 testes aprovados. Hiperparâmetros e hashes do motor/análise V5
+continuam iguais aos registrados antes do piloto original; nenhum novo escore
+foi usado para escolher configuração.
+
+Estado atual: aguardando autenticação inicial humana do Google pelo arquivo
+autenticar_colab.command. A rodada completa ainda não foi iniciada.
+Instruções: docs/EXECUTAR_V5_TERMINAL.txt.
+Roteiro de apresentação com 12 slides: docs/ROTEIRO_APRESENTACAO.txt.
+
+13. AUTENTICAÇÃO E TRANSPORTE NO CLI — 22/11/2026
+
+O usuário concluiu a autorização inicial no seu Terminal. whoami confirmou
+[conta removida]. Não houve compartilhamento de código OAuth no chat.
+Uma primeira sessão CPU chegou à instalação, mas o envio monolítico do arquivo
+de 129.733.067 bytes foi recusado por HTTP 400. Nenhum experimento foi iniciado;
+o encerramento dessa sessão foi confirmado no registro cli_cleanup.json.
+
+Foi alterado somente o transporte: partes de até 4 MiB, com SHA-256 e tamanho
+verificados. O arquivo remontado precisa ter o SHA-256 original antes da extração.
+O mesmo mecanismo recupera artefatos grandes. Os logs destinados ao projeto
+removem parâmetros de credenciais dos URLs do CLI. Suíte total: 47 testes aprovados.
+Motor experimental e análise permanecem com os mesmos hashes congelados.
+
+A segunda execução usa results/colab_v5_2026-11-22/. O envio e a remontagem
+foram confirmados, e os folds começaram pelo CLI. Os resultados finais dependem
+de resumo completo, auditoria, recuperação, conferência dos arquivos e parada da VM.
+document_v5_results.py gera dossiê, figura científica e roteiro de 12 slides a
+partir de resultados reais, sem preencher hipóteses como observações.
+
+14. RECUPERAÇÃO DO KERNEL E TEMPOS DE ESPERA
+
+Na sessão de 00:01:38, os 150 folds foram calculados, mas o CLI perdeu a espera
+após 30 segundos sem saída durante a auditoria. Os arquivos finais não chegaram
+a ser recuperados; a parada dessa VM foi confirmada. Esses resultados não foram
+usados para selecionar configurações nem mesclados com a rodada seguinte.
+
+O lançador passou a usar --timeout 600 para períodos de silêncio do kernel e
+limites explícitos por subprocesso. O lote salva arquivos de checkpoints antes
+da auditoria e volta a exportar ao final, distinguindo resultados parciais de
+resumo completo/auditado.
+
+A sessão CPU de 00:07:03 teve uma queda de conexão antes do bootstrap, após
+concluir a transferência. Foram encerrados apenas os processos locais travados,
+preservando a VM e os arquivos. A retomada foi limitada à sessão identificada
+no próprio registro de lançamento; o kernel foi reiniciado e o mesmo lote foi
+executado usando os arquivos já enviados. Não houve nova transferência grande
+nem alteração do motor, análise, hipóteses ou hiperparâmetros.
+
+As tentativas e falhas de infraestrutura ficam registradas separadamente em
+attempts/ e cli_logs/. A confirmação final de parada e de recuperação dos arquivos
+fica em cli_cleanup.json. Recuperar checkpoints não equivale a aprovação de auditoria.
+
+15. RESULTADO FINAL CONFIRMADO — 22/11/2026
+
+Rodada concluída pelo Colab CLI na sessão retomada: 30 bases, 150 folds,
+1.650 avaliações, zero falhas. Auditoria estrita no Colab aprovada; os 39 segmentos
+dos arquivos de revisão/completo foram recuperados e os hashes foram conferidos.
+A parada da VM foi confirmada. A auditoria estrita local também passou nos
+150 folds, reconstruindo features, pesos e métricas com parâmetros preservados,
+sem reajustar regressores ou gates. Isso não é refit completo entre plataformas.
+
+Correção vs estático sem opção RF: 14 vitórias, 2 empates, 14 derrotas;
+ganho mediano SERA 0%; p de Holm 1,0. A triagem prática não foi atingida.
+Correção vs gate completo estável: 13 vitórias, 17 derrotas;
+ganho mediano SERA -0,2424%; p de Holm 1,0.
+Correção vs RF: 21 vitórias, 9 derrotas; ganho mediano SERA 7,6214%;
+MAE raro reduz 9,9601%, mas MAE geral aumenta 6,6516%; p de Holm 0,7561.
+Tempo acumulado de cálculo dos folds desta reanálise: 123,88 s. Esse valor exclui
+transferências, instalação, auditorias e o treinamento original dos especialistas.
+
+Conclusão: a hipótese de benefício adicional da simplificação não foi confirmada
+nesta configuração. Ganhar de RF isolado não basta para demonstrar contribuição
+do gate quando há uma combinação estática forte. Não houve busca adicional de
+hiperparâmetros após observar esses resultados. Mantêm-se os limites: uma semente,
+mesmas bases previamente vistas, relevância exploratória e mudanças conjuntas
+de parametrização/features/âncora. Não concluir impossibilidade geral do META-DES
+para regressão nem equivalência entre os métodos a partir de não significância.
+
+Artefatos: results/colab_v5_2026-11-22/. Resumo recuperado coincide exatamente
+com o resumo emitido no CLI. O dossiê e o roteiro final usam esses resultados reais.
+Suíte final do código e lançador: 48 testes aprovados.
+
+O procedimento de correção escolheu dinâmica em 74 folds, estático em 50 e RF em 26.
+A comparação avalia gate e regra de seleção conjuntamente; não demonstra a
+capacidade isolada de um gate sempre aplicado. Preservar RF/estático como opção
+de validação não garante evitar perdas no teste. Todas as 16 comparações tiveram
+p de Holm >=0,7561, inclusive a sensibilidade de famílias mínimas.

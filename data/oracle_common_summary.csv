@@ -1,0 +1,9 @@
+cohort,pool,oracle,tasks,defined,zero_rf,median_margin_in_rf_pp,specialist_wins,ties,het5_wins
+development,EXPM,l_hard,103,103,0,23.232702390543107,75,0,28
+development,EXPP,l_hard,103,103,0,25.82915277407167,78,0,25
+development,EXPM,l_conv,103,103,0,27.198008971435996,78,0,25
+development,EXPP,l_conv,103,103,0,30.67597223961489,83,0,20
+holdout,EXPM,l_hard,18,18,0,-13.932626610838337,7,0,11
+holdout,EXPP,l_hard,18,18,0,-11.485125676606614,7,0,11
+holdout,EXPM,l_conv,18,18,0,-3.8017010923612657,8,0,10
+holdout,EXPP,l_conv,18,18,0,4.198787389869527,10,0,8

@@ -1,0 +1,21 @@
+{
+  "datasets": 30,
+  "completed_folds": 150,
+  "expected_folds": 150,
+  "metric_evaluations": 1650,
+  "query_evaluations": 76782,
+  "rare_query_evaluations": 4804,
+  "folds_without_rare": 6,
+  "folds_fewer_than_five_rare": 40,
+  "rare_fraction_no_competent": 0.3141132389675271,
+  "median_convex_relative_improvement_bound": 0.8697315152772058,
+  "methods_passing_rule": [],
+  "total_fold_seconds": 2210.586619839002,
+  "protocol_code_sha256": "c6a4700a6a5f376dd5be7d8903e9855debc6afc34ee0879991070dc70fdc6138",
+  "audited": true,
+  "complete": true,
+  "warning": "Exploratório. Variantes avaliadas em conjunto; escolher a melhor após o teste não equivale a um novo resultado confirmatório. O oracle usa y e não é implementável.",
+  "methods_passing_rule_with_numeric_ties": [],
+  "numeric_tie_rtol": 1e-10,
+  "numeric_tie_atol": 1e-12
+}

@@ -1,0 +1,6 @@
+method,baseline,datasets,wins,ties,losses,median_sera_gain_pct,median_rare_mae_degradation_pct,wilcoxon_p,holm_p,passes_rule
+meta_uniform_fixed,pool_mean,30,13,0,17,-0.0501470733560616,1.5828846968197845e-14,0.22064675763249397,1.0,False
+meta_relevance_fixed,pool_mean,30,15,0,15,0.04539515903175278,-0.039148309408882,0.4521643426269293,1.0,False
+meta_relevance_tuned,pool_mean,30,17,0,13,0.5190344051842276,-0.7879185080737557,0.871207794174552,1.0,False
+meta_error_topk,pool_mean,30,15,3,12,0.21915972485225926,-1.8481842344264774,0.8288123742464508,1.0,False
+meta_error_weighted,pool_mean,30,15,0,15,0.15860566434646073,-0.535438165673377,0.4399667661637068,1.0,False

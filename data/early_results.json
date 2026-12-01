@@ -1,0 +1,195 @@
+{
+  "e1": {
+    "auc_rarity_anchor": {
+      "datasets": 30.0,
+      "median": 0.9161816738557731,
+      "family_bootstrap_low": 0.8569780853517878,
+      "family_bootstrap_high": 0.9887049683293745
+    },
+    "auc_benefit_wercs": {
+      "datasets": 30.0,
+      "median": 0.5111051042309229,
+      "family_bootstrap_low": 0.4966332225112252,
+      "family_bootstrap_high": 0.5495458818789243
+    }
+  },
+  "e2": {
+    "test_folds": 150,
+    "evaluations": 1800,
+    "primary": {
+      "arm": "G3",
+      "budget": 3,
+      "matched_n": 19,
+      "no_matched_fixed": 11,
+      "matched_gain_pct": -1.0007236177,
+      "wins": 8,
+      "ties": 0,
+      "losses": 11,
+      "ci_low": -3.9451277805,
+      "ci_high": 0.9055046776,
+      "bayes_loss": 0.92955,
+      "bayes_rope": 0.00045,
+      "bayes_win": 0.07,
+      "wilcoxon_p": 0.1818656921,
+      "budget_met": 27,
+      "sera_gain_vs_rf_pct": 2.5455838961,
+      "mae_change_vs_rf_pct": 0.0836100103,
+      "fixed_dominance": 13,
+      "fixed_dominates": 3,
+      "holm_p": 0.6283721924
+    },
+    "criteria": {
+      "practical_gain": false,
+      "wins": false,
+      "posterior": false,
+      "positive_lower_ci": false,
+      "mae_budget": true,
+      "placebo": false
+    },
+    "placebo": {
+      "null_median": -1.4922000924,
+      "p": 0.0792079208,
+      "draws": 100
+    },
+    "mechanism": {
+      "common_mae_change_vs_rf_pct": 1.4498733374,
+      "corrected_fraction": 0.802188016,
+      "rare_fraction": 0.070120501,
+      "test_auc_G3": 0.9400738686,
+      "oof_auc_G3": 0.8906690995
+    },
+    "e3": {
+      "tasks": 19,
+      "families": 16,
+      "tree_mae_pp": 7.1008335356,
+      "median_mae_pp": 7.0161179429,
+      "rarity_spearman": -0.4245614035,
+      "rarity_spearman_ci": [
+        -0.8184658489,
+        0.0915753234
+      ]
+    }
+  },
+  "e2_extended": {
+    "arm": "G3",
+    "budget": 3,
+    "matched_n": 30,
+    "no_matched_fixed": 0,
+    "matched_gain_pct": -0.07749056470601756,
+    "wins": 14,
+    "ties": 0,
+    "losses": 16,
+    "ci_low": -1.2219771434449633,
+    "ci_high": 2.189066935461259,
+    "bayes_loss": 0.5345,
+    "bayes_rope": 0.0,
+    "bayes_win": 0.4655,
+    "wilcoxon_p": 0.9192965272814035,
+    "budget_met": 27,
+    "sera_gain_vs_rf_pct": 2.545583896106929,
+    "mae_change_vs_rf_pct": 0.08361001027858972,
+    "fixed_dominance": 13,
+    "fixed_dominates": 3,
+    "holm_p": 1.0,
+    "outside_fixed_mae_range": 11,
+    "median_registered_definition": -1.0007236177268064
+  },
+  "e2b": {
+    "round": "E2b post hoc exploratory",
+    "test_folds": 150,
+    "evaluations": 1800,
+    "primary": {
+      "arm": "G3",
+      "budget": 3,
+      "matched_n": 30,
+      "no_matched_fixed": 0,
+      "matched_gain_pct": -0.906618718,
+      "wins": 8,
+      "ties": 5,
+      "losses": 17,
+      "ci_low": -2.8029849753,
+      "ci_high": 0.0,
+      "bayes_loss": 0.94135,
+      "bayes_rope": 0.00125,
+      "bayes_win": 0.0574,
+      "wilcoxon_p": 0.1484795809,
+      "budget_met": 30,
+      "sera_gain_vs_rf_pct": 0.0,
+      "mae_change_vs_rf_pct": 0.0,
+      "fixed_dominance": 6,
+      "fixed_dominates": 1,
+      "holm_p": 1.0,
+      "outside_fixed_mae_range": 11,
+      "median_registered_definition": -1.8581463551
+    },
+    "criteria": {
+      "practical_gain": false,
+      "wins": false,
+      "posterior": false,
+      "positive_lower_ci": false,
+      "mae_budget": true,
+      "placebo": false
+    },
+    "placebo": {
+      "null_median": -1.3807496380340067,
+      "p": 0.2079207920792079,
+      "draws": 100
+    },
+    "mechanism": {
+      "common_mae_change_vs_rf_pct": 0.0,
+      "corrected_fraction": 0.026184682241206365,
+      "rare_fraction": 0.07012050103060091,
+      "rare_share_of_corrected": 0.821407624633431,
+      "test_auc_G3": 0.940073868556798,
+      "oof_auc_G3": 0.8906690995064513
+    },
+    "e3": {
+      "tasks": 30,
+      "families": 27,
+      "tree_mae_pp": 14.207243672330756,
+      "median_mae_pp": 7.357638448616953,
+      "rarity_spearman": 0.12240833102409532,
+      "rarity_spearman_ci": [
+        -0.2609105991024248,
+        0.5398299215073146
+      ]
+    }
+  },
+  "e3_original": {
+    "feature": "auc_oof_best",
+    "rho": -0.4245614035087719,
+    "p_descriptive": 0.07001518907656062,
+    "n": 19,
+    "family_ci_low": -0.8184658488766426,
+    "family_ci_high": 0.09157532344938575
+  },
+  "e3_e2_extended": {
+    "feature": "auc_oof_best",
+    "rho": 0.014905450500556172,
+    "p_descriptive": 0.9376883294222831,
+    "n": 30,
+    "family_ci_low": -0.3783469032774476,
+    "family_ci_high": 0.35719921791855513
+  },
+  "e3_e2b": {
+    "feature": "auc_oof_best",
+    "rho": 0.12240833102409532,
+    "p_descriptive": 0.5193163616255893,
+    "n": 30,
+    "family_ci_low": -0.2609105991024248,
+    "family_ci_high": 0.5398299215073146
+  },
+  "e2_datasets_with_no_matched_fixed": [
+    "acceleration",
+    "airfoild",
+    "concreteStrength",
+    "debutanizer",
+    "fuel_consumption_country",
+    "heat",
+    "meta",
+    "mortgage",
+    "pdgfr",
+    "treasury",
+    "triazines"
+  ]
+}

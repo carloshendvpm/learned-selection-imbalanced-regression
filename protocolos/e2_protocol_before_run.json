@@ -1,0 +1,126 @@
+{
+  "status": "frozen exploratory E2 and E3 on development bases",
+  "source_sha256": "5a75d759f377ea475f1de2f9850509f3292c8133097a621f94345c961e9b058c",
+  "code_sha256": "50777eb4f5fa3290460990f4f16a5d6d8f127cd0d1678a099dc9c21a6ed8372b",
+  "analysis_sha256": "39bf4848594c2a7b5a53191192ca9a9681bd9858952a26a8cef27cc78d5970ae",
+  "software": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "sklearn": "1.9.1",
+    "scipy": "1.17.1",
+    "resreg": "0.2"
+  },
+  "source_seed": 101,
+  "bootstrap_family_seed": 20261125,
+  "family_draws": 10000,
+  "issues": [
+    "The hypothesis was motivated by earlier analyses on these same 30 tasks."
+  ],
+  "pilot": {
+    "datasets": [
+      "a1",
+      "cpu_small",
+      "california"
+    ],
+    "folds": 1,
+    "purpose": "functional checks only"
+  },
+  "arms": [
+    "G0",
+    "G1",
+    "G2",
+    "G3"
+  ],
+  "budgets_pct_vs_RF": [
+    1,
+    3,
+    5
+  ],
+  "primary_arm_budget": [
+    "G3",
+    3
+  ],
+  "fixed_amplitudes": [
+    0.0,
+    0.05,
+    0.1,
+    0.15000000000000002,
+    0.2,
+    0.25,
+    0.30000000000000004,
+    0.35000000000000003,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6000000000000001,
+    0.65,
+    0.7000000000000001,
+    0.75,
+    0.8,
+    0.8500000000000001,
+    0.9,
+    0.9500000000000001,
+    1.0
+  ],
+  "gate_amplitudes": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "gate_gammas": [
+    0.5,
+    1.0,
+    2.0,
+    4.0
+  ],
+  "score_threshold": 0.8,
+  "score_models": [
+    "RF Tukey",
+    "pool mean Tukey",
+    "logistic rarity"
+  ],
+  "classifier": {
+    "fit": "standardize then logistic regression; C=1; constant for one class",
+    "inputs": "4 normalized predictions, 4 Tukey distances, pool spread"
+  },
+  "calibration": "V5 validation split, minimize SERA subject to MAE budget; include zero weight",
+  "test": "sum raw SERA and absolute errors across five outer folds per task",
+  "test_matched_fixed": "single continuous alpha per dataset on pooled external folds; minimize SERA under gate test MAE; undefined if no feasible alpha",
+  "holm": "two-sided paired Wilcoxon for all 9 gate-by-budget contrasts",
+  "decision": {
+    "min_median_gain_pct": 1,
+    "min_wins": 20,
+    "rope_pct": 0.5,
+    "min_posterior_superiority": 0.9,
+    "family_ci_lower_strictly_positive": true,
+    "min_datasets_within_rf_mae_budget": 27
+  },
+  "bayesian_signed_rank": "Benavoli signed-rank, DP weight 1 pseudo-point at 0; 20000 draws",
+  "permutation": {
+    "draws": 100,
+    "seed": 20261125,
+    "unit": "within external fold",
+    "pass_if": "absolute null median <= 0.5% and one-sided permutation p <= 0.05"
+  },
+  "auc_audit": {
+    "max_test_minus_oof_median": 0.1,
+    "flag_per_dataset_above": 0.1
+  },
+  "e3": {
+    "meta_target": "G3 test-matched gain at +3%",
+    "meta_validation": "leave one family out",
+    "tree_max_depth": 2,
+    "baseline": "median of training targets",
+    "inputs": [
+      "best OOF rarity AUC",
+      "OOF static SERA gain vs RF",
+      "OOF static MAE change vs RF",
+      "OOF rarity fraction",
+      "OOF rare count",
+      "task row count"
+    ]
+  }
+}

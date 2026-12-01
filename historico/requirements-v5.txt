@@ -1,0 +1,7 @@
+# Same numerical versions observed in V4.1 Colab; the frozen V5 protocol records actual versions.
+numpy==2.4.6
+pandas==2.2.3
+scipy==1.16.3
+scikit-learn==1.6.1
+resreg==0.2
+matplotlib>=3.8,<4

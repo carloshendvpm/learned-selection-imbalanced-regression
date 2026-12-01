@@ -1,0 +1,5 @@
+Contra estático sem opção RF: 14/30 vitórias, 2 empates e 14 derrotas; redução mediana SERA 0,00%; Holm p=1.
+Contra gate completo estável: 13/30 vitórias, 0 empates; redução mediana SERA -0,24%.
+Contra RF: 21/30 vitórias; redução mediana SERA 7,62%; mudança mediana MAE raro -9,96%; mudança mediana MAE geral 6,65%.
+A correção não atingiu a triagem prática predefinida. A comparação primária não foi significativa após Holm.
+Em mudanças de MAE, sinal positivo indica piora. Ganho SERA positivo indica melhoria.

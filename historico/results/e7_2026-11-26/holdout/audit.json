@@ -1,0 +1,11 @@
+{
+  "datasets": 18,
+  "folds": 90,
+  "pipeline_folds_reconstructed": 1980,
+  "oracle_pool_folds_reconstructed": 270,
+  "same_e4_e6_rows_targets_and_relevance": true,
+  "same_archived_e6_predictions": true,
+  "oracle_order_verified": true,
+  "all_predictions_finite": true,
+  "weights_verified": true
+}

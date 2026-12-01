@@ -1,0 +1,25 @@
+{
+  "datasets": 30,
+  "folds": 600,
+  "test_queries_including_repetitions": 153564,
+  "tolerance_in_training_scale": 1e-10,
+  "folds_without_rare": 52,
+  "folds_fewer_than_five_rare": 246,
+  "mean_fold_fallback": {
+    "meta_relevance": 0.41623183476323566,
+    "meta_uniform": 0.36085631756627273
+  },
+  "query_weighted_fallback": {
+    "meta_relevance": 0.3743846213956396,
+    "meta_uniform": 0.31622645932640464
+  },
+  "query_weighted_changed": {
+    "meta_relevance": 0.4986715636477299,
+    "meta_uniform": 0.5490805136620562
+  },
+  "query_weighted_selected_unchanged": {
+    "meta_relevance": 0.12694381495663046,
+    "meta_uniform": 0.13469302701153915
+  },
+  "identification_limit": "No per-query fallback/selection masks or competence probabilities were saved. Prediction equality alone does not identify fallback."
+}

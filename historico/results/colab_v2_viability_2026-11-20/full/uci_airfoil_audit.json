@@ -1,0 +1,10 @@
+{
+  "source_url": "https://archive.ics.uci.edu/static/public/291/airfoil%2Bself%2Bnoise.zip",
+  "sha256": "5c7767ba53ad827d3f48ba1eb9434117f4892df8f10bc4c99e118a9e8a7ae07c",
+  "features_match_rowwise": true,
+  "n": 1503,
+  "target_ratio_1": 131,
+  "target_ratio_1000": 1372,
+  "other_ratios": 0,
+  "scope": "Sensibilidade por integridade; análise primária dos 30 datasets originais preservada."
+}

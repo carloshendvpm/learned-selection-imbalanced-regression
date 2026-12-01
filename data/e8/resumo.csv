@@ -1,0 +1,3 @@
+cohort,bases,families,domina,dominado,sera_definido,sera_mediana_pct,sera_familia_ic95_inf_pp,sera_familia_ic95_sup_pp,sera_melhora,sera_empate,sera_piora,mae_definido,mae_mediana_pct,mae_familia_ic95_inf_pp,mae_familia_ic95_sup_pp,mae_melhora,mae_empate,mae_piora
+development,103,44,25,37,103,-0.24903022770216562,-0.9426938908433258,0.34124805920741685,47,1,55,103,0.45126842824638635,-0.9798328672770976,0.7621161871500234,43,1,59
+holdout,18,11,3,5,18,0.20275695979493,-0.12456696929788559,0.6584368321406936,11,0,7,18,0.22586519991620374,0.19674820429711823,2.1997085962745215,5,0,13

@@ -1,0 +1,17 @@
+{
+  "experiment": "E7",
+  "stage": "mandatory pre-pilot test suite",
+  "disposition": "stopped before protocol registration and pilot as directed",
+  "test": "test_constant_phi_one_recovers_unweighted_rf",
+  "tests_run": 100,
+  "test_suite_seconds": 12.517,
+  "failures": 1,
+  "absolute_tolerance": 1e-10,
+  "predictions_outside_tolerance": 100,
+  "predictions_compared": 100,
+  "max_absolute_prediction_difference": 0.49782987,
+  "sklearn_version": "1.9.1",
+  "installed_source": "~/.cache/uv/archive-v0/NxHc6KREqHcJlNjq/sklearn/ensemble/_forest.py",
+  "source_function": "_generate_sample_indices",
+  "cause": "An unspecified sample_weight uses randint; explicit unit weights use choice with uniform probabilities. The same seed does not generate the same bootstrap rows across these branches."
+}

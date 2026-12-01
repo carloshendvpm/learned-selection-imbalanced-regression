@@ -1,0 +1,57 @@
+{
+  "test_folds": 150,
+  "evaluations": 1800,
+  "primary": {
+    "arm": "G3",
+    "budget": 3,
+    "matched_n": 19,
+    "no_matched_fixed": 11,
+    "matched_gain_pct": -1.0007236177,
+    "wins": 8,
+    "ties": 0,
+    "losses": 11,
+    "ci_low": -3.9451277805,
+    "ci_high": 0.9055046776,
+    "bayes_loss": 0.92955,
+    "bayes_rope": 0.00045,
+    "bayes_win": 0.07,
+    "wilcoxon_p": 0.1818656921,
+    "budget_met": 27,
+    "sera_gain_vs_rf_pct": 2.5455838961,
+    "mae_change_vs_rf_pct": 0.0836100103,
+    "fixed_dominance": 13,
+    "fixed_dominates": 3,
+    "holm_p": 0.6283721924
+  },
+  "criteria": {
+    "practical_gain": false,
+    "wins": false,
+    "posterior": false,
+    "positive_lower_ci": false,
+    "mae_budget": true,
+    "placebo": false
+  },
+  "placebo": {
+    "null_median": -1.4922000924,
+    "p": 0.0792079208,
+    "draws": 100
+  },
+  "mechanism": {
+    "common_mae_change_vs_rf_pct": 1.4498733374,
+    "corrected_fraction": 0.802188016,
+    "rare_fraction": 0.070120501,
+    "test_auc_G3": 0.9400738686,
+    "oof_auc_G3": 0.8906690995
+  },
+  "e3": {
+    "tasks": 19,
+    "families": 16,
+    "tree_mae_pp": 7.1008335356,
+    "median_mae_pp": 7.0161179429,
+    "rarity_spearman": -0.4245614035,
+    "rarity_spearman_ci": [
+      -0.8184658489,
+      0.0915753234
+    ]
+  }
+}

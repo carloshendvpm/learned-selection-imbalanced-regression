@@ -1,0 +1,119 @@
+{
+  "version": "v3.0",
+  "code_sha256": "7b6ac519a0e0045df4a58aceb621e4446cdd674c0532a41360f82adbe77e178b",
+  "config": {
+    "n_splits": 5,
+    "n_repeats": 1,
+    "seed": 101,
+    "pool_size": 30,
+    "tree_depth": 6,
+    "tree_min_leaf": 2,
+    "k": 7,
+    "kp": 5,
+    "competence_tau": 0.2,
+    "selection_threshold": 0.5,
+    "relevance_lambda": 4.0,
+    "relevance_threshold": 0.8,
+    "relevance_tail": "both",
+    "meta_trees": 50,
+    "meta_min_leaf": 5,
+    "batch_size": 256,
+    "n_jobs": 2,
+    "rf_trees": 100,
+    "thresholds": [
+      0.2,
+      0.35,
+      0.5,
+      0.65,
+      0.8
+    ],
+    "topk": [
+      1,
+      3,
+      5,
+      10,
+      30
+    ],
+    "inverse_error_epsilon": 0.05,
+    "outer_seeds": [
+      101,
+      202,
+      303
+    ],
+    "alphas": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "stack_penalties": [
+      0.0,
+      0.01,
+      0.1,
+      1.0
+    ]
+  },
+  "methods": [
+    "pool_mean",
+    "single_best_val",
+    "local_mae",
+    "local_mean_selection",
+    "local_sera_shrink",
+    "static_sera_stack",
+    "meta_relevance_fixed",
+    "meta_relevance_tuned",
+    "rf_pool",
+    "rf_relevance_pool",
+    "bagging_full",
+    "rf_full",
+    "rf_relevance_full",
+    "rf_wercs_full",
+    "rf_smoter_full"
+  ],
+  "primary_candidate": "meta_relevance_tuned",
+  "primary_comparator_same_pool_training": "rf_relevance_pool",
+  "primary_metric": "sera_scaled",
+  "secondary_candidates": [
+    "local_sera_shrink",
+    "static_sera_stack"
+  ],
+  "training_roles": {
+    "pool": 0.45,
+    "dsel": 0.2,
+    "meta": 0.2,
+    "validation": 0.15
+  },
+  "outer_evaluation": "5 folds por cada uma das três sementes; agregar primeiro por dataset/semente e depois por dataset.",
+  "data": "30 bases da versão fixa; Airfoil substituído pela fonte canônica UCI auditada. Demais CSVs preservados.",
+  "relevance": "Mesma PCHIP da v2, ajustada só no pool e usada por todos os métodos, inclusive reamostragem.",
+  "fairness": "rf_pool/rf_relevance_pool usam só o pool e o mesmo preprocessador. Full usa todo o treino externo. Todos os RF têm 100 árvores, min_leaf=2. Pool e bagging_full usam 30 árvores depth=6.",
+  "stacking": "Pesos convexos globais ajustados no meta-treino; penalidade escolhida na validação. Objetivo SERA relativa à média do pool no meta-treino, com retração para pesos uniformes.",
+  "local_sera": "MSE normalizado ponderado por phi nos vizinhos DSEL; se phi local soma zero, MSE local uniforme. Pesos inversos com epsilon=.05² e mistura com média escolhida na validação.",
+  "drs_reference": "local_mean_selection: média dos membros com MAE local <= média dos MAEs locais; regra documentada em DESReg. Implementação própria, não reprodução completa de MINE.",
+  "resampling": {
+    "library": "resreg==0.2",
+    "wercs": {
+      "over": 0.5,
+      "under": 0.5,
+      "noise": false
+    },
+    "smoter": {
+      "over": "balance",
+      "threshold": 0.8,
+      "max_k": 5
+    },
+    "edge_policy": "WERCS sem soma positiva de phi: identidade. SMOTER sem raros, maioria rara ou cauda rara singleton: identidade, motivo explícito. k=min(5,menor cauda rara-1). Nenhuma falha numérica é convertida silenciosamente em baseline."
+  },
+  "smogn_status": "Fora desta rodada. Inspeção de smogn 0.1.2 identificou comportamento de subamostragem e clipping de negativos que exige validação independente; não foi modificado nem apresentado como referência validada.",
+  "selection": "Todos os parâmetros candidatos são escolhidos só na validação, com empate numérico rtol=1e-10/atol=1e-12. Preferir limiar .5, alpha=0 e maior penalidade em empate.",
+  "scope": "Exploratório: mesmas bases já examinadas, sementes novas não são confirmação independente. Não inferir superioridade geral de uma variante escolhida após o teste.",
+  "not_included": [
+    "MINE completo",
+    "SMOGN",
+    "relevância IRon",
+    "F1 por utilidade",
+    "cross-fitting para refit do pool",
+    "novas bases de confirmação"
+  ]
+}

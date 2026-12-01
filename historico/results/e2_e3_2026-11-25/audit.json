@@ -1,0 +1,11 @@
+{
+  "auc_test_minus_oof_G3_median": 0.016700474391692477,
+  "flagged_datasets": [
+    "a3",
+    "pdgfr"
+  ],
+  "all_folds_reconstructed": true,
+  "endpoints_pass": true,
+  "continuous_oracle_pass": true,
+  "pilot_mutation_pass": false
+}

@@ -1,0 +1,55 @@
+{
+  "development_tasks": 103,
+  "development_folds": 515,
+  "verified_meta_perf_choices": 515,
+  "spearman_defined_folds": 515,
+  "median_fold_spearman": 0.45510835913312697,
+  "top1_hits": 98,
+  "top3_hits": 235,
+  "median_fold_oracle_sera_gain_pct_vs_majority": 12.165083317776926,
+  "verified_best_avg_choices": 515,
+  "best_avg_spearman_defined_folds": 515,
+  "median_fold_spearman_best_avg": 0.0608875128998968,
+  "top_k": {
+    "top1": {
+      "hits": {
+        "META_PERF": 98,
+        "MAJORITY": 143,
+        "BEST_AVG": 38
+      },
+      "uniform_chance": {
+        "eligible_choices": 533,
+        "possible_choices": 9270,
+        "exact_fraction": "533/9270",
+        "mean_probability": 0.05749730312837109
+      },
+      "mcnemar_meta_perf_vs_majority": {
+        "both_hit": 74,
+        "recommender_only": 24,
+        "majority_only": 69,
+        "both_miss": 348,
+        "p_value_two_sided": 3.3028941070359494e-06
+      }
+    },
+    "top3": {
+      "hits": {
+        "META_PERF": 235,
+        "MAJORITY": 254,
+        "BEST_AVG": 110
+      },
+      "uniform_chance": {
+        "eligible_choices": 1561,
+        "possible_choices": 9270,
+        "exact_fraction": "1561/9270",
+        "mean_probability": 0.16839266450916937
+      },
+      "mcnemar_meta_perf_vs_majority": {
+        "both_hit": 175,
+        "recommender_only": 60,
+        "majority_only": 79,
+        "both_miss": 201,
+        "p_value_two_sided": 0.1265229449726362
+      }
+    }
+  }
+}

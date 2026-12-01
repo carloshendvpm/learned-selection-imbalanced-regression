@@ -1,0 +1,7 @@
+experiment,cohort,datasets,families,folds,seed,archive
+E4,development,103,44,515,101,results/e4_2026-11-26_r2
+E6,development,103,44,515,101,results/e6_2026-11-26/development
+E7,development,103,44,515,101,results/e7_2026-11-26/development
+E4,holdout,18,11,90,101,results/e4_2026-11-26_r2/holdout
+E6,holdout,18,11,90,101,results/e6_2026-11-26/holdout
+E7,holdout,18,11,90,101,results/e7_2026-11-26/holdout

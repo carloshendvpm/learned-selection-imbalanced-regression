@@ -1,0 +1,91 @@
+{
+  "status": "E2b post hoc exploratory round on the 30 development bases; E2 remains the registered result",
+  "motivation": [
+    "E2 matched metric undefined in 11/30 bases where the gate left the fixed MAE range",
+    "E2 gate corrected 80% of queries against 7% rare; common-case MAE +1.45%",
+    "E2 calibration used only the validation split"
+  ],
+  "code_sha256": "69ee2ef44889cad1899ad75a621f8d3f5f09c2a0015bf35c433510d93a77a1a6",
+  "e2_code_sha256": "50777eb4f5fa3290460990f4f16a5d6d8f127cd0d1678a099dc9c21a6ed8372b",
+  "e2_analysis_sha256": "39bf4848594c2a7b5a53191192ca9a9681bd9858952a26a8cef27cc78d5970ae",
+  "software": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "sklearn": "1.9.1",
+    "scipy": "1.17.1",
+    "resreg": "0.2"
+  },
+  "source_seed": 101,
+  "arms": [
+    "G0",
+    "G1",
+    "G2",
+    "G3"
+  ],
+  "budgets_pct_vs_RF": [
+    1,
+    3,
+    5
+  ],
+  "primary_arm_budget": [
+    "G3",
+    3
+  ],
+  "fixed_amplitudes": [
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    1.0
+  ],
+  "gate_amplitudes": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "gate_thresholds": [
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    0.95
+  ],
+  "gate_form": "w = a * 1[score >= tau]; option a=0 keeps the RF",
+  "scores": "identical to E2 (RF Tukey, pool-mean Tukey, logistic rarity from honest inner OOF)",
+  "calibration": "selection OOF rows (honest inner scores, OOF RF and OOF static) plus validation rows; phi from the frozen V5 relevance; minimise SERA under MAE budget vs RF; ties -> smaller a, then higher tau",
+  "matched_metric": "test-oracle fixed alpha with MAE <= gate MAE; if none, fixed alpha of minimum MAE",
+  "decision": {
+    "min_median_gain_pct": 1,
+    "min_wins": 20,
+    "rope_pct": 0.5,
+    "min_posterior_superiority": 0.9,
+    "family_ci_lower_strictly_positive": true,
+    "min_datasets_within_rf_mae_budget": 27
+  },
+  "permutation": {
+    "draws": 100,
+    "seed": 20261126,
+    "unit": "within external fold",
+    "pass_if": "absolute null median <= 0.5% and one-sided permutation p <= 0.05"
+  },
+  "e3": "registered E3 procedure, now on all 30 bases with the extended matched gain"
+}

@@ -1,0 +1,38 @@
+{
+  "scope": "Post hoc diagnostic. The oracles use the external test target for each row and cannot be deployed. The static fallback substitution is descriptive, with no reselection of the validation candidates.",
+  "aggregation": "Mean normalized SERA over five folds per base, followed by paired relative gains and median across bases.",
+  "folds": 150,
+  "datasets": 30,
+  "median_relative_sera_reduction_percent": {
+    "correction": 0.0,
+    "posthoc_static_fallback": 0.13685820659089978,
+    "oracle_static_wercs": 6.943666150863475,
+    "oracle_pool": 30.0381152289352
+  },
+  "dataset_counts_at_or_above_two_percent_reduction": {
+    "correction": 4,
+    "posthoc_static_fallback": 4,
+    "oracle_static_wercs": 25,
+    "oracle_pool": 30
+  },
+  "test_outcomes_by_validation_choice_descriptive": {
+    "dynamic": {
+      "folds": 74,
+      "wins_vs_static": 45,
+      "ties_vs_static": 0,
+      "losses_vs_static": 29
+    },
+    "rf": {
+      "folds": 26,
+      "wins_vs_static": 8,
+      "ties_vs_static": 1,
+      "losses_vs_static": 17
+    },
+    "static": {
+      "folds": 50,
+      "wins_vs_static": 0,
+      "ties_vs_static": 50,
+      "losses_vs_static": 0
+    }
+  }
+}

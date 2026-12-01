@@ -1,0 +1,15 @@
+{
+  "protocol_sha256": "8505492992e934d441ca3b002ddaae8d522d2c6f203423a1d09722c0bc71375b",
+  "successful_unit_tests": 71,
+  "equivalent_pilot_artifacts": 15,
+  "total_reconstructed_evaluations": 10890,
+  "recorded_failures_in_final_round": 0,
+  "holdout_stages": 1,
+  "wall_seconds": {
+    "development_base": 586.6903894159768,
+    "development_meta": 106.77508095899248,
+    "holdout_base": 200.0695078339777,
+    "holdout_meta": 9.017004416004056
+  },
+  "wall_total_seconds_excluding_pilots": 902.551982624951
+}

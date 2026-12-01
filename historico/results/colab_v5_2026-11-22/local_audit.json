@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "folds": 150,
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "sklearn": "1.9.1",
+    "scipy": "1.17.1",
+    "resreg": "0.2"
+  },
+  "code_sha256": "b90a52385266bc8ee354e61ad61fa44f2e73873f5d2950e01b5aa9e26f6ef586"
+}
