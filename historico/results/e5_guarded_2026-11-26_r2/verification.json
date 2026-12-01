@@ -1,0 +1,35 @@
+{
+  "tests_passed": 77,
+  "checked_cached_fold_losses": 2060,
+  "checked_outer_families": 44,
+  "checked_strict_margin": true,
+  "inner_and_outer_families_disjoint": true,
+  "reproduced_scientific_artifacts": 6,
+  "checksums": {
+    "decisions_by_fold.csv": "e74180e79b79ac3783f348444428bad6fc06a2f0a7a2c2c6f86be34ff3bc9366",
+    "scores_by_dataset.csv": "d2253338353d739c1f3e7dd6bc7d97930003d833083d0b580c00083ba1644544",
+    "scores_by_family.csv": "7e84f605f4e237729ab121ced95f0040ccdcf5055b79641fd09fb450e6845e64",
+    "calibration_by_family.csv": "8edb348808e49fd39123b16b16c76673053bc92619f60ee177e9a3787da423c7",
+    "training_ledger.json": "5070e4c0f462352a023a909c3488529f3af9b0d905fff18f21a955966a362989"
+  },
+  "selected_margin_frequency": {
+    "7.5": 1,
+    "10.0": 2,
+    "15.0": 5,
+    "20.0": 7,
+    "30.0": 27,
+    "50.0": 2
+  },
+  "median_of_family_means_pct": 0.0,
+  "worst_guarded": {
+    "dataset": "QSAR-TID-12536",
+    "gain_pct": -157.29383378361624,
+    "switched_folds": 5
+  },
+  "first_attempt": {
+    "protocol": "validation/e5_guarded_protocol.json",
+    "status": "aborted_before_saving_results",
+    "cause": "missing dataset index name in summary export"
+  },
+  "final_protocol": "validation/e5_guarded_r2_protocol.json"
+}

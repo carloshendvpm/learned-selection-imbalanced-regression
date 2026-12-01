@@ -1,0 +1,8 @@
+{
+  "functional_folds": 8,
+  "evaluations": 80,
+  "audit_passed": true,
+  "seconds": 18.878164458990796,
+  "code_sha256": "02d69f726e4642216f156a2312f3a6be690eea7b293e81bf0a5dcde480a8f8fa",
+  "test_scores_used_for_tuning": false
+}

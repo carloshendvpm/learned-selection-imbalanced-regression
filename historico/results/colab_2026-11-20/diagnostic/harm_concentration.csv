@@ -1,0 +1,5 @@
+method,target_group,harmful_queries,total_harm_normalized,worst_one_percent_n,worst_one_percent_harm_share
+meta_uniform,all,30149,6350.123998094389,302,0.9427863123314152
+meta_uniform,rare,1311,5991.102685617178,14,0.5597050134756388
+meta_relevance,all,27185,37399.66590762204,272,0.9940348598645272
+meta_relevance,rare,1109,37106.92030987435,12,0.9507653422168634

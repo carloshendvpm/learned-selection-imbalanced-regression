@@ -1,0 +1,78 @@
+{
+  "first": {
+    "phase": "pilot",
+    "workers": 5,
+    "wall_seconds": 99.10875491701881,
+    "tasks": [
+      {
+        "dataset": "analcatdata_chlamydia",
+        "cpu_seconds": 1.3088770000000003
+      },
+      {
+        "dataset": "QSAR-TID-100155",
+        "cpu_seconds": 3.5708830000000003
+      },
+      {
+        "dataset": "a7",
+        "cpu_seconds": 1.5920099999999997
+      },
+      {
+        "dataset": "analcatdata_apnea2",
+        "cpu_seconds": 1.6412970000000002
+      },
+      {
+        "dataset": "california",
+        "cpu_seconds": 94.38168999999999
+      }
+    ]
+  },
+  "second": {
+    "phase": "pilot",
+    "workers": 5,
+    "wall_seconds": 138.57766829201137,
+    "tasks": [
+      {
+        "dataset": "analcatdata_chlamydia",
+        "cpu_seconds": 1.321469
+      },
+      {
+        "dataset": "QSAR-TID-100155",
+        "cpu_seconds": 3.442624
+      },
+      {
+        "dataset": "a7",
+        "cpu_seconds": 1.5473279999999998
+      },
+      {
+        "dataset": "analcatdata_apnea2",
+        "cpu_seconds": 1.5512489999999999
+      },
+      {
+        "dataset": "california",
+        "cpu_seconds": 132.340789
+      }
+    ]
+  },
+  "same_files": {
+    "audit.json": "064abb460ac83b976a0e64617a433f3200f0514343c87890b3f958ae23d11d1b",
+    "base/QSAR-TID-100155_0.csv.gz": "6c29062f166d8367a168cf55649d37b48a9b3f8517640e743f29e1c586e30cc0",
+    "base/QSAR-TID-100155_0_choices.json": "071da1018725d63d40fb946493a30d861cee78a3e8253cd0705bd4e7f9af5959",
+    "base/a7_0.csv.gz": "152443c4ca819083d45ebfb6d56fc8f7311b8454169a2a73d2798b86a9b08cea",
+    "base/a7_0_choices.json": "7a768a4c8d3f420bfb927212b156732733f6b468023034eda78bde3ff4b44d56",
+    "base/analcatdata_apnea2_0.csv.gz": "f525a78755bc2a4076d8ffd2586bef556c36158f78cf2844c9166bf82a06f372",
+    "base/analcatdata_apnea2_0_choices.json": "2ce23cadde42a677f0ae77134264135edd1a17b7a9cbb5083ad1c4fc08bedb2f",
+    "base/analcatdata_chlamydia_0.csv.gz": "9f222da57d3803dd8262fe090ddafad1bc67c5d233ddc391d68daf07296ed352",
+    "base/analcatdata_chlamydia_0_choices.json": "cc2926b9064318d07cb12390383a6aa404ae03de48367b8acc7dc5b3f283089b",
+    "base/california_0.csv.gz": "182d5d703bd582962d2f1a0c48a692f114df8b388fe1adea10800a03acc1aaea",
+    "base/california_0_choices.json": "77e6cba6c596267ee9a8ad4907aa29733f0d2b6e563b1078a948c0b9352e8ddf",
+    "base_metrics.csv": "316021f34f634f3cb8d700c3dc8fe46298f73ab1b68d8fe16ed8e4205297d5cf",
+    "base_metrics_by_dataset.csv": "6c017bb59929f512f67fe96fa93118dd448551e7b954f2e27f0cad1b4e507be3",
+    "expert_support_by_fold.csv": "13b100afef9c863162fc0774fe1f1f23d99d062af349725ab64af8874666efe2",
+    "fallback_by_fold.csv": "129a952b8a510316053b1d8154af5f1571058a692b01eb3c594de05bbdcf4c0b",
+    "oracle_bounds.csv": "2c5d38b87fb3b4eb540bbce530bec7d62e9a432699c67f772e894e05dc639852",
+    "run_protocol.json": "094f874fb06ba1336aaf006a7f75d2d6451bac7304c900e061c23cca3cece021"
+  },
+  "estimated_development_cpu_seconds": 6071.325932141717,
+  "estimated_development_wall_seconds": 4434.927517897723,
+  "estimated_development_method": "E6 full development wall time scaled by E7/E6 matched pilot CPU."
+}

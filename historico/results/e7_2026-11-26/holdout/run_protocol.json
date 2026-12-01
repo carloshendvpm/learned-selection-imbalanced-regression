@@ -1,0 +1,25 @@
+{
+  "protocol_sha256": "79cd4dd1a8fb4e4095b4f38363b46542ec179af35a3d398f15794185dd36854c",
+  "phase": "holdout",
+  "datasets": [
+    "Moneyball",
+    "QSAR-TID-101333",
+    "QSAR-TID-10844",
+    "QSAR-TID-11639",
+    "QSAR-TID-12847",
+    "QSAR-TID-20162",
+    "analcatdata_supreme",
+    "analcatdata_wildcat",
+    "bank8FM",
+    "cps_85_wages",
+    "delta_elevators",
+    "fri_c3_1000_5",
+    "fri_c4_1000_10",
+    "fri_c4_1000_25",
+    "fri_c4_1000_50",
+    "machineCPU",
+    "socmob",
+    "wind"
+  ],
+  "folds": 5
+}

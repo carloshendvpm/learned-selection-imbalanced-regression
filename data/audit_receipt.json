@@ -1,0 +1,29 @@
+{
+  "prediction_files_E4_E6_E7": 1815,
+  "early_prediction_files_E2_E2b": 300,
+  "per_fold_metrics": {
+    "E4": 10890,
+    "E6": 18150,
+    "E7": 13310
+  },
+  "direct_contrasts": 360,
+  "oracle_pool_folds": 1815,
+  "max_fold_algebraic_closure_abs": 0.0009765625,
+  "max_normalized_closure_pp": 1.0913936421275139e-11,
+  "zero_stack_denominators_across_components": 0,
+  "E2": {
+    "old_matched": 19,
+    "relaxed": 11,
+    "matched_gain_pct": -1.0007236177268508,
+    "matched_family_interval": [
+      -3.9451277805153673,
+      0.9055046776130005
+    ],
+    "extended_gain_pct": -0.07749056470603977,
+    "extended_rho": 0.014905450500556172,
+    "e2b_gain_pct": -0.9066187179830543,
+    "placebo_p": 0.2079207920792079,
+    "placebo_draws": 100,
+    "placebo_exceedances": 20
+  }
+}

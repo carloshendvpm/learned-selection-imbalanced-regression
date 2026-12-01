@@ -1,0 +1,67 @@
+{
+  "experiment": "E5 guarded recommendation, exploratory E4 development reanalysis",
+  "baseline": "HET5|STRETCH",
+  "source_sha256": {
+    "base_metrics.csv": "b8e7676103fff17ba75f72dc78828141c1e2b6f9035dc393a67054b5bd79348b",
+    "meta_features_by_fold.csv": "de4f74e2556cb3f9099fdac350b54d8565965026ab7f00c98fbd35ff6a6e70d4",
+    "recommendations_by_fold.csv": "126b0d63b5f2eda76d115bf34ae9042179530d8c99c961c233b71eac4e7765d2",
+    "audit.json": "ef205fb586102ccb8f96324a14afbd7df3c3b098f9cc33d9da6c440a951b06f5",
+    "run_protocol.json": "d49d2e815eed4431acd7c8c3c7daec957716b0748277617e8514976e2dcd4308",
+    "integrity_check.json": "905491f7ad16c1dde79b6f6c47c3c2187059f3f77e1102e98b57f44cbfcad85f"
+  },
+  "e4_protocol_sha256": "8505492992e934d441ca3b002ddaae8d522d2c6f203423a1d09722c0bc71375b",
+  "code_sha256": {
+    "e5_guarded.py": "0abc62712ae6406600de6a0a9cbbc5c2c5a68801fa96d12430708c5ed5cb5ccb",
+    "tests/test_e5_guarded.py": "7ad9358463a6cfd7f3cffffb190dd9e4029e710ee821ef53bd1d26e9444cd910",
+    "e4_meta.py": "5e3a3ee71a1a88f68952438317f1b903b602fe205d3a8580cc939c69872119bf",
+    "e4_des_recommendation.py": "de8d8a5ae1dc6e546b8f32e6f730d3a3bd5b4646841a30e3e1278e619ba55833",
+    "e2_analysis.py": "39bf4848594c2a7b5a53191192ca9a9681bd9858952a26a8cef27cc78d5970ae",
+    "meta_des_experiments.py": "8f7b1028ad2c3fb6fc293fe6c5fbdab3948dd80ac57cdcae0186d8effe9bb779"
+  },
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "sklearn": "1.9.1",
+    "scipy": "1.17.1"
+  },
+  "seed": 101,
+  "margin_grid_pct": [
+    0.0,
+    1.0,
+    2.0,
+    3.0,
+    5.0,
+    7.5,
+    10.0,
+    15.0,
+    20.0,
+    30.0,
+    50.0,
+    null
+  ],
+  "outer": "leave one E4 family out",
+  "inner": "up to 5 shuffled GroupKFold splits on dataset IDs; whole families stay together",
+  "training": {
+    "unit": "one row per dataset; mean of training-only E4 fold meta-features",
+    "target": "for each challenger, log SERA default - log SERA challenger, after summing dataset folds",
+    "target_floor": "1e-12 times the largest SERA in that dataset, at least 1e-300, used in fitting only",
+    "model": "multi-output Ridge (alpha=1), training-only median imputation and standardization",
+    "weight": "each family has total weight one; datasets within a family split that weight equally"
+  },
+  "decision": "for each test fold, switch to the highest scoring challenger iff its predicted relative gain is strictly above the margin; None means keep the default on every fold",
+  "calibration": "maximize mean realized gain in inner OOF, summing SERA over folds per task and averaging task gains within each family before averaging families; ties within 1e-10 pp keep the larger margin",
+  "comparisons": [
+    "DEFAULT",
+    "PAIR_NO_MARGIN",
+    "PAIR_GUARDED",
+    "E4_META_PERF"
+  ],
+  "primary": "family-balanced mean paired relative SERA gain versus the fixed default; percentile bootstrap on the same family-level means",
+  "family_bootstrap": {
+    "seed": 20261125,
+    "draws": 10000
+  },
+  "secondary": "dataset median; per-family and per-dataset gains; W/T/L; action frequency; SERA deterioration of at least 5%; global MAE versus the default",
+  "excluded": "the E4 cohort of 18 previously evaluated held-out datasets"
+}

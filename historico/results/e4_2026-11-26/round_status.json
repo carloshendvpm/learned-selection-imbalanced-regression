@@ -1,0 +1,8 @@
+{
+  "status": "invalidated and excluded from the definitive E4 run",
+  "reason": "The original meta-level command raised NameError while publishing its training ledger; intermediate CSVs were not interpreted.",
+  "changes": "Bind the existing atomic JSON writer correctly, add the dataset-metrics export and prioritize large tasks in the worker queue. No experimental choices changed.",
+  "reserved_cohort_opened": false,
+  "replacement_output": "results/e4_2026-11-26_r2",
+  "replacement_protocol": "validation/e4_r2_protocol_before_run.json"
+}

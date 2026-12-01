@@ -1,0 +1,54 @@
+{
+  "completed_folds": 450,
+  "expected_folds": 450,
+  "datasets": 30,
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "metric_evaluations": 6750,
+  "failures": 0,
+  "exact_value_families": 27,
+  "dependency_groups": [
+    [
+      "a1",
+      "a2",
+      "a3",
+      "a7"
+    ]
+  ],
+  "primary_comparison": {
+    "unit": "dataset",
+    "method": "meta_relevance_tuned",
+    "baseline": "rf_relevance_pool",
+    "n_units": 30,
+    "wins": 4,
+    "ties": 0,
+    "losses": 26,
+    "median_sera_gain_pct": -7.123996663285145,
+    "median_rare_mae_degradation_pct": 3.639189233046264,
+    "wilcoxon_p": 4.968419671058655e-05,
+    "holm_p_all_48": 0.0012421049177646637
+  },
+  "reference_pool_comparison": {
+    "unit": "dataset",
+    "method": "meta_relevance_tuned",
+    "baseline": "pool_mean",
+    "n_units": 30,
+    "wins": 13,
+    "ties": 0,
+    "losses": 17,
+    "median_sera_gain_pct": -0.6193821577060636,
+    "median_rare_mae_degradation_pct": -1.004186488696936,
+    "wilcoxon_p": 0.10039735585451126,
+    "holm_p_all_48": 0.5276314057409763
+  },
+  "folds_without_rare": 22,
+  "folds_fewer_than_five_rare": 132,
+  "total_fold_seconds": 4530.935335939999,
+  "code_sha256": "d216dfeeeb6e47fb9ee4312a00f52c23828aa272bb9e3ace7cf6fa60adc0dc6a",
+  "audited": true,
+  "complete": true,
+  "scope": "Exploratório; mesmas bases examinadas antes. Sementes não são novas amostras independentes; agrupamento de família é mínimo e não garante independência."
+}

@@ -1,0 +1,5 @@
+cohort,pool,component_fold_slots,discarded,folds_with_discard,total_folds
+development,EXPM,1545,168,168,515
+development,EXPP,1545,255,255,515
+holdout,EXPM,270,15,15,90
+holdout,EXPP,270,31,31,90

@@ -1,0 +1,9 @@
+{
+  "folds": 605,
+  "queries": 130586,
+  "max_predicted_fixed_parity_error": 0.0,
+  "oof_sha256_per_fold": 605,
+  "train_objective_regional_strictly_lower": 589,
+  "degenerate_folds": 0,
+  "numerical_fallback_regions": 80
+}

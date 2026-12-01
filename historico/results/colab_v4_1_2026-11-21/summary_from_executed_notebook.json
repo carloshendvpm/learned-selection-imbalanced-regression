@@ -1,0 +1,50 @@
+{
+  "completed_folds": 150,
+  "expected_folds": 150,
+  "datasets": 30,
+  "seeds": [
+    101
+  ],
+  "evaluations": 1500,
+  "failures": 0,
+  "audited": true,
+  "primary_comparison": {
+    "unit": "dataset",
+    "method": "dynamic_sera",
+    "baseline": "static_guarded",
+    "n_units": 30,
+    "wins": 22,
+    "ties": 0,
+    "losses": 8,
+    "median_sera_gain_pct": 1.1559400469712653,
+    "median_rare_mae_degradation_pct": -0.5685315218380125,
+    "sera_gain_units": 30,
+    "rare_mae_units": 30,
+    "wilcoxon_p": 0.029325857758522034,
+    "holm_p_all_16": 0.38123615086078644
+  },
+  "reference_rf": {
+    "unit": "dataset",
+    "method": "dynamic_sera",
+    "baseline": "rf_full",
+    "n_units": 30,
+    "wins": 23,
+    "ties": 0,
+    "losses": 7,
+    "median_sera_gain_pct": 7.8761355599684855,
+    "median_rare_mae_degradation_pct": -10.79257605251911,
+    "sera_gain_units": 30,
+    "rare_mae_units": 30,
+    "wilcoxon_p": 0.009301122277975082,
+    "holm_p_all_16": 0.13951683416962624
+  },
+  "practical_screen_passed": false,
+  "exact_value_families": 27,
+  "folds_without_rare": 4,
+  "validation_without_rare": 8,
+  "seconds": 6427.770275966,
+  "code_sha256": "02d69f726e4642216f156a2312f3a6be690eea7b293e81bf0a5dcde480a8f8fa",
+  "analysis_sha256": "0a357268cdb42cf44a8aaad5300b15a5351f2a535079371e276dc49dde5d2ef7",
+  "scope": "Exploratório, mesmas bases. Significância corrigida e critério prático são reportados separadamente.",
+  "complete": true
+}

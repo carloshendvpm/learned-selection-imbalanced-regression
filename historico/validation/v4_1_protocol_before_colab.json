@@ -1,0 +1,146 @@
+{
+  "registered_utc": "2026-11-21T21:13:42.186456+00:00",
+  "production": {
+    "version": "v4.1",
+    "code_sha256": "02d69f726e4642216f156a2312f3a6be690eea7b293e81bf0a5dcde480a8f8fa",
+    "config": {
+      "n_splits": 5,
+      "outer_seeds": [
+        101
+      ],
+      "crossfit_splits": 3,
+      "validation_fraction": 0.2,
+      "rf_trees": 100,
+      "rf_min_leaf": 2,
+      "relevance_lambda": 4.0,
+      "relevance_threshold": 0.8,
+      "neighbors": 7,
+      "gate_penalties": [
+        0.01,
+        0.1,
+        1.0
+      ],
+      "gate_prior_smoothing": 0.1,
+      "alphas": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "max_iter": 300,
+      "n_jobs": 2
+    },
+    "experts": [
+      "rf_full",
+      "rf_relevance_full",
+      "rf_ro_full",
+      "rf_wercs_full"
+    ],
+    "methods": [
+      "rf_full",
+      "rf_relevance_full",
+      "rf_ro_full",
+      "rf_wercs_full",
+      "pool_mean",
+      "single_best_val",
+      "static_sera_raw",
+      "static_guarded",
+      "dynamic_sera",
+      "dynamic_sera_hardness"
+    ],
+    "primary_candidate": "dynamic_sera",
+    "primary_reference": "static_guarded",
+    "primary_metric": "sera_scaled",
+    "scope": "Exploratório: as mesmas 30 bases já foram examinadas. Sem confirmação independente.",
+    "data": "Fontes fixas da V3, Airfoil UCI canônico; grupos por preditores idênticos.",
+    "relevance": "PCHIP exploratória preservada para controle entre métodos; não equivale à função IRon. Ajustada só no treino de seleção e congelada até a avaliação externa.",
+    "inner_validation": "20% dos grupos externos retidos. Nenhum alvo de validação entra nas features OOF ou nos ajustes candidatos. Configurações escolhidas só nessa validação.",
+    "crossfit": "K=3 por grupos: cabeça consulta exclui seu fold; cada banco histórico usa modelo que exclui simultaneamente fold da consulta e fold histórico. Modelos por pares não ordenados são compartilhados.",
+    "refit": "Após escolha, quatro especialistas são reajustados em todo treino externo. Gate mantém ajuste feito nos 80% internos; banco final OOF usa todo treino externo. Diferenças de tamanho entre treino OOF e refit são registradas.",
+    "specialists": "RF 100 árvores min_leaf2. Ponderado usa 1+4phi. RO replica raros até paridade, sem interpolar. WERCS resreg0.2 over=.5 under=.5 noise=False. Reamostragem somente no treino de cada ajuste.",
+    "gate": "Escores lineares com inclinações e interceptos por especialista; softmax. 36 parâmetros sem hardness e 44 com hardness. Prior (1-eps)*estático+eps/M, eps=.1 fixo, evita aprisionamento quando peso estático é zero. Otimização conjunta da SERA normalizada pela SERA estática no meta-treino; regularização L2 ao logit do prior.",
+    "static": "Pesos convexos globais por SERA OOF, sem penalidade adicional. static_guarded escolhe RF ou estático na mesma validação.",
+    "conservative_choice": "Empates rtol1e-10/atol1e-12 preferem RF, estático, menor alpha e maior penalidade. Zero relevância na seleção usa MSE normalizado e é registrado.",
+    "hardness": "Ablação própria: média e desvio de h=mean(error_normalizado²)/(1+mean(error_normalizado²)) nos vizinhos históricos honestos. Não é reprodução da fórmula InHaR.",
+    "features": [
+      "local_mae",
+      "local_mse",
+      "local_sera",
+      "local_signed_bias",
+      "deviation_from_pool",
+      "query_pool_spread",
+      "relative_prediction",
+      "neighbor_distance",
+      "historical_hardness",
+      "historical_hardness_spread"
+    ],
+    "statistics": "Agregação por dataset/semente e dataset; sensibilidade de famílias mínimas da V3. Comparações e Holm definidos em analyze_v4.py.",
+    "practical_progression": "Diagnosticar efeito vs mesmo pool estático e RF; não atribuir ganho do pool ao gate. Sem nova busca após consultar teste.",
+    "practical_screen": {
+      "wins_vs_static_guarded": 18,
+      "median_sera_gain_vs_static_pct": 2.0,
+      "median_rare_mae_degradation_max_pct": 0.0,
+      "median_sera_gain_vs_rf_must_be_positive": true,
+      "note": "Triagem prática exploratória, não padrão científico universal; significância pareada corrigida é reportada separadamente."
+    },
+    "references": [
+      "https://www.cin.ufpe.br/~gdcc/papers/2015-ijcnn-cruz.pdf",
+      "https://arxiv.org/abs/2206.09991",
+      "https://arxiv.org/html/2607.20173v1"
+    ]
+  },
+  "analysis_sha256": "0a357268cdb42cf44a8aaad5300b15a5351f2a535079371e276dc49dde5d2ef7",
+  "comparisons": [
+    [
+      "dynamic_sera",
+      "static_guarded"
+    ],
+    [
+      "dynamic_sera",
+      "rf_full"
+    ],
+    [
+      "dynamic_sera",
+      "single_best_val"
+    ],
+    [
+      "dynamic_sera_hardness",
+      "dynamic_sera"
+    ],
+    [
+      "dynamic_sera_hardness",
+      "static_guarded"
+    ],
+    [
+      "dynamic_sera_hardness",
+      "rf_full"
+    ],
+    [
+      "static_guarded",
+      "rf_full"
+    ],
+    [
+      "static_guarded",
+      "pool_mean"
+    ]
+  ],
+  "change_reason": "Teste sintético com prior one-hot revelou aprisionamento. Suavização fixa .1; nenhuma seleção por resultado de teste real. Tentativa v4.0 preservada em outra pasta.",
+  "functional_pilot": {
+    "datasets": [
+      "cocomo_numeric",
+      "pdgfr",
+      "a1",
+      "forestFires",
+      "airfoild",
+      "abalone",
+      "wine_quality",
+      "california"
+    ],
+    "rf_trees": 5,
+    "max_folds": 1
+  },
+  "registered_for_colab_utc": "2026-11-21T21:15:57.843894+00:00",
+  "notebook_sha256": "d0a8dcfc98ede4ff25f130bf438ddf22a1d1d4251939dd9c9d264223acfff8bf",
+  "tests_passed": 30,
+  "account": "[conta removida]",
+  "colab_url": "[archived Colab link omitted]"
+}

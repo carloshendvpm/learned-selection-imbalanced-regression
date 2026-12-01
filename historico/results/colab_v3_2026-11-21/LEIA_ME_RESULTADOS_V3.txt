@@ -1,0 +1,50 @@
+RESULTADOS V3 — 21/11/2026
+
+Execução concluída no Google Colab: 30 datasets, 5 folds, 3 sementes,
+15 métodos; 450 folds, 6.750 avaliações, zero falhas. Auditoria em nuvem
+concluída sem divergências. O notebook executado preserva os resultados.
+
+Comparação com a média do ensemble (SERA; ganho mediano positivo é melhor):
+META-DES adaptado ajustado: 13 vitórias / 30, ganho -0,62%.
+Combinação local por SERA: 23 / 30, ganho +3,28%.
+Combinação convexa global por SERA: 22 / 30, ganho +4,52%.
+Os dois últimos ganhos não são significativos após Holm em 48 comparações
+(p ajustado 0,157 para ambos). Os três perdem para RF com treino completo
+em 30/30 bases. O META-DES adaptado perde para RF ponderado por relevância
+com os mesmos exemplos de treino do pool em 26/30 bases; sua SERA é 7,12%
+maior na mediana (p de Holm 0,00124). Mesmo conjunto de treino do pool não
+implica mesma arquitetura ou mesmo orçamento computacional.
+
+Conclusão: esta configuração não demonstra superioridade do META-DES
+adaptado. Combinação direta por SERA é uma hipótese exploratória mais
+promissora que competência binária; ainda exige controles fortes e novas
+bases antes de alegar vantagem. Um artigo de avaliação/diagnóstico pode
+ser sustentado por esta evidência; um artigo de superioridade não.
+
+Limites: mesmas bases já examinadas; sementes não são novas amostras
+independentes. Agrupamento mínimo de famílias resulta em 27 unidades.
+Airfoil usa alvo canônico UCI; divisões agrupam preditores idênticos.
+22 folds não têm raros e 132 têm menos de cinco raros. Relevância PCHIP
+exploratória, sem validação IRon. Categorias codificadas tratadas como
+numéricas também limitam a interpolação SMOTER. Consulte README e protocolo.
+
+PRESERVAÇÃO ATUALIZADA
+O pacote de revisão foi baixado e seu SHA256 verificado. A pasta review/
+contém os 450 relatórios, divisões, tabelas e fontes da rodada.
+O novo diagnóstico pós-hoc está em posthoc_oracle/ e DIAGNOSTICO_V3.html.
+O notebook atualizado foi salvo no Drive da conta confirmada
+[conta removida] e também foi baixado para esta pasta.
+Não houve novos treinamentos nesta etapa.
+
+O melhor membro escolhido com acesso ao alvo vence RF full em 29/30 bases.
+Isso indica espaço retrospectivo, sem provar que essa escolha é aprendível.
+O META-DES captura -1,22% da melhoria até o oráculo convexo na mediana,
+a combinação local 3,91% e a global 5,42%. Os oráculos são exclusivamente
+diagnósticos e nunca foram usados para ajustar os modelos.
+
+Os arquivos completos por consulta (353 MiB) não foram baixados.
+O arquivo original na VM é temporário; não considere esse arquivo
+preservado pelo notebook do Drive. O código permite reproduzir a execução.
+SHA256 ZIP completo: 833c2127ecf0a9c1553150ee6829f11749c0648b61fd78a7bbd1eb0349a8e06d
+
+Colab preservado: [archived Colab link omitted]

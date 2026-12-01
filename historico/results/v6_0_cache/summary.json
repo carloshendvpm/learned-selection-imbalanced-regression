@@ -1,0 +1,26 @@
+{
+  "datasets": 30,
+  "folds": 150,
+  "evaluations": 1200,
+  "primary": {
+    "method": "selective_budget",
+    "baseline": "fixed_budget",
+    "datasets": 30,
+    "families_with_gain": 27,
+    "wins": 15,
+    "ties": 2,
+    "losses": 13,
+    "median_sera_gain_pct": 0.0336089754,
+    "median_family_gain_pct": 0.0448586846,
+    "family_bootstrap_95_lower_pct": -0.6081304109,
+    "family_bootstrap_95_upper_pct": 0.4345365406,
+    "median_mae_change_vs_anchor_pct": 0.1814370751,
+    "median_rare_mae_change_pct": 0.0006329027,
+    "datasets_meeting_mae_budget": 27,
+    "wins_meeting_mae_budget": 14,
+    "practical_wins_meeting_mae_budget": 2,
+    "mean_test_budget_violation_fraction": 0.1533333333,
+    "mean_changed_fraction": 0.1826807938
+  },
+  "source_audit": "partition, labels, relevance and static prediction"
+}

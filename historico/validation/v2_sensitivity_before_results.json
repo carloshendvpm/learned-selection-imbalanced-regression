@@ -1,0 +1,8 @@
+{
+  "registered_at_utc": "2026-11-21T01:56:16.312593+00:00",
+  "trigger": "Auditoria externa de integridade antes de examinar as comparações finais da v2.",
+  "evidence": "validation/uci_airfoil_audit/comparison.json",
+  "fixed_primary_analysis": "30 datasets originais e protocolo v2 preservados.",
+  "sensitivity": "Recalcular ranks e comparações excluindo somente airfoild; divulgar lado a lado com os 30. Exclusão por discrepância verificável com fonte primária, não por desempenho.",
+  "optional_corrected_dataset": "Executar protocolo v2 sem ajustes no Airfoil original da UCI, separado do benchmark de 30; alvo e preditores da fonte canônica, preservar proveniência."
+}

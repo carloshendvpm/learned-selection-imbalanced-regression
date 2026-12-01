@@ -1,0 +1,601 @@
+dataset,fold,rare_pool,rare_dsel,rare_meta,rare_test,meta_positive_fraction,fallback_uniform,fallback_relevance,notes
+a1,0,6,3,6,2,0.36444444444444446,0.65,0.7,dsel: apenas 3 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+a1,1,15,7,5,1,0.38296296296296295,0.2,0.2,test: apenas 1 casos relevantes pela função do piloto.
+a1,2,6,0,3,0,0.4222222222222222,0.35,0.35,dsel: apenas 0 casos relevantes pela função do piloto.; meta: apenas 3 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+a1,3,5,0,2,0,0.41703703703703704,0.25,0.2,dsel: apenas 0 casos relevantes pela função do piloto.; meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+a1,4,11,8,14,2,0.26296296296296295,0.35,0.45,test: apenas 2 casos relevantes pela função do piloto.
+a1,5,7,4,4,5,0.34296296296296297,0.5,0.55,dsel: apenas 4 casos relevantes pela função do piloto.; meta: apenas 4 casos relevantes pela função do piloto.
+a1,6,4,1,2,0,0.31851851851851853,0.2,0.2,pool: apenas 4 casos relevantes pela função do piloto.; dsel: apenas 1 casos relevantes pela função do piloto.; meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+a1,7,7,3,7,0,0.3340740740740741,0.5,0.5,dsel: apenas 3 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+a1,8,9,2,7,2,0.3348148148148148,0.5263157894736842,0.47368421052631576,dsel: apenas 2 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+a1,9,5,3,4,2,0.39925925925925926,0.2631578947368421,0.2631578947368421,dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 4 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+a1,10,3,2,0,2,0.47333333333333333,0.35,0.35,pool: apenas 3 casos relevantes pela função do piloto.; dsel: apenas 2 casos relevantes pela função do piloto.; meta: apenas 0 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+a1,11,5,3,1,0,0.4096296296296296,0.35,0.4,dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+a1,12,2,3,3,1,0.42518518518518517,0.4,0.4,pool: apenas 2 casos relevantes pela função do piloto.; dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 3 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+a1,13,12,4,10,6,0.3466666666666667,0.4,0.4,dsel: apenas 4 casos relevantes pela função do piloto.
+a1,14,8,9,6,5,0.3711111111111111,0.3,0.35,
+a1,15,14,9,7,2,0.35259259259259257,0.5,0.65,test: apenas 2 casos relevantes pela função do piloto.
+a1,16,10,0,5,1,0.42148148148148146,0.1,0.1,dsel: apenas 0 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+a1,17,4,0,2,0,0.3762962962962963,0.25,0.3,pool: apenas 4 casos relevantes pela função do piloto.; dsel: apenas 0 casos relevantes pela função do piloto.; meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+a1,18,3,1,1,2,0.3814814814814815,0.21052631578947367,0.21052631578947367,pool: apenas 3 casos relevantes pela função do piloto.; dsel: apenas 1 casos relevantes pela função do piloto.; meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+a1,19,2,3,3,1,0.45555555555555555,0.2631578947368421,0.2631578947368421,pool: apenas 2 casos relevantes pela função do piloto.; dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 3 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+a2,0,7,4,1,1,0.34814814814814815,0.1,0.1,dsel: apenas 4 casos relevantes pela função do piloto.; meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+a2,1,5,3,1,1,0.3688888888888889,0.25,0.25,dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+a2,2,7,7,9,4,0.30518518518518517,0.7,0.75,test: apenas 4 casos relevantes pela função do piloto.
+a2,3,5,3,3,3,0.3274074074074074,0.5,0.55,dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 3 casos relevantes pela função do piloto.; test: apenas 3 casos relevantes pela função do piloto.
+a2,4,6,10,8,3,0.3362962962962963,0.45,0.5,test: apenas 3 casos relevantes pela função do piloto.
+a2,5,8,7,8,1,0.2748148148148148,0.6,0.65,test: apenas 1 casos relevantes pela função do piloto.
+a2,6,4,2,3,1,0.4059259259259259,0.45,0.45,pool: apenas 4 casos relevantes pela função do piloto.; dsel: apenas 2 casos relevantes pela função do piloto.; meta: apenas 3 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+a2,7,9,1,2,1,0.35703703703703704,0.35,0.35,dsel: apenas 1 casos relevantes pela função do piloto.; meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+a2,8,8,0,2,0,0.3674074074074074,0.42105263157894735,0.42105263157894735,dsel: apenas 0 casos relevantes pela função do piloto.; meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+a2,9,9,5,7,1,0.3288888888888889,0.47368421052631576,0.5263157894736842,test: apenas 1 casos relevantes pela função do piloto.
+a2,10,10,10,3,1,0.22740740740740742,0.5,0.6,meta: apenas 3 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+a2,11,4,7,3,1,0.30592592592592593,0.65,0.65,pool: apenas 4 casos relevantes pela função do piloto.; meta: apenas 3 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+a2,12,6,2,4,1,0.3088888888888889,0.45,0.6,dsel: apenas 2 casos relevantes pela função do piloto.; meta: apenas 4 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+a2,13,11,5,9,2,0.24296296296296296,0.75,0.85,test: apenas 2 casos relevantes pela função do piloto.
+a2,14,6,3,4,0,0.2903703703703704,0.3,0.3,dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 4 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+a2,15,4,3,5,2,0.35185185185185186,0.05,0.05,pool: apenas 4 casos relevantes pela função do piloto.; dsel: apenas 3 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+a2,16,11,5,10,2,0.2777777777777778,0.55,0.7,test: apenas 2 casos relevantes pela função do piloto.
+a2,17,8,7,6,6,0.25925925925925924,0.7,0.8,
+a2,18,1,5,8,1,0.2748148148148148,0.3684210526315789,0.5789473684210527,pool: apenas 1 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+a2,19,10,2,1,2,0.29777777777777775,0.5263157894736842,0.5263157894736842,dsel: apenas 2 casos relevantes pela função do piloto.; meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+a3,0,9,9,4,2,0.24,0.35,0.45,meta: apenas 4 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+a3,1,10,3,5,4,0.25851851851851854,0.75,0.85,dsel: apenas 3 casos relevantes pela função do piloto.; test: apenas 4 casos relevantes pela função do piloto.
+a3,2,8,7,1,0,0.3325925925925926,0.25,0.25,meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+a3,3,10,3,1,2,0.32666666666666666,0.25,0.4,dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+a3,4,11,3,6,2,0.2644444444444444,0.2,0.35,dsel: apenas 3 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+a3,5,7,3,4,3,0.30592592592592593,0.5,0.6,dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 4 casos relevantes pela função do piloto.; test: apenas 3 casos relevantes pela função do piloto.
+a3,6,10,8,2,2,0.3503703703703704,0.25,0.25,meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+a3,7,9,9,12,1,0.2311111111111111,0.9,0.9,test: apenas 1 casos relevantes pela função do piloto.
+a3,8,12,6,11,2,0.22296296296296297,0.47368421052631576,0.631578947368421,test: apenas 2 casos relevantes pela função do piloto.
+a3,9,10,3,5,1,0.302962962962963,0.3157894736842105,0.3684210526315789,dsel: apenas 3 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+a3,10,12,10,12,3,0.16962962962962963,0.8,0.9,test: apenas 3 casos relevantes pela função do piloto.
+a3,11,11,4,6,3,0.2437037037037037,0.45,0.65,dsel: apenas 4 casos relevantes pela função do piloto.; test: apenas 3 casos relevantes pela função do piloto.
+a3,12,6,4,4,5,0.3022222222222222,0.35,0.4,dsel: apenas 4 casos relevantes pela função do piloto.; meta: apenas 4 casos relevantes pela função do piloto.
+a3,13,13,2,6,3,0.20666666666666667,0.65,0.5,dsel: apenas 2 casos relevantes pela função do piloto.; test: apenas 3 casos relevantes pela função do piloto.
+a3,14,10,2,9,1,0.24222222222222223,0.6,0.75,dsel: apenas 2 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+a3,15,10,3,2,2,0.3585185185185185,0.3,0.25,dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+a3,16,11,3,2,0,0.4014814814814815,0.45,0.5,dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+a3,17,17,4,13,3,0.1511111111111111,0.95,1.0,dsel: apenas 4 casos relevantes pela função do piloto.; test: apenas 3 casos relevantes pela função do piloto.
+a3,18,9,10,4,1,0.26666666666666666,0.47368421052631576,0.5789473684210527,meta: apenas 4 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+a3,19,12,11,5,3,0.21481481481481482,0.7894736842105263,0.7368421052631579,test: apenas 3 casos relevantes pela função do piloto.
+a7,0,13,3,5,4,0.2362962962962963,0.35,0.3,dsel: apenas 3 casos relevantes pela função do piloto.; test: apenas 4 casos relevantes pela função do piloto.
+a7,1,11,7,4,4,0.2237037037037037,0.6,0.65,meta: apenas 4 casos relevantes pela função do piloto.; test: apenas 4 casos relevantes pela função do piloto.
+a7,2,11,4,8,2,0.22962962962962963,0.75,0.85,dsel: apenas 4 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+a7,3,10,4,3,2,0.2962962962962963,0.4,0.6,dsel: apenas 4 casos relevantes pela função do piloto.; meta: apenas 3 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+a7,4,12,3,2,2,0.3325925925925926,0.1,0.3,dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+a7,5,7,2,4,1,0.2992592592592593,0.2,0.35,dsel: apenas 2 casos relevantes pela função do piloto.; meta: apenas 4 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+a7,6,13,4,7,2,0.22740740740740742,0.6,0.85,dsel: apenas 4 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+a7,7,10,3,2,3,0.22814814814814816,0.45,0.45,dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 3 casos relevantes pela função do piloto.
+a7,8,14,4,8,1,0.21481481481481482,0.47368421052631576,0.7894736842105263,dsel: apenas 4 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+a7,9,12,4,8,2,0.23407407407407407,0.5789473684210527,0.7894736842105263,dsel: apenas 4 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+a7,10,10,5,8,2,0.18444444444444444,0.65,0.9,test: apenas 2 casos relevantes pela função do piloto.
+a7,11,9,9,7,2,0.22518518518518518,0.55,0.8,test: apenas 2 casos relevantes pela função do piloto.
+a7,12,10,8,6,2,0.21259259259259258,0.7,0.75,test: apenas 2 casos relevantes pela função do piloto.
+a7,13,9,5,4,1,0.2785185185185185,0.3,0.25,meta: apenas 4 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+a7,14,10,8,7,2,0.21259259259259258,0.45,0.6,test: apenas 2 casos relevantes pela função do piloto.
+a7,15,12,4,9,2,0.21925925925925926,0.35,0.55,dsel: apenas 4 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+a7,16,10,10,6,1,0.2414814814814815,0.75,0.8,test: apenas 1 casos relevantes pela função do piloto.
+a7,17,10,5,7,5,0.3088888888888889,0.2,0.35,
+a7,18,9,2,10,5,0.1985185185185185,0.47368421052631576,0.5789473684210527,dsel: apenas 2 casos relevantes pela função do piloto.
+a7,19,12,6,3,4,0.24,0.21052631578947367,0.15789473684210525,meta: apenas 3 casos relevantes pela função do piloto.; test: apenas 4 casos relevantes pela função do piloto.
+abalone,0,203,93,96,46,0.21847517730496455,0.8971291866028708,0.9760765550239234,
+abalone,1,207,92,94,45,0.2324822695035461,0.9425837320574163,0.9593301435406698,
+abalone,2,208,93,100,37,0.22322695035460993,0.937799043062201,0.9641148325358851,
+abalone,3,206,99,99,34,0.220531914893617,0.930622009569378,0.9449760765550239,
+abalone,4,188,95,98,57,0.23627659574468085,0.9497607655502392,0.9354066985645934,
+abalone,5,200,86,106,46,0.2195390070921986,0.9712918660287081,0.9712918660287081,
+abalone,6,183,91,106,58,0.2224113475177305,0.9593301435406698,0.9736842105263158,
+abalone,7,205,91,100,42,0.21205673758865248,0.988009592326139,0.9712230215827338,
+abalone,8,214,96,97,31,0.22592198581560283,0.9544364508393285,0.9568345323741008,
+abalone,9,206,97,93,42,0.22698581560283687,0.947242206235012,0.9664268585131894,
+abalone,10,207,103,90,38,0.23166666666666666,0.9425837320574163,0.9736842105263158,
+abalone,11,203,91,102,42,0.21858156028368794,0.9617224880382775,0.9904306220095693,
+abalone,12,183,91,114,50,0.2271985815602837,0.8995215311004785,0.937799043062201,
+abalone,13,204,88,99,47,0.24687943262411347,0.8875598086124402,0.9282296650717703,
+abalone,14,207,97,95,39,0.21833333333333332,0.9138755980861244,0.9473684210526315,
+abalone,15,202,83,103,50,0.21088652482269504,0.937799043062201,0.9736842105263158,
+abalone,16,176,103,104,55,0.21921985815602837,0.9330143540669856,0.9856459330143541,
+abalone,17,214,101,86,37,0.22641843971631206,0.9904076738609112,0.9640287769784173,
+abalone,18,199,112,92,35,0.24670212765957447,0.9136690647482014,0.8896882494004796,
+abalone,19,203,90,100,45,0.22315602836879433,0.8800959232613909,0.8920863309352518,
+acceleration,0,16,10,9,3,0.604017094017094,0.017241379310344827,0.022988505747126436,test: apenas 3 casos relevantes pela função do piloto.
+acceleration,1,29,6,13,9,0.5744444444444444,0.06896551724137931,0.06321839080459771,
+acceleration,2,25,16,12,8,0.601965811965812,0.0,0.023121387283236993,
+acceleration,3,29,12,12,3,0.5758119658119658,0.005780346820809248,0.011560693641618497,test: apenas 3 casos relevantes pela função do piloto.
+acceleration,4,24,13,7,5,0.6027350427350427,0.04046242774566474,0.028901734104046242,
+acceleration,5,17,9,5,3,0.6092307692307692,0.028901734104046242,0.046242774566473986,test: apenas 3 casos relevantes pela função do piloto.
+acceleration,6,21,10,6,1,0.6084615384615385,0.011560693641618497,0.011560693641618497,test: apenas 1 casos relevantes pela função do piloto.
+acceleration,7,16,7,8,7,0.598974358974359,0.03468208092485549,0.028901734104046242,
+acceleration,8,19,14,7,4,0.5982905982905983,0.03468208092485549,0.04046242774566474,test: apenas 4 casos relevantes pela função do piloto.
+acceleration,9,18,10,6,4,0.5959829059829059,0.028901734104046242,0.028901734104046242,test: apenas 4 casos relevantes pela função do piloto.
+acceleration,10,14,10,12,5,0.58,0.04597701149425287,0.05747126436781609,
+acceleration,11,14,11,8,5,0.606068376068376,0.028735632183908046,0.028735632183908046,
+acceleration,12,25,12,9,11,0.5854700854700855,0.03468208092485549,0.04046242774566474,
+acceleration,13,18,12,5,3,0.6234188034188034,0.011560693641618497,0.005780346820809248,test: apenas 3 casos relevantes pela função do piloto.
+acceleration,14,21,17,16,3,0.5781196581196582,0.011560693641618497,0.028901734104046242,test: apenas 3 casos relevantes pela função do piloto.
+acceleration,15,22,16,10,4,0.6082051282051282,0.023121387283236993,0.017341040462427744,test: apenas 4 casos relevantes pela função do piloto.
+acceleration,16,24,7,8,5,0.6078632478632479,0.03468208092485549,0.03468208092485549,
+acceleration,17,20,10,9,5,0.607008547008547,0.05202312138728324,0.04046242774566474,
+acceleration,18,25,8,17,4,0.5858974358974359,0.017341040462427744,0.017341040462427744,test: apenas 4 casos relevantes pela função do piloto.
+acceleration,19,16,8,9,5,0.6242735042735043,0.005780346820809248,0.005780346820809248,
+airfoild,0,63,24,33,11,0.32001972386587774,0.32450331125827814,0.5827814569536424,
+airfoild,1,60,30,29,13,0.3083826429980276,0.5231788079470199,0.6225165562913907,
+airfoild,2,54,30,35,12,0.2873767258382643,0.5298013245033113,0.6821192052980133,
+airfoild,3,59,30,33,9,0.31474926253687313,0.38,0.5533333333333333,
+airfoild,4,54,30,31,17,0.3024582104228122,0.4666666666666667,0.6066666666666667,
+airfoild,5,54,33,28,16,0.2847590953785644,0.44666666666666666,0.5866666666666667,
+airfoild,6,60,35,22,14,0.34503441494591935,0.3466666666666667,0.54,
+airfoild,7,62,28,32,9,0.2791543756145526,0.52,0.7,
+airfoild,8,56,34,29,12,0.28289085545722714,0.5333333333333333,0.5,
+airfoild,9,64,23,26,18,0.27699115044247785,0.7933333333333333,0.84,
+airfoild,10,51,33,32,16,0.2923076923076923,0.4768211920529801,0.6357615894039735,
+airfoild,11,57,28,36,10,0.32564102564102565,0.45695364238410596,0.7417218543046358,
+airfoild,12,64,28,35,5,0.27514792899408286,0.8211920529801324,0.9337748344370861,
+airfoild,13,71,17,26,17,0.31799410029498526,0.26666666666666666,0.31333333333333335,
+airfoild,14,60,31,27,13,0.3052114060963618,0.38,0.4533333333333333,
+airfoild,15,58,32,28,13,0.2910521140609636,0.34,0.4066666666666667,
+airfoild,16,56,33,27,16,0.2785644051130777,0.8133333333333334,0.86,
+airfoild,17,60,28,30,13,0.2889872173058014,0.4266666666666667,0.5666666666666667,
+airfoild,18,60,19,35,17,0.27246804326450347,0.49333333333333335,0.6466666666666666,
+airfoild,19,56,26,39,11,0.3023598820058997,0.5933333333333334,0.6666666666666666,
+analcatdata_apnea3,0,45,17,23,13,0.4297385620915033,0.28888888888888886,0.3333333333333333,
+analcatdata_apnea3,1,44,22,21,5,0.4241830065359477,0.13333333333333333,0.13333333333333333,
+analcatdata_apnea3,2,43,18,19,15,0.4781045751633987,0.28888888888888886,0.28888888888888886,
+analcatdata_apnea3,3,46,18,21,12,0.3964052287581699,0.26666666666666666,0.24444444444444444,
+analcatdata_apnea3,4,43,19,23,9,0.5016339869281046,0.13333333333333333,0.15555555555555556,
+analcatdata_apnea3,5,37,19,35,9,0.3,0.28888888888888886,0.3333333333333333,
+analcatdata_apnea3,6,42,14,24,5,0.5287581699346405,0.13333333333333333,0.15555555555555556,
+analcatdata_apnea3,7,44,26,18,9,0.43856209150326797,0.2,0.26666666666666666,
+analcatdata_apnea3,8,42,22,26,9,0.3084967320261438,0.26666666666666666,0.28888888888888886,
+analcatdata_apnea3,9,44,27,15,11,0.43300653594771243,0.28888888888888886,0.3111111111111111,
+analcatdata_apnea3,10,43,24,24,12,0.388562091503268,0.4,0.4444444444444444,
+analcatdata_apnea3,11,43,13,21,12,0.5209150326797386,0.2,0.24444444444444444,
+analcatdata_apnea3,12,43,26,25,12,0.3931372549019608,0.2222222222222222,0.24444444444444444,
+analcatdata_apnea3,13,43,18,24,9,0.4647058823529412,0.13333333333333333,0.15555555555555556,
+analcatdata_apnea3,14,42,20,23,12,0.34183006535947713,0.37777777777777777,0.4444444444444444,
+analcatdata_apnea3,15,45,21,20,8,0.48169934640522877,0.1111111111111111,0.17777777777777778,
+analcatdata_apnea3,16,42,21,24,10,0.43137254901960786,0.17777777777777778,0.2222222222222222,
+analcatdata_apnea3,17,41,24,27,7,0.36209150326797385,0.1111111111111111,0.17777777777777778,
+analcatdata_apnea3,18,45,22,21,9,0.3836601307189543,0.2222222222222222,0.3111111111111111,
+analcatdata_apnea3,19,41,25,24,7,0.39477124183006534,0.17777777777777778,0.26666666666666666,
+available_power,0,55,34,24,25,0.7544334975369458,0.016574585635359115,0.016574585635359115,
+available_power,1,73,22,24,10,0.7972085385878489,0.011049723756906077,0.016574585635359115,
+available_power,2,47,32,38,14,0.7701970443349754,0.011111111111111112,0.011111111111111112,
+available_power,3,64,20,33,12,0.7578817733990147,0.022222222222222223,0.016666666666666666,
+available_power,4,65,32,20,12,0.7477832512315271,0.011111111111111112,0.011111111111111112,
+available_power,5,62,26,27,12,0.7908866995073892,0.005555555555555556,0.005555555555555556,
+available_power,6,64,23,30,10,0.7760262725779967,0.005555555555555556,0.0,
+available_power,7,57,28,37,16,0.7251231527093596,0.022222222222222223,0.027777777777777776,
+available_power,8,58,36,33,14,0.7311165845648604,0.005555555555555556,0.011111111111111112,
+available_power,9,65,28,26,8,0.7775862068965518,0.0,0.005555555555555556,
+available_power,10,61,24,31,13,0.7458128078817734,0.027624309392265192,0.011049723756906077,
+available_power,11,52,35,29,13,0.7553366174055829,0.0,0.0,
+available_power,12,61,31,27,10,0.8067323481116585,0.011111111111111112,0.0,
+available_power,13,59,28,32,10,0.7727422003284072,0.011111111111111112,0.011111111111111112,
+available_power,14,57,38,33,10,0.7268472906403941,0.011111111111111112,0.011111111111111112,
+available_power,15,53,31,29,14,0.7618226600985222,0.022222222222222223,0.027777777777777776,
+available_power,16,64,24,28,13,0.7553366174055829,0.011111111111111112,0.016666666666666666,
+available_power,17,61,27,31,19,0.7444170771756978,0.005555555555555556,0.005555555555555556,
+available_power,18,57,15,35,14,0.8116584564860427,0.005555555555555556,0.005555555555555556,
+available_power,19,63,25,24,12,0.7672413793103449,0.011111111111111112,0.005555555555555556,
+boston,0,18,7,9,2,0.40906432748538013,0.1568627450980392,0.27450980392156865,test: apenas 2 casos relevantes pela função do piloto.
+boston,1,33,15,16,7,0.3327485380116959,0.43137254901960786,0.7450980392156863,
+boston,2,19,6,8,3,0.37339181286549705,0.1568627450980392,0.39215686274509803,test: apenas 3 casos relevantes pela função do piloto.
+boston,3,17,9,13,5,0.3675438596491228,0.4117647058823529,0.47058823529411764,
+boston,4,26,17,14,6,0.3073099415204678,0.8627450980392157,0.9215686274509803,
+boston,5,23,14,11,7,0.3280701754385965,0.49019607843137253,0.7254901960784313,
+boston,6,24,16,12,7,0.35906432748538014,0.4,0.44,
+boston,7,18,8,5,5,0.42280701754385963,0.28,0.14,
+boston,8,21,10,15,4,0.3280701754385965,0.86,0.98,test: apenas 4 casos relevantes pela função do piloto.
+boston,9,19,8,13,2,0.38391812865497077,0.22,0.44,test: apenas 2 casos relevantes pela função do piloto.
+boston,10,11,9,9,3,0.39766081871345027,0.23529411764705882,0.45098039215686275,test: apenas 3 casos relevantes pela função do piloto.
+boston,11,23,15,8,5,0.31900584795321635,0.6862745098039216,0.9411764705882353,
+boston,12,19,8,9,2,0.3546783625730994,0.23529411764705882,0.23529411764705882,test: apenas 2 casos relevantes pela função do piloto.
+boston,13,27,13,13,4,0.3453216374269006,0.3333333333333333,0.6666666666666666,test: apenas 4 casos relevantes pela função do piloto.
+boston,14,26,4,12,4,0.38421052631578945,0.27450980392156865,0.2549019607843137,dsel: apenas 4 casos relevantes pela função do piloto.; test: apenas 4 casos relevantes pela função do piloto.
+boston,15,18,12,13,3,0.37777777777777777,0.29411764705882354,0.7058823529411765,test: apenas 3 casos relevantes pela função do piloto.
+boston,16,21,9,12,7,0.34941520467836257,0.32,0.58,
+boston,17,17,8,10,5,0.3684210526315789,0.26,0.22,
+boston,18,27,20,8,9,0.3195906432748538,0.38,0.58,
+boston,19,21,13,9,4,0.37280701754385964,0.34,0.36,test: apenas 4 casos relevantes pela função do piloto.
+california,0,579,302,289,131,0.40080390467987365,0.47044573643410853,0.5537790697674418,
+california,1,566,302,312,129,0.40541917886879125,0.49709302325581395,0.5721899224806202,
+california,2,564,280,278,128,0.41008469710020096,0.45251937984496127,0.5397286821705426,
+california,3,573,328,277,124,0.4036032156187195,0.47141472868217055,0.5198643410852714,
+california,4,557,290,291,111,0.4039405684754522,0.5135658914728682,0.5838178294573644,
+california,5,555,240,279,135,0.41420470858455355,0.4423449612403101,0.5256782945736435,
+california,6,572,261,264,117,0.40917312661498706,0.45542635658914726,0.5348837209302325,
+california,7,556,262,288,124,0.41169968418030434,0.41375968992248063,0.5043604651162791,
+california,8,544,288,279,132,0.40944587998851567,0.45348837209302323,0.5150193798449613,
+california,9,567,279,260,122,0.40023686477174847,0.4946705426356589,0.5528100775193798,
+california,10,534,298,277,119,0.4107163364915303,0.45591085271317827,0.5319767441860465,
+california,11,553,287,268,125,0.42366494401378124,0.4888565891472868,0.561531007751938,
+california,12,568,280,288,118,0.40229687051392476,0.43992248062015504,0.5125968992248062,
+california,13,579,265,267,132,0.4093238587424634,0.4752906976744186,0.5402131782945736,
+california,14,552,295,261,118,0.407213608957795,0.4878875968992248,0.5658914728682171,
+california,15,547,290,276,122,0.409130060292851,0.4675387596899225,0.5314922480620154,
+california,16,556,275,297,122,0.414900947459087,0.45251937984496127,0.5343992248062015,
+california,17,573,284,319,136,0.40165087568188346,0.4641472868217054,0.5411821705426356,
+california,18,574,284,261,122,0.39666953775480907,0.4811046511627907,0.5426356589147286,
+california,19,590,290,289,135,0.4014714326729831,0.4956395348837209,0.5770348837209303,
+cocomo_numeric,0,3,3,3,1,0.5047619047619047,0.6666666666666666,0.6666666666666666,pool: apenas 3 casos relevantes pela função do piloto.; dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 3 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+cocomo_numeric,1,3,2,4,1,0.5023809523809524,0.8333333333333334,0.8333333333333334,pool: apenas 3 casos relevantes pela função do piloto.; dsel: apenas 2 casos relevantes pela função do piloto.; meta: apenas 4 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+cocomo_numeric,2,5,0,3,0,0.44285714285714284,0.16666666666666666,0.16666666666666666,dsel: apenas 0 casos relevantes pela função do piloto.; meta: apenas 3 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+cocomo_numeric,3,4,3,1,0,0.7166666666666667,0.0,0.0,pool: apenas 4 casos relevantes pela função do piloto.; dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+cocomo_numeric,4,4,2,3,1,0.430952380952381,0.16666666666666666,0.16666666666666666,pool: apenas 4 casos relevantes pela função do piloto.; dsel: apenas 2 casos relevantes pela função do piloto.; meta: apenas 3 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+cocomo_numeric,5,2,3,4,1,0.4023809523809524,0.16666666666666666,0.16666666666666666,pool: apenas 2 casos relevantes pela função do piloto.; dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 4 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+cocomo_numeric,6,4,1,1,2,0.7595238095238095,0.3333333333333333,0.3333333333333333,pool: apenas 4 casos relevantes pela função do piloto.; dsel: apenas 1 casos relevantes pela função do piloto.; meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+cocomo_numeric,7,3,2,1,2,0.719047619047619,0.16666666666666666,0.16666666666666666,pool: apenas 3 casos relevantes pela função do piloto.; dsel: apenas 2 casos relevantes pela função do piloto.; meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+cocomo_numeric,8,4,2,2,2,0.6547619047619048,0.16666666666666666,0.16666666666666666,pool: apenas 4 casos relevantes pela função do piloto.; dsel: apenas 2 casos relevantes pela função do piloto.; meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+cocomo_numeric,9,3,5,2,0,0.5547619047619048,0.0,0.0,pool: apenas 3 casos relevantes pela função do piloto.; meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+cocomo_numeric,10,3,1,3,3,0.44047619047619047,0.6666666666666666,0.6666666666666666,pool: apenas 3 casos relevantes pela função do piloto.; dsel: apenas 1 casos relevantes pela função do piloto.; meta: apenas 3 casos relevantes pela função do piloto.; test: apenas 3 casos relevantes pela função do piloto.
+cocomo_numeric,11,3,1,1,3,0.6547619047619048,0.5,0.5,pool: apenas 3 casos relevantes pela função do piloto.; dsel: apenas 1 casos relevantes pela função do piloto.; meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 3 casos relevantes pela função do piloto.
+cocomo_numeric,12,3,3,1,1,0.5928571428571429,0.5,0.5,pool: apenas 3 casos relevantes pela função do piloto.; dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+cocomo_numeric,13,4,3,3,0,0.5047619047619047,0.0,0.0,pool: apenas 4 casos relevantes pela função do piloto.; dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 3 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+cocomo_numeric,14,4,4,3,0,0.44761904761904764,0.3333333333333333,0.3333333333333333,pool: apenas 4 casos relevantes pela função do piloto.; dsel: apenas 4 casos relevantes pela função do piloto.; meta: apenas 3 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+cocomo_numeric,15,4,3,2,0,0.4857142857142857,0.3333333333333333,0.3333333333333333,pool: apenas 4 casos relevantes pela função do piloto.; dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+cocomo_numeric,16,2,0,2,0,0.6738095238095239,0.0,0.0,pool: apenas 2 casos relevantes pela função do piloto.; dsel: apenas 0 casos relevantes pela função do piloto.; meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+cocomo_numeric,17,5,3,1,0,0.6285714285714286,0.0,0.0,dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+cocomo_numeric,18,5,0,3,1,0.6309523809523809,0.5,0.5,dsel: apenas 0 casos relevantes pela função do piloto.; meta: apenas 3 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+cocomo_numeric,19,4,2,0,1,0.6833333333333333,0.16666666666666666,0.16666666666666666,pool: apenas 4 casos relevantes pela função do piloto.; dsel: apenas 2 casos relevantes pela função do piloto.; meta: apenas 0 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+compactiv,0,221,124,121,50,0.6106890938686923,0.03170731707317073,0.045121951219512194,
+compactiv,1,231,102,127,56,0.6130945921504793,0.036585365853658534,0.03902439024390244,
+compactiv,2,244,107,117,48,0.6043745480838756,0.050061050061050064,0.07203907203907203,
+compactiv,3,221,128,110,57,0.6216015907447577,0.047619047619047616,0.05616605616605617,
+compactiv,4,237,121,110,48,0.6233550253073029,0.029304029304029304,0.045177045177045176,
+compactiv,5,230,122,131,58,0.5696854663774403,0.06837606837606838,0.09035409035409035,
+compactiv,6,233,127,109,47,0.6086767895878525,0.05128205128205128,0.05616605616605617,
+compactiv,7,268,121,132,56,0.5844540853217642,0.057387057387057384,0.08791208791208792,
+compactiv,8,235,107,110,64,0.6096890817064353,0.030525030525030524,0.04884004884004884,
+compactiv,9,250,146,136,45,0.5882863340563992,0.05982905982905983,0.08913308913308914,
+compactiv,10,231,120,125,40,0.6040513655272202,0.05365853658536585,0.07195121951219512,
+compactiv,11,250,90,118,58,0.6255199855308374,0.023170731707317073,0.02926829268292683,
+compactiv,12,236,140,140,61,0.5874728850325379,0.0695970695970696,0.10134310134310134,
+compactiv,13,234,112,119,51,0.624060014461316,0.026862026862026864,0.03907203907203907,
+compactiv,14,250,110,108,48,0.6115690527838034,0.042735042735042736,0.07203907203907203,
+compactiv,15,243,137,127,70,0.5805133767172813,0.0695970695970696,0.0989010989010989,
+compactiv,16,217,114,133,52,0.6068872017353579,0.03663003663003663,0.05128205128205128,
+compactiv,17,235,123,99,59,0.6112436731742589,0.04395604395604396,0.07326007326007326,
+compactiv,18,250,133,139,55,0.5738792480115691,0.06593406593406594,0.09035409035409035,
+compactiv,19,240,112,119,45,0.5967281272595806,0.03418803418803419,0.05860805860805861,
+concreteStrength,0,12,6,5,2,0.41867816091954024,0.10679611650485436,0.11650485436893204,test: apenas 2 casos relevantes pela função do piloto.
+concreteStrength,1,5,5,6,0,0.4489942528735632,0.04854368932038835,0.0970873786407767,test: apenas 0 casos relevantes pela função do piloto.
+concreteStrength,2,9,4,3,3,0.4175287356321839,0.10679611650485436,0.1262135922330097,dsel: apenas 4 casos relevantes pela função do piloto.; meta: apenas 3 casos relevantes pela função do piloto.; test: apenas 3 casos relevantes pela função do piloto.
+concreteStrength,3,8,4,6,5,0.4125,0.18446601941747573,0.21359223300970873,dsel: apenas 4 casos relevantes pela função do piloto.
+concreteStrength,4,10,11,3,2,0.42054597701149427,0.1553398058252427,0.1941747572815534,meta: apenas 3 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+concreteStrength,5,10,3,1,3,0.4441091954022989,0.02912621359223301,0.02912621359223301,dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 3 casos relevantes pela função do piloto.
+concreteStrength,6,15,3,2,3,0.4423850574712644,0.11650485436893204,0.18446601941747573,dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 3 casos relevantes pela função do piloto.
+concreteStrength,7,11,8,4,0,0.42040229885057473,0.08737864077669903,0.11650485436893204,meta: apenas 4 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+concreteStrength,8,12,7,5,1,0.4192528735632184,0.13592233009708737,0.1262135922330097,test: apenas 1 casos relevantes pela função do piloto.
+concreteStrength,9,4,4,2,0,0.4704022988505747,0.0970873786407767,0.07766990291262135,pool: apenas 4 casos relevantes pela função do piloto.; dsel: apenas 4 casos relevantes pela função do piloto.; meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+concreteStrength,10,10,5,2,0,0.45100574712643676,0.02912621359223301,0.038834951456310676,meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+concreteStrength,11,15,10,9,2,0.4146551724137931,0.1262135922330097,0.13592233009708737,test: apenas 2 casos relevantes pela função do piloto.
+concreteStrength,12,4,2,2,2,0.47658045977011493,0.02912621359223301,0.07766990291262135,pool: apenas 4 casos relevantes pela função do piloto.; dsel: apenas 2 casos relevantes pela função do piloto.; meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+concreteStrength,13,11,4,3,0,0.45186781609195403,0.04854368932038835,0.11650485436893204,dsel: apenas 4 casos relevantes pela função do piloto.; meta: apenas 3 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+concreteStrength,14,3,2,2,2,0.455316091954023,0.05825242718446602,0.08737864077669903,pool: apenas 3 casos relevantes pela função do piloto.; dsel: apenas 2 casos relevantes pela função do piloto.; meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+concreteStrength,15,3,4,2,1,0.4466954022988506,0.038834951456310676,0.04854368932038835,pool: apenas 3 casos relevantes pela função do piloto.; dsel: apenas 4 casos relevantes pela função do piloto.; meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+concreteStrength,16,6,1,7,3,0.4290229885057471,0.17475728155339806,0.2815533980582524,dsel: apenas 1 casos relevantes pela função do piloto.; test: apenas 3 casos relevantes pela função do piloto.
+concreteStrength,17,7,9,9,2,0.43764367816091954,0.0970873786407767,0.0970873786407767,test: apenas 2 casos relevantes pela função do piloto.
+concreteStrength,18,6,2,5,6,0.4747126436781609,0.02912621359223301,0.019417475728155338,dsel: apenas 2 casos relevantes pela função do piloto.
+concreteStrength,19,6,5,5,1,0.45272988505747125,0.038834951456310676,0.08737864077669903,test: apenas 1 casos relevantes pela função do piloto.
+cpu_small,0,261,129,134,53,0.5473684210526316,0.19390243902439025,0.2646341463414634,
+cpu_small,1,247,112,118,39,0.5612769035992042,0.11341463414634147,0.15,
+cpu_small,2,241,122,113,40,0.5875813449023861,0.057387057387057384,0.08547008547008547,
+cpu_small,3,237,122,120,62,0.5462581344902386,0.14774114774114774,0.1855921855921856,
+cpu_small,4,236,131,97,52,0.5713846710050614,0.08058608058608059,0.13797313797313798,
+cpu_small,5,273,159,132,52,0.5075018076644975,0.2515262515262515,0.3064713064713065,
+cpu_small,6,235,114,138,54,0.5588575560375995,0.11355311355311355,0.17704517704517705,
+cpu_small,7,254,129,139,55,0.5548083875632682,0.12942612942612944,0.20512820512820512,
+cpu_small,8,248,121,136,72,0.5466015907447578,0.15995115995115994,0.22954822954822954,
+cpu_small,9,227,103,125,61,0.5942697035430224,0.08302808302808302,0.12454212454212454,
+cpu_small,10,244,111,109,52,0.5820401519262073,0.04878048780487805,0.07560975609756097,
+cpu_small,11,244,138,130,65,0.5492494121902695,0.15853658536585366,0.2,
+cpu_small,12,257,113,112,59,0.5441612436731743,0.1452991452991453,0.16483516483516483,
+cpu_small,13,240,108,108,60,0.584237165582068,0.06593406593406594,0.09768009768009768,
+cpu_small,14,242,114,114,46,0.588882863340564,0.06715506715506715,0.11355311355311355,
+cpu_small,15,276,123,125,53,0.5352856109906001,0.1343101343101343,0.18803418803418803,
+cpu_small,16,222,125,105,64,0.5972704266088213,0.042735042735042736,0.08669108669108669,
+cpu_small,17,247,118,106,45,0.5729211858279103,0.10622710622710622,0.15873015873015872,
+cpu_small,18,259,147,119,52,0.5498011569052784,0.16117216117216118,0.21733821733821734,
+cpu_small,19,254,112,122,53,0.5410701373825018,0.1452991452991453,0.19047619047619047,
+debutanizer,0,71,36,40,19,0.3144712430426716,0.44166666666666665,0.4708333333333333,
+debutanizer,1,77,39,49,16,0.28435374149659864,0.4583333333333333,0.55,
+debutanizer,2,81,32,34,17,0.31150278293135436,0.32916666666666666,0.35833333333333334,
+debutanizer,3,75,41,28,16,0.34879406307977734,0.3333333333333333,0.3875,
+debutanizer,4,80,36,29,17,0.34644403215831787,0.36401673640167365,0.41422594142259417,
+debutanizer,5,69,42,39,18,0.3259121830550402,0.3472803347280335,0.401673640167364,
+debutanizer,6,71,46,41,22,0.28775510204081634,0.4476987447698745,0.5230125523012552,
+debutanizer,7,81,35,42,12,0.2781076066790352,0.5062761506276151,0.5439330543933054,
+debutanizer,8,91,38,32,20,0.2933828076685219,0.42677824267782427,0.502092050209205,
+debutanizer,9,77,36,44,15,0.31539888682745826,0.3514644351464435,0.4225941422594142,
+debutanizer,10,81,34,31,14,0.32782931354359923,0.32916666666666666,0.36666666666666664,
+debutanizer,11,68,40,33,17,0.3359925788497217,0.38333333333333336,0.42916666666666664,
+debutanizer,12,75,39,42,22,0.3256648113790971,0.425,0.4666666666666667,
+debutanizer,13,84,32,35,21,0.311873840445269,0.4041666666666667,0.44166666666666665,
+debutanizer,14,96,54,50,15,0.2790970933828077,0.41422594142259417,0.5062761506276151,
+debutanizer,15,79,29,33,19,0.3236239950525665,0.3891213389121339,0.47280334728033474,
+debutanizer,16,72,39,31,18,0.3202226345083488,0.40585774058577406,0.4476987447698745,
+debutanizer,17,76,37,36,11,0.3229437229437229,0.37656903765690375,0.46443514644351463,
+debutanizer,18,71,46,33,22,0.32059369202226345,0.4686192468619247,0.5188284518828452,
+debutanizer,19,78,38,30,14,0.3089672232529375,0.4225941422594142,0.5062761506276151,
+forestFires,0,31,15,13,4,0.21253561253561254,0.3269230769230769,0.7115384615384616,test: apenas 4 casos relevantes pela função do piloto.
+forestFires,1,31,12,10,10,0.20028490028490029,0.11538461538461539,0.3076923076923077,
+forestFires,2,32,12,19,10,0.18404558404558405,0.4423076923076923,0.8461538461538461,
+forestFires,3,34,11,11,9,0.2091168091168091,0.09615384615384616,0.28846153846153844,
+forestFires,4,32,18,14,8,0.24216524216524216,0.23076923076923078,0.6153846153846154,
+forestFires,5,28,18,22,6,0.21481481481481482,0.4423076923076923,0.8461538461538461,
+forestFires,6,34,21,14,5,0.19401709401709402,0.23076923076923078,0.6730769230769231,
+forestFires,7,27,12,18,6,0.25384615384615383,0.17647058823529413,0.43137254901960786,
+forestFires,8,30,11,15,7,0.2227920227920228,0.3137254901960784,0.7450980392156863,
+forestFires,9,27,19,27,3,0.16324786324786325,0.3333333333333333,0.9803921568627451,test: apenas 3 casos relevantes pela função do piloto.
+forestFires,10,33,13,17,6,0.19857549857549858,0.28846153846153844,0.5192307692307693,
+forestFires,11,30,20,17,6,0.2247863247863248,0.3269230769230769,0.5384615384615384,
+forestFires,12,29,14,16,6,0.2472934472934473,0.11538461538461539,0.5769230769230769,
+forestFires,13,33,14,16,6,0.2094017094017094,0.23076923076923078,0.5,
+forestFires,14,29,21,16,7,0.1866096866096866,0.1346153846153846,0.6923076923076923,
+forestFires,15,28,17,12,4,0.2341880341880342,0.07692307692307693,0.36538461538461536,test: apenas 4 casos relevantes pela função do piloto.
+forestFires,16,32,12,16,9,0.1544159544159544,0.6538461538461539,0.9038461538461539,
+forestFires,17,29,12,12,10,0.19658119658119658,0.21568627450980393,0.6274509803921569,
+forestFires,18,30,23,18,6,0.13846153846153847,0.47058823529411764,0.7254901960784313,
+forestFires,19,31,15,9,8,0.2205128205128205,0.11764705882352941,0.27450980392156865,
+fuel_consumption_country,0,29,15,18,11,0.4937867338371117,0.02824858757062147,0.022598870056497175,
+fuel_consumption_country,1,34,11,13,8,0.5381192275398825,0.062146892655367235,0.05084745762711865,
+fuel_consumption_country,2,25,17,17,7,0.5124265323257766,0.03954802259887006,0.05084745762711865,
+fuel_consumption_country,3,31,7,17,11,0.49756507136859784,0.04519774011299435,0.05084745762711865,
+fuel_consumption_country,4,29,20,9,4,0.5114189756507137,0.05113636363636364,0.056818181818181816,test: apenas 4 casos relevantes pela função do piloto.
+fuel_consumption_country,5,35,9,13,5,0.5047858942065491,0.07386363636363637,0.056818181818181816,
+fuel_consumption_country,6,36,15,11,4,0.5106633081444164,0.07954545454545454,0.07386363636363637,test: apenas 4 casos relevantes pela função do piloto.
+fuel_consumption_country,7,23,14,15,8,0.5134340890008396,0.056818181818181816,0.11931818181818182,
+fuel_consumption_country,8,38,19,19,9,0.46717044500419813,0.10795454545454546,0.11363636363636363,
+fuel_consumption_country,9,32,19,10,5,0.473215785054576,0.03977272727272727,0.05113636363636364,
+fuel_consumption_country,10,28,16,14,8,0.5097397145256087,0.06779661016949153,0.05649717514124294,
+fuel_consumption_country,11,29,16,16,5,0.5087321578505457,0.022598870056497175,0.02824858757062147,
+fuel_consumption_country,12,31,13,14,8,0.5095717884130982,0.05649717514124294,0.05084745762711865,
+fuel_consumption_country,13,30,15,14,7,0.5026028547439126,0.01694915254237288,0.02824858757062147,
+fuel_consumption_country,14,33,32,18,2,0.4770780856423174,0.05113636363636364,0.0625,test: apenas 2 casos relevantes pela função do piloto.
+fuel_consumption_country,15,32,11,17,6,0.515952980688497,0.056818181818181816,0.056818181818181816,
+fuel_consumption_country,16,31,13,18,4,0.4804366078925273,0.056818181818181816,0.056818181818181816,test: apenas 4 casos relevantes pela função do piloto.
+fuel_consumption_country,17,24,16,23,12,0.5025188916876574,0.09659090909090909,0.09659090909090909,
+fuel_consumption_country,18,29,14,16,7,0.5317380352644836,0.056818181818181816,0.05113636363636364,
+fuel_consumption_country,19,35,12,11,8,0.4966414777497901,0.07386363636363637,0.0625,
+heat,0,205,93,81,44,0.614034034034034,0.05675675675675676,0.052702702702702706,
+heat,1,197,104,98,49,0.620960960960961,0.04054054054054054,0.0445945945945946,
+heat,2,184,120,70,35,0.6339539539539539,0.031081081081081083,0.02972972972972973,
+heat,3,190,99,95,38,0.6236036036036036,0.04054054054054054,0.04594594594594595,
+heat,4,184,83,85,42,0.6345745745745746,0.041891891891891894,0.0472972972972973,
+heat,5,187,114,120,55,0.6002002002002002,0.05,0.051351351351351354,
+heat,6,189,104,103,33,0.6127727727727728,0.025675675675675677,0.033783783783783786,
+heat,7,186,99,80,47,0.6257457457457457,0.043243243243243246,0.04864864864864865,
+heat,8,192,98,108,46,0.6044644644644644,0.0445945945945946,0.0472972972972973,
+heat,9,175,95,73,34,0.6409009009009009,0.032432432432432434,0.04054054054054054,
+heat,10,199,95,103,49,0.6201801801801802,0.05810810810810811,0.062162162162162166,
+heat,11,192,111,98,33,0.6199199199199199,0.05540540540540541,0.051351351351351354,
+heat,12,188,82,105,35,0.6303503503503504,0.03918918918918919,0.03918918918918919,
+heat,13,177,99,84,50,0.6296096096096097,0.07027027027027027,0.06486486486486487,
+heat,14,183,98,83,34,0.6351551551551552,0.02972972972972973,0.02702702702702703,
+heat,15,182,72,104,44,0.637937937937938,0.04594594594594595,0.05405405405405406,
+heat,16,202,93,101,50,0.6020820820820821,0.0472972972972973,0.05,
+heat,17,172,95,112,43,0.617057057057057,0.04864864864864865,0.0472972972972973,
+heat,18,198,85,86,42,0.631031031031031,0.05675675675675676,0.06756756756756757,
+heat,19,182,89,109,42,0.6233033033033033,0.04594594594594595,0.04594594594594595,
+kdd_coil_1,0,10,2,1,0,0.5032863849765258,0.25,0.28125,dsel: apenas 2 casos relevantes pela função do piloto.; meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+kdd_coil_1,1,9,1,3,0,0.468075117370892,0.25,0.34375,dsel: apenas 1 casos relevantes pela função do piloto.; meta: apenas 3 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+kdd_coil_1,2,7,6,5,3,0.4610328638497653,0.3125,0.375,test: apenas 3 casos relevantes pela função do piloto.
+kdd_coil_1,3,9,5,5,6,0.4934272300469484,0.40625,0.40625,
+kdd_coil_1,4,1,3,1,1,0.444131455399061,0.1875,0.1875,pool: apenas 1 casos relevantes pela função do piloto.; dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+kdd_coil_1,5,11,8,8,1,0.444131455399061,0.3125,0.34375,test: apenas 1 casos relevantes pela função do piloto.
+kdd_coil_1,6,8,7,2,1,0.5592592592592592,0.3225806451612903,0.3225806451612903,meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+kdd_coil_1,7,9,4,1,2,0.5087962962962963,0.3225806451612903,0.3225806451612903,dsel: apenas 4 casos relevantes pela função do piloto.; meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+kdd_coil_1,8,15,9,10,7,0.4166666666666667,0.6129032258064516,0.6129032258064516,
+kdd_coil_1,9,14,7,7,6,0.3875,0.5161290322580645,0.6129032258064516,
+kdd_coil_1,10,10,6,3,2,0.4300469483568075,0.3125,0.375,meta: apenas 3 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+kdd_coil_1,11,7,2,5,1,0.43990610328638496,0.1875,0.21875,dsel: apenas 2 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+kdd_coil_1,12,21,11,6,7,0.40187793427230045,0.46875,0.5,
+kdd_coil_1,13,13,5,8,4,0.34225352112676055,0.53125,0.5625,test: apenas 4 casos relevantes pela função do piloto.
+kdd_coil_1,14,7,2,4,1,0.4802816901408451,0.25,0.25,dsel: apenas 2 casos relevantes pela função do piloto.; meta: apenas 4 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+kdd_coil_1,15,10,5,2,4,0.4253521126760563,0.375,0.375,meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 4 casos relevantes pela função do piloto.
+kdd_coil_1,16,11,1,1,4,0.513425925925926,0.2903225806451613,0.25806451612903225,dsel: apenas 1 casos relevantes pela função do piloto.; meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 4 casos relevantes pela função do piloto.
+kdd_coil_1,17,8,1,1,1,0.5032407407407408,0.22580645161290322,0.3225806451612903,dsel: apenas 1 casos relevantes pela função do piloto.; meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+kdd_coil_1,18,8,5,1,3,0.5236111111111111,0.4838709677419355,0.4838709677419355,meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 3 casos relevantes pela função do piloto.
+kdd_coil_1,19,5,7,6,0,0.4527777777777778,0.3548387096774194,0.3225806451612903,test: apenas 0 casos relevantes pela função do piloto.
+lungcancer_shedden,0,6,5,7,1,0.224,1.0,1.0,test: apenas 1 casos relevantes pela função do piloto.
+lungcancer_shedden,1,7,1,3,1,0.22966666666666666,1.0,0.8888888888888888,dsel: apenas 1 casos relevantes pela função do piloto.; meta: apenas 3 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+lungcancer_shedden,2,3,2,4,3,0.22633333333333333,0.9545454545454546,0.9772727272727273,pool: apenas 3 casos relevantes pela função do piloto.; dsel: apenas 2 casos relevantes pela função do piloto.; meta: apenas 4 casos relevantes pela função do piloto.; test: apenas 3 casos relevantes pela função do piloto.
+lungcancer_shedden,3,5,6,10,1,0.204,0.8409090909090909,0.8409090909090909,test: apenas 1 casos relevantes pela função do piloto.
+lungcancer_shedden,4,5,4,2,1,0.211,1.0,0.9772727272727273,dsel: apenas 4 casos relevantes pela função do piloto.; meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+lungcancer_shedden,5,6,7,4,0,0.195,0.9318181818181818,0.9772727272727273,meta: apenas 4 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+lungcancer_shedden,6,5,3,2,2,0.26466666666666666,0.7272727272727273,0.6818181818181818,dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+lungcancer_shedden,7,9,4,2,1,0.219,0.9090909090909091,0.9090909090909091,dsel: apenas 4 casos relevantes pela função do piloto.; meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+lungcancer_shedden,8,6,1,3,2,0.24,0.8636363636363636,0.7954545454545454,dsel: apenas 1 casos relevantes pela função do piloto.; meta: apenas 3 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+lungcancer_shedden,9,7,2,5,1,0.239,0.9545454545454546,0.9545454545454546,dsel: apenas 2 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+lungcancer_shedden,10,5,3,1,2,0.26766666666666666,0.9111111111111111,0.7777777777777778,dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+lungcancer_shedden,11,4,6,1,1,0.23866666666666667,0.9333333333333333,0.8444444444444444,pool: apenas 4 casos relevantes pela função do piloto.; meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+lungcancer_shedden,12,5,3,2,2,0.2703333333333333,0.75,0.7272727272727273,dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+lungcancer_shedden,13,4,5,2,1,0.247,0.9772727272727273,0.9090909090909091,pool: apenas 4 casos relevantes pela função do piloto.; meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+lungcancer_shedden,14,5,3,2,0,0.30933333333333335,0.75,0.8409090909090909,dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+lungcancer_shedden,15,7,3,4,1,0.243,0.9318181818181818,0.8863636363636364,dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 4 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+lungcancer_shedden,16,3,4,3,2,0.24433333333333335,0.8409090909090909,0.7954545454545454,pool: apenas 3 casos relevantes pela função do piloto.; dsel: apenas 4 casos relevantes pela função do piloto.; meta: apenas 3 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+lungcancer_shedden,17,10,1,0,1,0.23433333333333334,0.8636363636363636,0.8863636363636364,dsel: apenas 1 casos relevantes pela função do piloto.; meta: apenas 0 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+lungcancer_shedden,18,9,1,2,0,0.22433333333333333,0.9772727272727273,0.9318181818181818,dsel: apenas 1 casos relevantes pela função do piloto.; meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+lungcancer_shedden,19,3,3,5,2,0.23766666666666666,0.9318181818181818,0.9090909090909091,pool: apenas 3 casos relevantes pela função do piloto.; dsel: apenas 3 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+maximal_torque,0,49,28,22,24,0.8467980295566503,0.0055248618784530384,0.0,
+maximal_torque,1,44,15,15,9,0.8912972085385878,0.0,0.0,
+maximal_torque,2,33,20,27,7,0.8848111658456486,0.0,0.0,
+maximal_torque,3,44,11,19,8,0.8860426929392446,0.005555555555555556,0.005555555555555556,
+maximal_torque,4,37,17,18,11,0.9116584564860427,0.0,0.0,
+maximal_torque,5,37,13,11,6,0.9256978653530378,0.0,0.0,
+maximal_torque,6,50,10,19,4,0.9118226600985222,0.0,0.005555555555555556,test: apenas 4 casos relevantes pela função do piloto.
+maximal_torque,7,33,17,22,10,0.8931034482758621,0.0,0.0,
+maximal_torque,8,38,24,22,8,0.8960591133004926,0.0,0.0,
+maximal_torque,9,42,20,18,3,0.9141215106732348,0.005555555555555556,0.005555555555555556,test: apenas 3 casos relevantes pela função do piloto.
+maximal_torque,10,40,13,22,8,0.880623973727422,0.0055248618784530384,0.0055248618784530384,
+maximal_torque,11,36,21,20,10,0.9014778325123153,0.0055248618784530384,0.011049723756906077,
+maximal_torque,12,31,26,18,8,0.9059934318555009,0.0,0.0,
+maximal_torque,13,37,17,16,5,0.9144499178981937,0.005555555555555556,0.005555555555555556,
+maximal_torque,14,28,29,21,9,0.8935139573070607,0.0,0.0,
+maximal_torque,15,34,23,17,9,0.8917898193760263,0.0,0.0,
+maximal_torque,16,40,15,22,6,0.8974548440065682,0.0,0.0,
+maximal_torque,17,39,13,19,16,0.9054187192118227,0.0,0.0,
+maximal_torque,18,42,17,21,7,0.8845648604269294,0.0,0.0,
+maximal_torque,19,43,18,16,6,0.9017241379310345,0.0,0.0,
+meta,0,34,18,15,8,0.3585434173669468,0.3584905660377358,0.41509433962264153,
+meta,1,33,18,18,6,0.3112044817927171,0.32075471698113206,0.32075471698113206,
+meta,2,35,26,20,14,0.32745098039215687,0.5094339622641509,0.5283018867924528,
+meta,3,33,21,18,3,0.3215686274509804,0.33962264150943394,0.39622641509433965,test: apenas 3 casos relevantes pela função do piloto.
+meta,4,41,24,33,9,0.20448179271708683,0.6226415094339622,0.660377358490566,
+meta,5,31,18,19,9,0.2669467787114846,0.5471698113207547,0.5471698113207547,
+meta,6,41,19,22,7,0.246218487394958,0.4716981132075472,0.4716981132075472,
+meta,7,32,11,19,8,0.3411764705882353,0.3584905660377358,0.39622641509433965,
+meta,8,36,16,18,9,0.30364145658263303,0.5384615384615384,0.5192307692307693,
+meta,9,38,16,15,10,0.19831932773109243,0.5384615384615384,0.5192307692307693,
+meta,10,39,17,19,7,0.36050420168067226,0.5094339622641509,0.5283018867924528,
+meta,11,34,18,16,8,0.2784313725490196,0.5660377358490566,0.6792452830188679,
+meta,12,37,16,16,6,0.37787114845938374,0.41509433962264153,0.49056603773584906,
+meta,13,32,16,19,9,0.2826330532212885,0.5094339622641509,0.49056603773584906,
+meta,14,35,17,13,10,0.29859943977591036,0.49056603773584906,0.5283018867924528,
+meta,15,34,16,12,7,0.43977591036414565,0.41509433962264153,0.4339622641509434,
+meta,16,32,18,20,6,0.3134453781512605,0.41509433962264153,0.41509433962264153,
+meta,17,37,16,20,4,0.2596638655462185,0.49056603773584906,0.4716981132075472,test: apenas 4 casos relevantes pela função do piloto.
+meta,18,33,16,16,11,0.3366946778711485,0.4423076923076923,0.4807692307692308,
+meta,19,35,18,21,7,0.3473389355742297,0.4230769230769231,0.4423076923076923,
+mortgage,0,38,23,21,3,0.946045197740113,0.0,0.0,test: apenas 3 casos relevantes pela função do piloto.
+mortgage,1,28,11,12,9,0.969632768361582,0.0,0.0,
+mortgage,2,38,14,14,5,0.9340395480225989,0.0,0.0,
+mortgage,3,39,19,22,9,0.9194915254237288,0.0,0.0,
+mortgage,4,37,20,17,7,0.9659604519774011,0.0,0.0,
+mortgage,5,40,18,21,7,0.9528248587570621,0.0,0.0,
+mortgage,6,38,18,16,11,0.9553672316384181,0.0,0.0,
+mortgage,7,32,21,15,8,0.9581920903954803,0.0,0.0,
+mortgage,8,34,20,11,9,0.9556497175141243,0.0,0.0,
+mortgage,9,40,19,21,8,0.9383966244725739,0.0,0.0,
+mortgage,10,37,20,15,6,0.9622881355932204,0.0,0.0,
+mortgage,11,35,13,18,12,0.952683615819209,0.0,0.0,
+mortgage,12,35,24,12,9,0.9577683615819209,0.0,0.0,
+mortgage,13,34,17,19,10,0.9518361581920904,0.0,0.0,
+mortgage,14,46,24,17,5,0.948728813559322,0.0,0.0,
+mortgage,15,37,18,19,9,0.9494350282485876,0.0,0.0,
+mortgage,16,34,16,21,9,0.9584745762711865,0.0,0.0,
+mortgage,17,40,14,16,8,0.9622881355932204,0.0,0.0,
+mortgage,18,31,21,20,6,0.9659604519774011,0.0,0.0,
+mortgage,19,27,15,16,5,0.9654008438818565,0.0,0.0,
+pdgfr,0,2,3,4,0,0.15555555555555556,1.0,1.0,pool: apenas 2 casos relevantes pela função do piloto.; dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 4 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+pdgfr,1,3,1,1,2,0.17222222222222222,0.875,0.75,pool: apenas 3 casos relevantes pela função do piloto.; dsel: apenas 1 casos relevantes pela função do piloto.; meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+pdgfr,2,0,0,0,0,0.2814814814814815,0.25,0.75,pool: apenas 0 casos relevantes pela função do piloto.; dsel: apenas 0 casos relevantes pela função do piloto.; meta: apenas 0 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+pdgfr,3,6,4,1,0,0.15555555555555556,0.875,0.875,dsel: apenas 4 casos relevantes pela função do piloto.; meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+pdgfr,4,3,1,1,0,0.13148148148148148,1.0,1.0,pool: apenas 3 casos relevantes pela função do piloto.; dsel: apenas 1 casos relevantes pela função do piloto.; meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+pdgfr,5,4,1,0,0,0.1111111111111111,1.0,1.0,pool: apenas 4 casos relevantes pela função do piloto.; dsel: apenas 1 casos relevantes pela função do piloto.; meta: apenas 0 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+pdgfr,6,3,1,0,1,0.19444444444444445,0.625,1.0,pool: apenas 3 casos relevantes pela função do piloto.; dsel: apenas 1 casos relevantes pela função do piloto.; meta: apenas 0 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+pdgfr,7,3,0,1,0,0.29074074074074074,0.25,0.125,pool: apenas 3 casos relevantes pela função do piloto.; dsel: apenas 0 casos relevantes pela função do piloto.; meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+pdgfr,8,2,1,0,2,0.22407407407407406,0.875,1.0,pool: apenas 2 casos relevantes pela função do piloto.; dsel: apenas 1 casos relevantes pela função do piloto.; meta: apenas 0 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+pdgfr,9,6,3,0,1,0.2,0.5714285714285714,0.8571428571428571,dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 0 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+pdgfr,10,0,4,3,1,0.16296296296296298,0.875,1.0,pool: apenas 0 casos relevantes pela função do piloto.; dsel: apenas 4 casos relevantes pela função do piloto.; meta: apenas 3 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+pdgfr,11,2,3,1,0,0.11851851851851852,1.0,1.0,pool: apenas 2 casos relevantes pela função do piloto.; dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+pdgfr,12,1,2,0,0,0.25555555555555554,0.375,0.5,pool: apenas 1 casos relevantes pela função do piloto.; dsel: apenas 2 casos relevantes pela função do piloto.; meta: apenas 0 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+pdgfr,13,4,3,2,1,0.2,0.875,1.0,pool: apenas 4 casos relevantes pela função do piloto.; dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+pdgfr,14,3,0,3,2,0.14629629629629629,1.0,1.0,pool: apenas 3 casos relevantes pela função do piloto.; dsel: apenas 0 casos relevantes pela função do piloto.; meta: apenas 3 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+pdgfr,15,0,0,0,0,0.21296296296296297,0.75,0.875,pool: apenas 0 casos relevantes pela função do piloto.; dsel: apenas 0 casos relevantes pela função do piloto.; meta: apenas 0 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+pdgfr,16,3,2,1,3,0.22777777777777777,0.75,0.875,pool: apenas 3 casos relevantes pela função do piloto.; dsel: apenas 2 casos relevantes pela função do piloto.; meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 3 casos relevantes pela função do piloto.
+pdgfr,17,7,1,3,0,0.1537037037037037,0.75,0.625,dsel: apenas 1 casos relevantes pela função do piloto.; meta: apenas 3 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+pdgfr,18,2,0,2,1,0.17962962962962964,0.875,1.0,pool: apenas 2 casos relevantes pela função do piloto.; dsel: apenas 0 casos relevantes pela função do piloto.; meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+pdgfr,19,4,1,2,1,0.26481481481481484,0.7142857142857143,0.7142857142857143,pool: apenas 4 casos relevantes pela função do piloto.; dsel: apenas 1 casos relevantes pela função do piloto.; meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+sensory,0,9,4,5,0,0.19205128205128205,1.0,1.0,dsel: apenas 4 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+sensory,1,8,4,6,0,0.17256410256410257,0.9827586206896551,1.0,dsel: apenas 4 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+sensory,2,10,3,3,2,0.19128205128205128,1.0,1.0,dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 3 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+sensory,3,8,3,4,3,0.14,1.0,1.0,dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 4 casos relevantes pela função do piloto.; test: apenas 3 casos relevantes pela função do piloto.
+sensory,4,7,5,4,2,0.1753846153846154,1.0,1.0,meta: apenas 4 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+sensory,5,5,2,6,5,0.15666666666666668,1.0,1.0,dsel: apenas 2 casos relevantes pela função do piloto.
+sensory,6,11,1,5,1,0.18102564102564103,1.0,1.0,dsel: apenas 1 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+sensory,7,9,2,5,2,0.16333333333333333,1.0,1.0,dsel: apenas 2 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+sensory,8,7,5,4,2,0.1717948717948718,1.0,1.0,meta: apenas 4 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+sensory,9,11,2,4,1,0.19923076923076924,0.9824561403508771,1.0,dsel: apenas 2 casos relevantes pela função do piloto.; meta: apenas 4 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+sensory,10,10,3,1,4,0.1758974358974359,1.0,1.0,dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 4 casos relevantes pela função do piloto.
+sensory,11,10,6,0,2,0.17692307692307693,1.0,1.0,meta: apenas 0 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+sensory,12,9,2,7,0,0.1823076923076923,1.0,1.0,dsel: apenas 2 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+sensory,13,10,3,2,3,0.17282051282051283,1.0,1.0,dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 3 casos relevantes pela função do piloto.
+sensory,14,5,6,6,1,0.17102564102564102,1.0,1.0,test: apenas 1 casos relevantes pela função do piloto.
+sensory,15,7,6,3,2,0.17025641025641025,1.0,1.0,meta: apenas 3 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+sensory,16,5,9,4,0,0.16615384615384615,1.0,1.0,meta: apenas 4 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+sensory,17,6,3,8,1,0.1541025641025641,1.0,1.0,dsel: apenas 3 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+sensory,18,8,3,4,3,0.1505128205128205,1.0,1.0,dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 4 casos relevantes pela função do piloto.; test: apenas 3 casos relevantes pela função do piloto.
+sensory,19,8,3,5,2,0.15487179487179487,1.0,1.0,dsel: apenas 3 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+space_ga,0,20,9,17,9,0.3642823080591321,0.6141479099678456,0.7813504823151125,
+space_ga,1,22,11,16,7,0.3583214115402957,0.7459807073954984,0.8295819935691319,
+space_ga,2,31,8,14,7,0.3578445398187887,0.684887459807074,0.8263665594855305,
+space_ga,3,22,12,15,6,0.3697663328564616,0.6205787781350482,0.752411575562701,
+space_ga,4,27,11,11,8,0.36776347162613254,0.7009646302250804,0.7652733118971061,
+space_ga,5,29,10,13,7,0.35050071530758226,0.8038585209003215,0.8810289389067524,
+space_ga,6,25,13,17,6,0.34821173104434905,0.6205787781350482,0.7266881028938906,
+space_ga,7,21,22,15,4,0.34676190476190477,0.9,0.9129032258064517,test: apenas 4 casos relevantes pela função do piloto.
+space_ga,8,29,9,21,1,0.3506190476190476,0.6483870967741936,0.7870967741935484,test: apenas 1 casos relevantes pela função do piloto.
+space_ga,9,25,12,15,1,0.33795238095238095,0.7387096774193549,0.8064516129032258,test: apenas 1 casos relevantes pela função do piloto.
+space_ga,10,27,12,13,4,0.3432045779685265,0.662379421221865,0.7266881028938906,test: apenas 4 casos relevantes pela função do piloto.
+space_ga,11,36,11,10,0,0.35374344301382926,0.7781350482315113,0.8520900321543409,test: apenas 0 casos relevantes pela função do piloto.
+space_ga,12,16,11,18,10,0.356413924654268,0.6655948553054662,0.7491961414790996,
+space_ga,13,21,12,17,7,0.37620410109680497,0.5691318327974276,0.7009646302250804,
+space_ga,14,34,13,9,6,0.35426800190748686,0.6270096463022508,0.752411575562701,
+space_ga,15,26,13,13,10,0.35393419170243207,0.7717041800643086,0.9067524115755627,
+space_ga,16,32,17,17,4,0.3323795898903195,0.8327974276527331,0.887459807073955,test: apenas 4 casos relevantes pela função do piloto.
+space_ga,17,27,12,8,7,0.36876190476190474,0.632258064516129,0.667741935483871,
+space_ga,18,25,13,13,4,0.3615238095238095,0.7064516129032258,0.7741935483870968,test: apenas 4 casos relevantes pela função do piloto.
+space_ga,19,28,18,12,6,0.3496190476190476,0.7225806451612903,0.8129032258064516,
+treasury,0,41,21,23,7,0.9258474576271186,0.009523809523809525,0.009523809523809525,
+treasury,1,37,21,21,9,0.9525423728813559,0.0,0.0,
+treasury,2,37,25,32,11,0.9070621468926554,0.0,0.0,
+treasury,3,47,20,22,9,0.9204802259887006,0.0,0.0,
+treasury,4,46,20,20,11,0.9062146892655367,0.0,0.0,
+treasury,5,36,28,19,10,0.9271186440677966,0.0,0.0,
+treasury,6,40,20,20,13,0.9401129943502825,0.0,0.0,
+treasury,7,43,25,19,11,0.9218926553672316,0.0,0.0,
+treasury,8,39,22,23,9,0.9101694915254237,0.0,0.0,
+treasury,9,45,20,18,7,0.9464135021097047,0.0,0.0,
+treasury,10,41,15,19,11,0.9271186440677966,0.0,0.0,
+treasury,11,44,19,22,7,0.9375706214689266,0.0,0.0,
+treasury,12,42,27,17,12,0.934322033898305,0.0,0.0,
+treasury,13,38,31,26,4,0.9309322033898305,0.0,0.0,test: apenas 4 casos relevantes pela função do piloto.
+treasury,14,36,25,20,12,0.9509887005649718,0.0,0.0,
+treasury,15,39,16,19,7,0.9494350282485876,0.0,0.0,
+treasury,16,41,27,17,11,0.9265536723163842,0.0,0.0,
+treasury,17,44,22,19,5,0.9360169491525424,0.0,0.0,
+treasury,18,45,18,17,10,0.9282485875706215,0.0,0.0,
+treasury,19,37,17,21,10,0.9309423347398031,0.0,0.0,
+triazines,0,5,1,0,1,0.3007936507936508,0.5263157894736842,0.631578947368421,dsel: apenas 1 casos relevantes pela função do piloto.; meta: apenas 0 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+triazines,1,6,2,2,1,0.24841269841269842,0.7894736842105263,1.0,dsel: apenas 2 casos relevantes pela função do piloto.; meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+triazines,2,5,6,2,2,0.28095238095238095,0.42105263157894735,0.5263157894736842,meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+triazines,3,4,2,2,0,0.2992063492063492,0.7894736842105263,0.8947368421052632,pool: apenas 4 casos relevantes pela função do piloto.; dsel: apenas 2 casos relevantes pela função do piloto.; meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+triazines,4,5,1,3,2,0.25,0.5789473684210527,0.7368421052631579,dsel: apenas 1 casos relevantes pela função do piloto.; meta: apenas 3 casos relevantes pela função do piloto.; test: apenas 2 casos relevantes pela função do piloto.
+triazines,5,5,1,0,1,0.2777777777777778,0.7368421052631579,0.7368421052631579,dsel: apenas 1 casos relevantes pela função do piloto.; meta: apenas 0 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+triazines,6,7,2,1,0,0.28809523809523807,0.6666666666666666,0.7777777777777778,dsel: apenas 2 casos relevantes pela função do piloto.; meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+triazines,7,5,0,2,0,0.22936507936507936,0.8888888888888888,0.7222222222222222,dsel: apenas 0 casos relevantes pela função do piloto.; meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+triazines,8,5,1,1,1,0.2912698412698413,0.5555555555555556,0.6666666666666666,dsel: apenas 1 casos relevantes pela função do piloto.; meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+triazines,9,3,3,4,0,0.23412698412698413,0.3888888888888889,0.4444444444444444,pool: apenas 3 casos relevantes pela função do piloto.; dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 4 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+triazines,10,5,1,4,1,0.28888888888888886,0.631578947368421,0.8421052631578947,dsel: apenas 1 casos relevantes pela função do piloto.; meta: apenas 4 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+triazines,11,3,1,2,1,0.25952380952380955,0.6842105263157895,0.7894736842105263,pool: apenas 3 casos relevantes pela função do piloto.; dsel: apenas 1 casos relevantes pela função do piloto.; meta: apenas 2 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+triazines,12,5,1,0,1,0.3134920634920635,0.47368421052631576,0.5263157894736842,dsel: apenas 1 casos relevantes pela função do piloto.; meta: apenas 0 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+triazines,13,3,3,1,4,0.3277777777777778,0.47368421052631576,0.6842105263157895,pool: apenas 3 casos relevantes pela função do piloto.; dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 4 casos relevantes pela função do piloto.
+triazines,14,3,2,1,1,0.28015873015873016,0.42105263157894735,0.7894736842105263,pool: apenas 3 casos relevantes pela função do piloto.; dsel: apenas 2 casos relevantes pela função do piloto.; meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+triazines,15,11,1,1,0,0.21428571428571427,0.9473684210526315,0.9473684210526315,dsel: apenas 1 casos relevantes pela função do piloto.; meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+triazines,16,3,4,3,1,0.20555555555555555,0.8333333333333334,1.0,pool: apenas 3 casos relevantes pela função do piloto.; dsel: apenas 4 casos relevantes pela função do piloto.; meta: apenas 3 casos relevantes pela função do piloto.; test: apenas 1 casos relevantes pela função do piloto.
+triazines,17,4,2,0,0,0.3126984126984127,0.4444444444444444,0.4444444444444444,pool: apenas 4 casos relevantes pela função do piloto.; dsel: apenas 2 casos relevantes pela função do piloto.; meta: apenas 0 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+triazines,18,5,0,6,0,0.18571428571428572,0.8333333333333334,0.8888888888888888,dsel: apenas 0 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+triazines,19,7,3,1,0,0.2761904761904762,0.7222222222222222,0.7222222222222222,dsel: apenas 3 casos relevantes pela função do piloto.; meta: apenas 1 casos relevantes pela função do piloto.; test: apenas 0 casos relevantes pela função do piloto.
+wine_quality,0,99,55,54,20,0.21634746922024622,0.39384615384615385,0.62,
+wine_quality,1,109,52,44,23,0.23679890560875513,0.40615384615384614,0.5784615384615385,
+wine_quality,2,107,49,56,16,0.20745554035567715,0.4230769230769231,0.5892307692307692,
+wine_quality,3,103,44,54,27,0.20964432284541723,0.39076923076923076,0.6723076923076923,
+wine_quality,4,114,47,40,27,0.2118559051527588,0.3323076923076923,0.5215384615384615,
+wine_quality,5,92,57,57,22,0.2152986776105791,0.3476923076923077,0.563076923076923,
+wine_quality,6,98,48,55,27,0.22197902416780665,0.4076923076923077,0.5876923076923077,
+wine_quality,7,103,47,58,20,0.2240082079343365,0.3559322033898305,0.5639445300462249,
+wine_quality,8,102,50,47,29,0.22521659826721385,0.43605546995377503,0.559322033898305,
+wine_quality,9,103,61,47,17,0.2126766985864113,0.41294298921417566,0.6471494607087828,
+wine_quality,10,103,53,50,22,0.2316689466484268,0.45692307692307693,0.6323076923076923,
+wine_quality,11,93,51,55,29,0.1993844049247606,0.4123076923076923,0.5969230769230769,
+wine_quality,12,106,50,51,21,0.1954172366621067,0.42,0.6046153846153847,
+wine_quality,13,112,49,49,18,0.22197902416780665,0.39692307692307693,0.6646153846153846,
+wine_quality,14,109,50,46,23,0.22136342909256726,0.3984615384615385,0.5723076923076923,
+wine_quality,15,107,43,55,23,0.230437756497948,0.3569230769230769,0.5523076923076923,
+wine_quality,16,98,57,54,19,0.23978568171454628,0.31846153846153846,0.4815384615384615,
+wine_quality,17,99,53,52,24,0.2266529867761058,0.3682588597842835,0.6471494607087828,
+wine_quality,18,99,58,48,23,0.22948016415868672,0.4083204930662558,0.5993836671802774,
+wine_quality,19,118,42,42,26,0.23743730050159598,0.3713405238828968,0.5701078582434514,

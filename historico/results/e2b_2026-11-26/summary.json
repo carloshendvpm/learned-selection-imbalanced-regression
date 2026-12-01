@@ -1,0 +1,61 @@
+{
+  "round": "E2b post hoc exploratory",
+  "test_folds": 150,
+  "evaluations": 1800,
+  "primary": {
+    "arm": "G3",
+    "budget": 3,
+    "matched_n": 30,
+    "no_matched_fixed": 0,
+    "matched_gain_pct": -0.906618718,
+    "wins": 8,
+    "ties": 5,
+    "losses": 17,
+    "ci_low": -2.8029849753,
+    "ci_high": 0.0,
+    "bayes_loss": 0.94135,
+    "bayes_rope": 0.00125,
+    "bayes_win": 0.0574,
+    "wilcoxon_p": 0.1484795809,
+    "budget_met": 30,
+    "sera_gain_vs_rf_pct": 0.0,
+    "mae_change_vs_rf_pct": 0.0,
+    "fixed_dominance": 6,
+    "fixed_dominates": 1,
+    "holm_p": 1.0,
+    "outside_fixed_mae_range": 11,
+    "median_registered_definition": -1.8581463551
+  },
+  "criteria": {
+    "practical_gain": false,
+    "wins": false,
+    "posterior": false,
+    "positive_lower_ci": false,
+    "mae_budget": true,
+    "placebo": false
+  },
+  "placebo": {
+    "null_median": -1.3807496380340067,
+    "p": 0.2079207920792079,
+    "draws": 100
+  },
+  "mechanism": {
+    "common_mae_change_vs_rf_pct": 0.0,
+    "corrected_fraction": 0.026184682241206365,
+    "rare_fraction": 0.07012050103060091,
+    "rare_share_of_corrected": 0.821407624633431,
+    "test_auc_G3": 0.940073868556798,
+    "oof_auc_G3": 0.8906690995064513
+  },
+  "e3": {
+    "tasks": 30,
+    "families": 27,
+    "tree_mae_pp": 14.207243672330756,
+    "median_mae_pp": 7.357638448616953,
+    "rarity_spearman": 0.12240833102409532,
+    "rarity_spearman_ci": [
+      -0.2609105991024248,
+      0.5398299215073146
+    ]
+  }
+}

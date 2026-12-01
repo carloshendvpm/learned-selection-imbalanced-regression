@@ -1,0 +1,17 @@
+cohort,pipeline,queries,fallback_count
+development,EXPM|PI_KNN,94051,0
+development,EXPM|PI_RF,94051,0
+development,EXPM|Z_KNN,94051,811
+development,EXPM|Z_RF,94051,1
+development,EXPP|PI_KNN,94051,0
+development,EXPP|PI_RF,94051,0
+development,EXPP|Z_KNN,94051,811
+development,EXPP|Z_RF,94051,1
+holdout,EXPM|PI_KNN,36535,0
+holdout,EXPM|PI_RF,36535,0
+holdout,EXPM|Z_KNN,36535,2922
+holdout,EXPM|Z_RF,36535,2682
+holdout,EXPP|PI_KNN,36535,14
+holdout,EXPP|PI_RF,36535,0
+holdout,EXPP|Z_KNN,36535,2922
+holdout,EXPP|Z_RF,36535,2682

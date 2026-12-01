@@ -1,0 +1,88 @@
+{
+  "post_hoc": true,
+  "training_performed": false,
+  "folds": 450,
+  "expected_folds": 450,
+  "complete": true,
+  "datasets": 30,
+  "original_engine_sha256": "d216dfeeeb6e47fb9ee4312a00f52c23828aa272bb9e3ace7cf6fa60adc0dc6a",
+  "diagnostic_sha256": "05e8bcec69bdc44cb434b05176fb1973920768a5954bcf7f60bca9cb69d4704b",
+  "oracle_comparisons": [
+    {
+      "oracle": "oracle_convex",
+      "reference": "rf_pool",
+      "oracle_wins": 30,
+      "ties": 0,
+      "oracle_losses": 0
+    },
+    {
+      "oracle": "oracle_member",
+      "reference": "rf_pool",
+      "oracle_wins": 30,
+      "ties": 0,
+      "oracle_losses": 0
+    },
+    {
+      "oracle": "oracle_convex",
+      "reference": "rf_relevance_pool",
+      "oracle_wins": 30,
+      "ties": 0,
+      "oracle_losses": 0
+    },
+    {
+      "oracle": "oracle_member",
+      "reference": "rf_relevance_pool",
+      "oracle_wins": 30,
+      "ties": 0,
+      "oracle_losses": 0
+    },
+    {
+      "oracle": "oracle_convex",
+      "reference": "rf_full",
+      "oracle_wins": 29,
+      "ties": 0,
+      "oracle_losses": 1
+    },
+    {
+      "oracle": "oracle_member",
+      "reference": "rf_full",
+      "oracle_wins": 29,
+      "ties": 0,
+      "oracle_losses": 1
+    },
+    {
+      "oracle": "oracle_convex",
+      "reference": "rf_relevance_full",
+      "oracle_wins": 29,
+      "ties": 0,
+      "oracle_losses": 1
+    },
+    {
+      "oracle": "oracle_member",
+      "reference": "rf_relevance_full",
+      "oracle_wins": 29,
+      "ties": 0,
+      "oracle_losses": 1
+    }
+  ],
+  "gap_captured": [
+    {
+      "method": "meta_relevance_tuned",
+      "datasets_with_available_gap": 30,
+      "median_fraction_oracle_gap_captured": -0.012246666809613525
+    },
+    {
+      "method": "local_sera_shrink",
+      "datasets_with_available_gap": 30,
+      "median_fraction_oracle_gap_captured": 0.03907060004188402
+    },
+    {
+      "method": "static_sera_stack",
+      "datasets_with_available_gap": 30,
+      "median_fraction_oracle_gap_captured": 0.054204318025627404
+    }
+  ],
+  "median_dataset_fraction_targets_outside_pool": 0.13779347470750658,
+  "median_dataset_fraction_rare_targets_outside_pool": 0.3956746031746032,
+  "limits": "Oráculos usam y de teste e não são métodos executáveis. Limite apenas para pesos convexos do pool congelado; não cobre pesos negativos, correção de viés ou novos regressores. Diagnóstico descritivo pós-hoc, sem novos testes de hipótese."
+}

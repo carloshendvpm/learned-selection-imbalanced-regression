@@ -1,0 +1,12 @@
+{
+  "metrics_reconstruction": true,
+  "same_test_rows_targets_and_relevance_as_e4": true,
+  "prediction_and_archive_hashes_match": true,
+  "max_e4_prediction_abs_difference": {
+    "HET5|STATIC": 0.0,
+    "HET5|DESWPHI": 0.0
+  },
+  "datasets": 18,
+  "folds": 90,
+  "pipeline_folds": 2700
+}

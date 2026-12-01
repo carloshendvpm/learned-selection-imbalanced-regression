@@ -1,0 +1,156 @@
+{
+  "version": "v4.1",
+  "code_sha256": "02d69f726e4642216f156a2312f3a6be690eea7b293e81bf0a5dcde480a8f8fa",
+  "config": {
+    "n_splits": 5,
+    "outer_seeds": [
+      101
+    ],
+    "crossfit_splits": 3,
+    "validation_fraction": 0.2,
+    "rf_trees": 100,
+    "rf_min_leaf": 2,
+    "relevance_lambda": 4.0,
+    "relevance_threshold": 0.8,
+    "neighbors": 7,
+    "gate_penalties": [
+      0.01,
+      0.1,
+      1.0
+    ],
+    "gate_prior_smoothing": 0.1,
+    "alphas": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "max_iter": 300,
+    "n_jobs": 2
+  },
+  "experts": [
+    "rf_full",
+    "rf_relevance_full",
+    "rf_ro_full",
+    "rf_wercs_full"
+  ],
+  "methods": [
+    "rf_full",
+    "rf_relevance_full",
+    "rf_ro_full",
+    "rf_wercs_full",
+    "pool_mean",
+    "single_best_val",
+    "static_sera_raw",
+    "static_guarded",
+    "dynamic_sera",
+    "dynamic_sera_hardness"
+  ],
+  "primary_candidate": "dynamic_sera",
+  "primary_reference": "static_guarded",
+  "primary_metric": "sera_scaled",
+  "scope": "Exploratório: as mesmas 30 bases já foram examinadas. Sem confirmação independente.",
+  "data": "Fontes fixas da V3, Airfoil UCI canônico; grupos por preditores idênticos.",
+  "relevance": "PCHIP exploratória preservada para controle entre métodos; não equivale à função IRon. Ajustada só no treino de seleção e congelada até a avaliação externa.",
+  "inner_validation": "20% dos grupos externos retidos. Nenhum alvo de validação entra nas features OOF ou nos ajustes candidatos. Configurações escolhidas só nessa validação.",
+  "crossfit": "K=3 por grupos: cabeça consulta exclui seu fold; cada banco histórico usa modelo que exclui simultaneamente fold da consulta e fold histórico. Modelos por pares não ordenados são compartilhados.",
+  "refit": "Após escolha, quatro especialistas são reajustados em todo treino externo. Gate mantém ajuste feito nos 80% internos; banco final OOF usa todo treino externo. Diferenças de tamanho entre treino OOF e refit são registradas.",
+  "specialists": "RF 100 árvores min_leaf2. Ponderado usa 1+4phi. RO replica raros até paridade, sem interpolar. WERCS resreg0.2 over=.5 under=.5 noise=False. Reamostragem somente no treino de cada ajuste.",
+  "gate": "Escores lineares com inclinações e interceptos por especialista; softmax. 36 parâmetros sem hardness e 44 com hardness. Prior (1-eps)*estático+eps/M, eps=.1 fixo, evita aprisionamento quando peso estático é zero. Otimização conjunta da SERA normalizada pela SERA estática no meta-treino; regularização L2 ao logit do prior.",
+  "static": "Pesos convexos globais por SERA OOF, sem penalidade adicional. static_guarded escolhe RF ou estático na mesma validação.",
+  "conservative_choice": "Empates rtol1e-10/atol1e-12 preferem RF, estático, menor alpha e maior penalidade. Zero relevância na seleção usa MSE normalizado e é registrado.",
+  "hardness": "Ablação própria: média e desvio de h=mean(error_normalizado²)/(1+mean(error_normalizado²)) nos vizinhos históricos honestos. Não é reprodução da fórmula InHaR.",
+  "features": [
+    "local_mae",
+    "local_mse",
+    "local_sera",
+    "local_signed_bias",
+    "deviation_from_pool",
+    "query_pool_spread",
+    "relative_prediction",
+    "neighbor_distance",
+    "historical_hardness",
+    "historical_hardness_spread"
+  ],
+  "statistics": "Agregação por dataset/semente e dataset; sensibilidade de famílias mínimas da V3. Comparações e Holm definidos em analyze_v4.py.",
+  "practical_progression": "Diagnosticar efeito vs mesmo pool estático e RF; não atribuir ganho do pool ao gate. Sem nova busca após consultar teste.",
+  "practical_screen": {
+    "wins_vs_static_guarded": 18,
+    "median_sera_gain_vs_static_pct": 2.0,
+    "median_rare_mae_degradation_max_pct": 0.0,
+    "median_sera_gain_vs_rf_must_be_positive": true,
+    "note": "Triagem prática exploratória, não padrão científico universal; significância pareada corrigida é reportada separadamente."
+  },
+  "references": [
+    "https://www.cin.ufpe.br/~gdcc/papers/2015-ijcnn-cruz.pdf",
+    "https://arxiv.org/abs/2206.09991",
+    "https://arxiv.org/html/2607.20173v1"
+  ],
+  "analysis_sha256": "0a357268cdb42cf44a8aaad5300b15a5351f2a535079371e276dc49dde5d2ef7",
+  "comparisons": [
+    [
+      "dynamic_sera",
+      "static_guarded"
+    ],
+    [
+      "dynamic_sera",
+      "rf_full"
+    ],
+    [
+      "dynamic_sera",
+      "single_best_val"
+    ],
+    [
+      "dynamic_sera_hardness",
+      "dynamic_sera"
+    ],
+    [
+      "dynamic_sera_hardness",
+      "static_guarded"
+    ],
+    [
+      "dynamic_sera_hardness",
+      "rf_full"
+    ],
+    [
+      "static_guarded",
+      "rf_full"
+    ],
+    [
+      "static_guarded",
+      "pool_mean"
+    ]
+  ],
+  "registered_utc": "2026-11-21T21:16:40.783030+00:00",
+  "source_sha256": {
+    "a1": "4dfc7ff2c5e3a977d7d81976a619a366555d285ea903b9785e71e34b1dca7b21",
+    "a2": "5fe3c6f00ea6816a8d674f3201d4c0e3aac4d2bd2b65e2211f3ab89f22694774",
+    "a3": "2706a162ca915daf4334c1bea0038d438724555ae453467c9b955d8a1cc2a72d",
+    "a7": "5bcbe052cd51cf5b1ac89bedb35764722b771fb76a16e2fff5000ce2af6d5315",
+    "abalone": "28b4505daca58fc02f11efecacb984354b646dc75a59cdc9fe226ede5ef044b5",
+    "acceleration": "c193168064f096772148e437f467e7a02e13b7da2c7c848b5382953b8a65afc2",
+    "airfoild": "061c7007691e4200eddda4d20a974b3cedc269c78e960159adf8f173b6f4d7ba",
+    "analcatdata_apnea3": "dcaf9cfc638d079c78e8226effba0c2ed9faff2ddf6c8b615498959a202fec6f",
+    "available_power": "e4feae844b109c2f8a0304d84ebbd998d66e4b7cfc7cd4d50fc4348b071d26b3",
+    "boston": "cc4bd768fb86cee91652cb7426c45db7c272d519f4bcb1d5e9c32777e33bbe34",
+    "california": "36668a38e9f9cb08604d58d893e6da6b73988c68e6731deeb14dc205cacf1198",
+    "cocomo_numeric": "ff255e4599e683b468ba61c5f0c4c4e937273724f50cc648ff587a9aafe5e40e",
+    "compactiv": "8afeda22f666cbf01126ee515c2e2bc6d18a000268dde5697e69dc64c3e4b2f4",
+    "concreteStrength": "d5b7325fda8f41c324431bb46fa7907a2823fde54f27e3ba3fd5b98c800629e9",
+    "cpu_small": "d7fd4038c481a2df6b34c261a583767a97792901cf074614c7392e752b0f3c8d",
+    "debutanizer": "1e6c3e63c03d97931eced5e04713d654bedabd4cea360cce3132cdfd5001494a",
+    "forestFires": "43f690ee453796de22e24f3184291c735cd403268a05db75f0df7e76adb37f93",
+    "fuel_consumption_country": "804843ae5f55ff6e78b0be969fdb1f46524639f159977ef38bda692900f24149",
+    "heat": "6ba8b3e448af24e4e7bc5dc1ff9f8b9a7836583d1ca349497f8afd956fdfc894",
+    "kdd_coil_1": "4963053804d69ff6fb402cb99ec108b8a1fc321a16fac43d326aa600e753e674",
+    "lungcancer_shedden": "bd1968a73328a74c7a067a0512d00dc8a78b0db000f31e72429c58f53f0966ea",
+    "maximal_torque": "c4e8f7b3aaed42ffed01a8f4ba2815a261035178562c9e97492f39ca393cb2c9",
+    "meta": "d90025257b9ef4dde20ecd75a656bba18f8b510937b96ee94e458a86d2d98856",
+    "mortgage": "8a9433d60a5d2b72236753748476f65057dd2cc3a3b4ef7d89f1f48660f978f8",
+    "pdgfr": "d2de1cadfb15f30ea86abfb31e05fd77ea74518e37ae8e100e6ab248d1118c2c",
+    "sensory": "a68c9c7c73670e81b72a65a971770f617ff455dfa47726e37948989e39cb36fc",
+    "space_ga": "d703423c8462bfac52fc8408d45376095b7ede096172462c1be43bd35642bbfa",
+    "treasury": "4d4dc3747a2bf948c9af00d83a9d49e906e037020179a38fb28a5e0c4eba0c4b",
+    "triazines": "6eb764a4a564aa766b06a365178a46d84268c4585caeb9e3978fa5fdac707a7f",
+    "wine_quality": "9e05663f621c20fdaee9d44ba9f75ed371555e0a95c8ff7746e61f19034c08ff"
+  }
+}

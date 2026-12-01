@@ -1,0 +1,102 @@
+{
+  "version": "v6.0",
+  "code_sha256": "3ddab98cada0c1f279a5367597c9ad2bb10011639761795bead51560d7cf0d67",
+  "source_protocol_sha256": "5a75d759f377ea475f1de2f9850509f3292c8133097a621f94345c961e9b058c",
+  "dataset_manifest_sha256": "7b1b21a17cfc882ca93dbb7ae4815d55c2cb24069674eaa4023ab2ed9555819a",
+  "versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "sklearn": "1.9.1",
+    "scipy": "1.17.1",
+    "resreg": "0.2"
+  },
+  "datasets": [
+    "a1",
+    "a2",
+    "a3",
+    "a7",
+    "abalone",
+    "acceleration",
+    "airfoild",
+    "analcatdata_apnea3",
+    "available_power",
+    "boston",
+    "california",
+    "cocomo_numeric",
+    "compactiv",
+    "concreteStrength",
+    "cpu_small",
+    "debutanizer",
+    "forestFires",
+    "fuel_consumption_country",
+    "heat",
+    "kdd_coil_1",
+    "lungcancer_shedden",
+    "maximal_torque",
+    "meta",
+    "mortgage",
+    "pdgfr",
+    "sensory",
+    "space_ga",
+    "treasury",
+    "triazines",
+    "wine_quality"
+  ],
+  "seed": 101,
+  "folds_per_dataset": 5,
+  "methods": [
+    "static_sera_raw",
+    "fixed_matched",
+    "fixed_budget",
+    "selective_sera",
+    "selective_budget",
+    "dynamic_correction",
+    "rf_full",
+    "oracle_matched"
+  ],
+  "features": [
+    "anchor_location",
+    "predicted_relevance",
+    "signed_shift",
+    "absolute_shift",
+    "expert_spread",
+    "neighbor_distance",
+    "local_sera_gain",
+    "local_mae_cost",
+    "local_gain_spread"
+  ],
+  "primary_comparison": [
+    "selective_budget",
+    "fixed_budget"
+  ],
+  "parameters": {
+    "intensity": 0.5,
+    "mae_budget": 0.01,
+    "ridge_penalty_per_row": 0.05,
+    "fixed_grid": [
+      0.0,
+      0.125,
+      0.25,
+      0.375,
+      0.5,
+      0.625,
+      0.75,
+      0.875,
+      1.0
+    ],
+    "cost_grid": [
+      0.0,
+      0.125,
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0,
+      16.0
+    ],
+    "practical_gain_pct": 2.0
+  },
+  "status": "exploratory reanalysis of datasets previously used to develop V5"
+}

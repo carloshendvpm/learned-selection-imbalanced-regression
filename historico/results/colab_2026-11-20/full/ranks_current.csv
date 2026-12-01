@@ -1,0 +1,6 @@
+method,mean_rank,datasets
+pool_mean,2.0166666666666666,30
+meta_relevance,2.0166666666666666,30
+meta_uniform,2.4,30
+local_mae,3.966666666666667,30
+single_best,4.6,30

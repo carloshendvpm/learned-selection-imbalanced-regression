@@ -1,0 +1,938 @@
+{
+  "historico/META_DES_Regressao_Desbalanceada_Colab.ipynb": {
+    "arquivo": "META_DES_Regressao_Desbalanceada_Colab.ipynb",
+    "redacao_de_identificadores": false
+  },
+  "historico/META_DES_V2_Viabilidade_Colab.ipynb": {
+    "arquivo": "META_DES_V2_Viabilidade_Colab.ipynb",
+    "redacao_de_identificadores": false
+  },
+  "historico/META_DES_V3_Controle_Robustez_Colab.ipynb": {
+    "arquivo": "META_DES_V3_Controle_Robustez_Colab.ipynb",
+    "redacao_de_identificadores": false
+  },
+  "historico/META_DES_V4_Pesos_Dinamicos_SERA_Colab.ipynb": {
+    "arquivo": "META_DES_V4_Pesos_Dinamicos_SERA_Colab.ipynb",
+    "redacao_de_identificadores": false
+  },
+  "historico/META_DES_V5_Correcao_Dinamica_Colab.ipynb": {
+    "arquivo": "META_DES_V5_Correcao_Dinamica_Colab.ipynb",
+    "redacao_de_identificadores": false
+  },
+  "historico/datasets_inventory.csv": {
+    "arquivo": "datasets_inventory.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/diagnostics/e1/e1_by_dataset.csv": {
+    "arquivo": "diagnostics/e1/e1_by_dataset.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/diagnostics/e1/e1_summary.csv": {
+    "arquivo": "diagnostics/e1/e1_summary.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/diagnostics_2026-11-25/plot_e2_e3.py": {
+    "arquivo": "diagnostics_2026-11-25/plot_e2_e3.py",
+    "redacao_de_identificadores": false
+  },
+  "historico/diagnostics_2026-11-25/plot_e2b.py": {
+    "arquivo": "diagnostics_2026-11-25/plot_e2b.py",
+    "redacao_de_identificadores": false
+  },
+  "historico/diagnostics_2026-11-25/sensibilidade_e2_exclusao.py": {
+    "arquivo": "diagnostics_2026-11-25/sensibilidade_e2_exclusao.py",
+    "redacao_de_identificadores": false
+  },
+  "historico/diagnostics_2026-11-25/sensibilidade_e3_30_bases.py": {
+    "arquivo": "diagnostics_2026-11-25/sensibilidade_e3_30_bases.py",
+    "redacao_de_identificadores": false
+  },
+  "historico/docs/EXPERIMENTO_V6.md": {
+    "arquivo": "docs/EXPERIMENTO_V6.md",
+    "redacao_de_identificadores": false
+  },
+  "historico/docs/REGISTRO_EXPERIMENTAL_V5.txt": {
+    "arquivo": "docs/REGISTRO_EXPERIMENTAL_V5.txt",
+    "redacao_de_identificadores": true
+  },
+  "historico/requirements-v3.txt": {
+    "arquivo": "requirements-v3.txt",
+    "redacao_de_identificadores": false
+  },
+  "historico/requirements-v4-colab-observed.txt": {
+    "arquivo": "requirements-v4-colab-observed.txt",
+    "redacao_de_identificadores": false
+  },
+  "historico/requirements-v4.txt": {
+    "arquivo": "requirements-v4.txt",
+    "redacao_de_identificadores": false
+  },
+  "historico/requirements-v5.txt": {
+    "arquivo": "requirements-v5.txt",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_2026-11-20/diagnostic/behavior_by_dataset.csv": {
+    "arquivo": "results/colab_2026-11-20/diagnostic/behavior_by_dataset.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_2026-11-20/diagnostic/harm_concentration.csv": {
+    "arquivo": "results/colab_2026-11-20/diagnostic/harm_concentration.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_2026-11-20/diagnostic/summary.json": {
+    "arquivo": "results/colab_2026-11-20/diagnostic/summary.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_2026-11-20/full/audit_current.csv": {
+    "arquivo": "results/colab_2026-11-20/full/audit_current.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_2026-11-20/full/failures_current.json": {
+    "arquivo": "results/colab_2026-11-20/full/failures_current.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_2026-11-20/full/ranks_current.csv": {
+    "arquivo": "results/colab_2026-11-20/full/ranks_current.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_2026-11-20/full/results_current.csv": {
+    "arquivo": "results/colab_2026-11-20/full/results_current.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_2026-11-20/full/sera_by_dataset_current.csv": {
+    "arquivo": "results/colab_2026-11-20/full/sera_by_dataset_current.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v2_viability_2026-11-20/full/failures_current.json": {
+    "arquivo": "results/colab_v2_viability_2026-11-20/full/failures_current.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v2_viability_2026-11-20/full/independent_audit.csv": {
+    "arquivo": "results/colab_v2_viability_2026-11-20/full/independent_audit.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v2_viability_2026-11-20/full/metrics_by_dataset.csv": {
+    "arquivo": "results/colab_v2_viability_2026-11-20/full/metrics_by_dataset.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v2_viability_2026-11-20/full/oracle_potential.csv": {
+    "arquivo": "results/colab_v2_viability_2026-11-20/full/oracle_potential.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v2_viability_2026-11-20/full/protocol_before_execution.json": {
+    "arquivo": "results/colab_v2_viability_2026-11-20/full/protocol_before_execution.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v2_viability_2026-11-20/full/results_current.csv": {
+    "arquivo": "results/colab_v2_viability_2026-11-20/full/results_current.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v2_viability_2026-11-20/full/scientific_summary/canonical_airfoil_30_comparisons.csv": {
+    "arquivo": "results/colab_v2_viability_2026-11-20/full/scientific_summary/canonical_airfoil_30_comparisons.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v2_viability_2026-11-20/full/scientific_summary/canonical_airfoil_30_metrics.csv": {
+    "arquivo": "results/colab_v2_viability_2026-11-20/full/scientific_summary/canonical_airfoil_30_metrics.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v2_viability_2026-11-20/full/scientific_summary/competence_pooled.csv": {
+    "arquivo": "results/colab_v2_viability_2026-11-20/full/scientific_summary/competence_pooled.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v2_viability_2026-11-20/full/scientific_summary/decision_rule_numeric_ties.csv": {
+    "arquivo": "results/colab_v2_viability_2026-11-20/full/scientific_summary/decision_rule_numeric_ties.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v2_viability_2026-11-20/full/scientific_summary/error_ordering_by_fold.csv": {
+    "arquivo": "results/colab_v2_viability_2026-11-20/full/scientific_summary/error_ordering_by_fold.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v2_viability_2026-11-20/full/scientific_summary/original_30_comparisons.csv": {
+    "arquivo": "results/colab_v2_viability_2026-11-20/full/scientific_summary/original_30_comparisons.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v2_viability_2026-11-20/full/scientific_summary/original_30_metrics.csv": {
+    "arquivo": "results/colab_v2_viability_2026-11-20/full/scientific_summary/original_30_metrics.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v2_viability_2026-11-20/full/scientific_summary/summary.json": {
+    "arquivo": "results/colab_v2_viability_2026-11-20/full/scientific_summary/summary.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v2_viability_2026-11-20/full/scientific_summary/validation_choices_compact.csv": {
+    "arquivo": "results/colab_v2_viability_2026-11-20/full/scientific_summary/validation_choices_compact.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v2_viability_2026-11-20/full/scientific_summary/without_airfoild_29_comparisons.csv": {
+    "arquivo": "results/colab_v2_viability_2026-11-20/full/scientific_summary/without_airfoild_29_comparisons.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v2_viability_2026-11-20/full/scientific_summary/without_airfoild_29_metrics.csv": {
+    "arquivo": "results/colab_v2_viability_2026-11-20/full/scientific_summary/without_airfoild_29_metrics.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v2_viability_2026-11-20/full/uci_airfoil_audit.json": {
+    "arquivo": "results/colab_v2_viability_2026-11-20/full/uci_airfoil_audit.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v2_viability_2026-11-20/full/viability_summary.json": {
+    "arquivo": "results/colab_v2_viability_2026-11-20/full/viability_summary.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v3_2026-11-21/LEIA_ME_RESULTADOS_V3.txt": {
+    "arquivo": "results/colab_v3_2026-11-21/LEIA_ME_RESULTADOS_V3.txt",
+    "redacao_de_identificadores": true
+  },
+  "historico/results/colab_v3_2026-11-21/comparisons_from_executed_notebook.csv": {
+    "arquivo": "results/colab_v3_2026-11-21/comparisons_from_executed_notebook.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v3_2026-11-21/posthoc_oracle/by_dataset.csv": {
+    "arquivo": "results/colab_v3_2026-11-21/posthoc_oracle/by_dataset.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v3_2026-11-21/posthoc_oracle/summary.json": {
+    "arquivo": "results/colab_v3_2026-11-21/posthoc_oracle/summary.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v3_2026-11-21/review/failures_current.json": {
+    "arquivo": "results/colab_v3_2026-11-21/review/failures_current.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v3_2026-11-21/review/metrics_by_dataset.csv": {
+    "arquivo": "results/colab_v3_2026-11-21/review/metrics_by_dataset.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v3_2026-11-21/review/metrics_by_dataset_seed.csv": {
+    "arquivo": "results/colab_v3_2026-11-21/review/metrics_by_dataset_seed.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v3_2026-11-21/review/protocol_frozen_before_execution.json": {
+    "arquivo": "results/colab_v3_2026-11-21/review/protocol_frozen_before_execution.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v3_2026-11-21/review/results_current.csv": {
+    "arquivo": "results/colab_v3_2026-11-21/review/results_current.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v3_2026-11-21/summary_from_executed_notebook.json": {
+    "arquivo": "results/colab_v3_2026-11-21/summary_from_executed_notebook.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v4_1_2026-11-21/comparisons_from_executed_notebook.csv": {
+    "arquivo": "results/colab_v4_1_2026-11-21/comparisons_from_executed_notebook.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v4_1_2026-11-21/controles_descritivos.csv": {
+    "arquivo": "results/colab_v4_1_2026-11-21/controles_descritivos.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v4_1_2026-11-21/full/failures_current.json": {
+    "arquivo": "results/colab_v4_1_2026-11-21/full/failures_current.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v4_1_2026-11-21/full/metrics_by_dataset.csv": {
+    "arquivo": "results/colab_v4_1_2026-11-21/full/metrics_by_dataset.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v4_1_2026-11-21/full/registration_before_fit.json": {
+    "arquivo": "results/colab_v4_1_2026-11-21/full/registration_before_fit.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v4_1_2026-11-21/full/results_current.csv": {
+    "arquivo": "results/colab_v4_1_2026-11-21/full/results_current.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v4_1_2026-11-21/full/validation_choices.csv": {
+    "arquivo": "results/colab_v4_1_2026-11-21/full/validation_choices.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v4_1_2026-11-21/local_verification.json": {
+    "arquivo": "results/colab_v4_1_2026-11-21/local_verification.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v4_1_2026-11-21/summary_from_executed_notebook.json": {
+    "arquivo": "results/colab_v4_1_2026-11-21/summary_from_executed_notebook.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v5_2026-11-21/cli_cleanup.json": {
+    "arquivo": "results/colab_v5_2026-11-21/cli_cleanup.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v5_2026-11-21/cli_launch.json": {
+    "arquivo": "results/colab_v5_2026-11-21/cli_launch.json",
+    "redacao_de_identificadores": true
+  },
+  "historico/results/colab_v5_2026-11-22/CONCLUSAO_V5.txt": {
+    "arquivo": "results/colab_v5_2026-11-22/CONCLUSAO_V5.txt",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v5_2026-11-22/diagnostico_oraculo/summary.json": {
+    "arquivo": "results/colab_v5_2026-11-22/diagnostico_oraculo/summary.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v5_2026-11-22/full/failures_current.json": {
+    "arquivo": "results/colab_v5_2026-11-22/full/failures_current.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v5_2026-11-22/full/metrics_by_dataset.csv": {
+    "arquivo": "results/colab_v5_2026-11-22/full/metrics_by_dataset.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v5_2026-11-22/full/registration_before_fit.json": {
+    "arquivo": "results/colab_v5_2026-11-22/full/registration_before_fit.json",
+    "redacao_de_identificadores": true
+  },
+  "historico/results/colab_v5_2026-11-22/full/results_current.csv": {
+    "arquivo": "results/colab_v5_2026-11-22/full/results_current.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v5_2026-11-22/full/summary_current.json": {
+    "arquivo": "results/colab_v5_2026-11-22/full/summary_current.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v5_2026-11-22/full/validation_choices.csv": {
+    "arquivo": "results/colab_v5_2026-11-22/full/validation_choices.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v5_2026-11-22/ganho_por_base_v5.csv": {
+    "arquivo": "results/colab_v5_2026-11-22/ganho_por_base_v5.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v5_2026-11-22/local_audit.json": {
+    "arquivo": "results/colab_v5_2026-11-22/local_audit.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/colab_v5_2026-11-22/tabela_para_apresentacao.csv": {
+    "arquivo": "results/colab_v5_2026-11-22/tabela_para_apresentacao.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e2_e3_2026-11-25/audit.json": {
+    "arquivo": "results/e2_e3_2026-11-25/audit.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e2_e3_2026-11-25/e2_by_dataset.csv": {
+    "arquivo": "results/e2_e3_2026-11-25/e2_by_dataset.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e2_e3_2026-11-25/e2_comparisons.csv": {
+    "arquivo": "results/e2_e3_2026-11-25/e2_comparisons.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e2_e3_2026-11-25/e2_test_by_fold.csv": {
+    "arquivo": "results/e2_e3_2026-11-25/e2_test_by_fold.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e2_e3_2026-11-25/e3_spearman.csv": {
+    "arquivo": "results/e2_e3_2026-11-25/e3_spearman.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e2_e3_2026-11-25/e3_tasks.csv": {
+    "arquivo": "results/e2_e3_2026-11-25/e3_tasks.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e2_e3_2026-11-25/fixed_frontier.csv": {
+    "arquivo": "results/e2_e3_2026-11-25/fixed_frontier.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e2_e3_2026-11-25/placebo_by_dataset.csv": {
+    "arquivo": "results/e2_e3_2026-11-25/placebo_by_dataset.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e2_e3_2026-11-25/policies.csv": {
+    "arquivo": "results/e2_e3_2026-11-25/policies.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e2_e3_2026-11-25/run.json": {
+    "arquivo": "results/e2_e3_2026-11-25/run.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e2_e3_2026-11-25/summary.json": {
+    "arquivo": "results/e2_e3_2026-11-25/summary.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e2b_2026-11-26/audit.json": {
+    "arquivo": "results/e2b_2026-11-26/audit.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e2b_2026-11-26/e2_extended_by_dataset.csv": {
+    "arquivo": "results/e2b_2026-11-26/e2_extended_by_dataset.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e2b_2026-11-26/e2_extended_comparisons.csv": {
+    "arquivo": "results/e2b_2026-11-26/e2_extended_comparisons.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e2b_2026-11-26/e2b_by_dataset.csv": {
+    "arquivo": "results/e2b_2026-11-26/e2b_by_dataset.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e2b_2026-11-26/e2b_comparisons.csv": {
+    "arquivo": "results/e2b_2026-11-26/e2b_comparisons.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e2b_2026-11-26/e2b_test_by_fold.csv": {
+    "arquivo": "results/e2b_2026-11-26/e2b_test_by_fold.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e2b_2026-11-26/e3_spearman.csv": {
+    "arquivo": "results/e2b_2026-11-26/e3_spearman.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e2b_2026-11-26/e3_tasks.csv": {
+    "arquivo": "results/e2b_2026-11-26/e3_tasks.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e2b_2026-11-26/placebo_by_dataset.csv": {
+    "arquivo": "results/e2b_2026-11-26/placebo_by_dataset.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e2b_2026-11-26/policies.csv": {
+    "arquivo": "results/e2b_2026-11-26/policies.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e2b_2026-11-26/run.json": {
+    "arquivo": "results/e2b_2026-11-26/run.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e2b_2026-11-26/summary.json": {
+    "arquivo": "results/e2b_2026-11-26/summary.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e4_2026-11-26/round_status.json": {
+    "arquivo": "results/e4_2026-11-26/round_status.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e4_2026-11-26_r2/E4_RELATORIO.md": {
+    "arquivo": "results/e4_2026-11-26_r2/E4_RELATORIO.md",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e4_2026-11-26_r2/E4_REPRODUCAO.md": {
+    "arquivo": "results/e4_2026-11-26_r2/E4_REPRODUCAO.md",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e4_2026-11-26_r2/ablation.csv": {
+    "arquivo": "results/e4_2026-11-26_r2/ablation.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e4_2026-11-26_r2/audit.json": {
+    "arquivo": "results/e4_2026-11-26_r2/audit.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e4_2026-11-26_r2/base_metrics.csv": {
+    "arquivo": "results/e4_2026-11-26_r2/base_metrics.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e4_2026-11-26_r2/base_metrics_by_dataset.csv": {
+    "arquivo": "results/e4_2026-11-26_r2/base_metrics_by_dataset.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e4_2026-11-26_r2/holdout/holdout_summary.json": {
+    "arquivo": "results/e4_2026-11-26_r2/holdout/holdout_summary.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e4_2026-11-26_r2/holdout/recommendations_by_fold.csv": {
+    "arquivo": "results/e4_2026-11-26_r2/holdout/recommendations_by_fold.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e4_2026-11-26_r2/holdout/reference_comparisons.csv": {
+    "arquivo": "results/e4_2026-11-26_r2/holdout/reference_comparisons.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e4_2026-11-26_r2/meta_features_by_fold.csv": {
+    "arquivo": "results/e4_2026-11-26_r2/meta_features_by_fold.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e4_2026-11-26_r2/recommendation_by_dataset.csv": {
+    "arquivo": "results/e4_2026-11-26_r2/recommendation_by_dataset.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e4_2026-11-26_r2/recommendations_by_fold.csv": {
+    "arquivo": "results/e4_2026-11-26_r2/recommendations_by_fold.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e4_2026-11-26_r2/reference_comparisons.csv": {
+    "arquivo": "results/e4_2026-11-26_r2/reference_comparisons.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e4_2026-11-26_r2/summary.json": {
+    "arquivo": "results/e4_2026-11-26_r2/summary.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e4_2026-11-26_r2/training_ledger.json": {
+    "arquivo": "results/e4_2026-11-26_r2/training_ledger.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e4_2026-11-26_r2/verification_summary.json": {
+    "arquivo": "results/e4_2026-11-26_r2/verification_summary.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e5_guarded_2026-11-26_r2/E5_RELATORIO.md": {
+    "arquivo": "results/e5_guarded_2026-11-26_r2/E5_RELATORIO.md",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e5_guarded_2026-11-26_r2/calibration_by_family.csv": {
+    "arquivo": "results/e5_guarded_2026-11-26_r2/calibration_by_family.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e5_guarded_2026-11-26_r2/decisions_by_fold.csv": {
+    "arquivo": "results/e5_guarded_2026-11-26_r2/decisions_by_fold.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e5_guarded_2026-11-26_r2/scores_by_dataset.csv": {
+    "arquivo": "results/e5_guarded_2026-11-26_r2/scores_by_dataset.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e5_guarded_2026-11-26_r2/scores_by_family.csv": {
+    "arquivo": "results/e5_guarded_2026-11-26_r2/scores_by_family.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e5_guarded_2026-11-26_r2/summary.json": {
+    "arquivo": "results/e5_guarded_2026-11-26_r2/summary.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e5_guarded_2026-11-26_r2/training_ledger.json": {
+    "arquivo": "results/e5_guarded_2026-11-26_r2/training_ledger.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e5_guarded_2026-11-26_r2/verification.json": {
+    "arquivo": "results/e5_guarded_2026-11-26_r2/verification.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e6_2026-11-26/E6_RELATORIO.md": {
+    "arquivo": "results/e6_2026-11-26/E6_RELATORIO.md",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e6_2026-11-26/development/analysis_summary.json": {
+    "arquivo": "results/e6_2026-11-26/development/analysis_summary.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e6_2026-11-26/development/audit.json": {
+    "arquivo": "results/e6_2026-11-26/development/audit.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e6_2026-11-26/development/base_metrics.csv": {
+    "arquivo": "results/e6_2026-11-26/development/base_metrics.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e6_2026-11-26/development/base_metrics_by_dataset.csv": {
+    "arquivo": "results/e6_2026-11-26/development/base_metrics_by_dataset.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e6_2026-11-26/development/hypotheses.csv": {
+    "arquivo": "results/e6_2026-11-26/development/hypotheses.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e6_2026-11-26/development/meta_features_by_fold.csv": {
+    "arquivo": "results/e6_2026-11-26/development/meta_features_by_fold.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e6_2026-11-26/development/oob_fallback_by_fold.csv": {
+    "arquivo": "results/e6_2026-11-26/development/oob_fallback_by_fold.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e6_2026-11-26/development/oob_fallback_summary.csv": {
+    "arquivo": "results/e6_2026-11-26/development/oob_fallback_summary.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e6_2026-11-26/development/recommendation_by_dataset.csv": {
+    "arquivo": "results/e6_2026-11-26/development/recommendation_by_dataset.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e6_2026-11-26/development/recommendations_by_fold.csv": {
+    "arquivo": "results/e6_2026-11-26/development/recommendations_by_fold.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e6_2026-11-26/development/run_protocol.json": {
+    "arquivo": "results/e6_2026-11-26/development/run_protocol.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e6_2026-11-26/development/secondary_contrasts.csv": {
+    "arquivo": "results/e6_2026-11-26/development/secondary_contrasts.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e6_2026-11-26/development/training_ledger.json": {
+    "arquivo": "results/e6_2026-11-26/development/training_ledger.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e6_2026-11-26/holdout/analysis_summary.json": {
+    "arquivo": "results/e6_2026-11-26/holdout/analysis_summary.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e6_2026-11-26/holdout/audit.json": {
+    "arquivo": "results/e6_2026-11-26/holdout/audit.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e6_2026-11-26/holdout/base_metrics.csv": {
+    "arquivo": "results/e6_2026-11-26/holdout/base_metrics.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e6_2026-11-26/holdout/base_metrics_by_dataset.csv": {
+    "arquivo": "results/e6_2026-11-26/holdout/base_metrics_by_dataset.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e6_2026-11-26/holdout/hypotheses.csv": {
+    "arquivo": "results/e6_2026-11-26/holdout/hypotheses.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e6_2026-11-26/holdout/meta_features_by_fold.csv": {
+    "arquivo": "results/e6_2026-11-26/holdout/meta_features_by_fold.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e6_2026-11-26/holdout/oob_fallback_by_fold.csv": {
+    "arquivo": "results/e6_2026-11-26/holdout/oob_fallback_by_fold.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e6_2026-11-26/holdout/oob_fallback_summary.csv": {
+    "arquivo": "results/e6_2026-11-26/holdout/oob_fallback_summary.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e6_2026-11-26/holdout/recommendation_by_dataset.csv": {
+    "arquivo": "results/e6_2026-11-26/holdout/recommendation_by_dataset.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e6_2026-11-26/holdout/recommendations_by_fold.csv": {
+    "arquivo": "results/e6_2026-11-26/holdout/recommendations_by_fold.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e6_2026-11-26/holdout/run_protocol.json": {
+    "arquivo": "results/e6_2026-11-26/holdout/run_protocol.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e6_2026-11-26/holdout/secondary_contrasts.csv": {
+    "arquivo": "results/e6_2026-11-26/holdout/secondary_contrasts.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e6_2026-11-26/holdout/training_ledger.json": {
+    "arquivo": "results/e6_2026-11-26/holdout/training_ledger.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e6_2026-11-26/pilot_verification.json": {
+    "arquivo": "results/e6_2026-11-26/pilot_verification.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e6_2026-11-26/summary.json": {
+    "arquivo": "results/e6_2026-11-26/summary.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e7_2026-11-26/E7_RELATORIO.md": {
+    "arquivo": "results/e7_2026-11-26/E7_RELATORIO.md",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e7_2026-11-26/development/analysis.json": {
+    "arquivo": "results/e7_2026-11-26/development/analysis.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e7_2026-11-26/development/audit.json": {
+    "arquivo": "results/e7_2026-11-26/development/audit.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e7_2026-11-26/development/base_metrics.csv": {
+    "arquivo": "results/e7_2026-11-26/development/base_metrics.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e7_2026-11-26/development/base_metrics_by_dataset.csv": {
+    "arquivo": "results/e7_2026-11-26/development/base_metrics_by_dataset.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e7_2026-11-26/development/expert_support_by_fold.csv": {
+    "arquivo": "results/e7_2026-11-26/development/expert_support_by_fold.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e7_2026-11-26/development/fallback_by_fold.csv": {
+    "arquivo": "results/e7_2026-11-26/development/fallback_by_fold.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e7_2026-11-26/development/oracle_bounds.csv": {
+    "arquivo": "results/e7_2026-11-26/development/oracle_bounds.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e7_2026-11-26/development/run_protocol.json": {
+    "arquivo": "results/e7_2026-11-26/development/run_protocol.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e7_2026-11-26/holdout/analysis.json": {
+    "arquivo": "results/e7_2026-11-26/holdout/analysis.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e7_2026-11-26/holdout/audit.json": {
+    "arquivo": "results/e7_2026-11-26/holdout/audit.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e7_2026-11-26/holdout/base_metrics.csv": {
+    "arquivo": "results/e7_2026-11-26/holdout/base_metrics.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e7_2026-11-26/holdout/base_metrics_by_dataset.csv": {
+    "arquivo": "results/e7_2026-11-26/holdout/base_metrics_by_dataset.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e7_2026-11-26/holdout/expert_support_by_fold.csv": {
+    "arquivo": "results/e7_2026-11-26/holdout/expert_support_by_fold.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e7_2026-11-26/holdout/fallback_by_fold.csv": {
+    "arquivo": "results/e7_2026-11-26/holdout/fallback_by_fold.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e7_2026-11-26/holdout/oracle_bounds.csv": {
+    "arquivo": "results/e7_2026-11-26/holdout/oracle_bounds.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e7_2026-11-26/holdout/run_protocol.json": {
+    "arquivo": "results/e7_2026-11-26/holdout/run_protocol.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e7_2026-11-26/pilot_verification.json": {
+    "arquivo": "results/e7_2026-11-26/pilot_verification.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e7_2026-11-26/summary.json": {
+    "arquivo": "results/e7_2026-11-26/summary.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e8_2026-11-28/RELATORIO_E8.md": {
+    "arquivo": "results/e8_2026-11-28/RELATORIO_E8.md",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e8_2026-11-28/protocolo.json": {
+    "arquivo": "results/e8_2026-11-28/protocolo.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e9_2026-11-28/RELATORIO_E9.md": {
+    "arquivo": "results/e9_2026-11-28/RELATORIO_E9.md",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/e9_2026-11-28/protocolo.json": {
+    "arquivo": "results/e9_2026-11-28/protocolo.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/ijcnn_2027_defesa_revisada/paper_selecao_e4/e4_diag_values.tex": {
+    "arquivo": "results/ijcnn_2027_defesa_revisada/paper_selecao_e4/e4_diag_values.tex",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/ijcnn_2027_diagnostico/PROVENIENCIA.md": {
+    "arquivo": "results/ijcnn_2027_diagnostico/PROVENIENCIA.md",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/ijcnn_2027_diagnostico/data/correction_summary.csv": {
+    "arquivo": "results/ijcnn_2027_diagnostico/data/correction_summary.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/ijcnn_2027_diagnostico/data/oracle_summary.csv": {
+    "arquivo": "results/ijcnn_2027_diagnostico/data/oracle_summary.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/ijcnn_2027_final/ALTERACOES_FINAIS.md": {
+    "arquivo": "results/ijcnn_2027_final/ALTERACOES_FINAIS.md",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/ijcnn_2027_final/CONFIGURACOES.md": {
+    "arquivo": "results/ijcnn_2027_final/CONFIGURACOES.md",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/ijcnn_2027_final/RASTREABILIDADE.md": {
+    "arquivo": "results/ijcnn_2027_final/RASTREABILIDADE.md",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/ijcnn_2027_final/data/correction_extremes.csv": {
+    "arquivo": "results/ijcnn_2027_final/data/correction_extremes.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/ijcnn_2027_final/data/e6_subgroup_rule.csv": {
+    "arquivo": "results/ijcnn_2027_final/data/e6_subgroup_rule.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/ijcnn_2027_final/data/figure_experts_oracles.csv": {
+    "arquivo": "results/ijcnn_2027_final/data/figure_experts_oracles.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/ijcnn_2027_revisao/ALTERACOES.md": {
+    "arquivo": "results/ijcnn_2027_revisao/ALTERACOES.md",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/ijcnn_2027_revisao/AUDITORIA.md": {
+    "arquivo": "results/ijcnn_2027_revisao/AUDITORIA.md",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/ijcnn_2027_revisao/data/e2_fixed_control_by_dataset.csv": {
+    "arquivo": "results/ijcnn_2027_revisao/data/e2_fixed_control_by_dataset.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/v6_0_cache/comparisons.csv": {
+    "arquivo": "results/v6_0_cache/comparisons.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/v6_0_cache/comparisons_by_dataset.csv": {
+    "arquivo": "results/v6_0_cache/comparisons_by_dataset.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/v6_0_cache/metrics_by_dataset.csv": {
+    "arquivo": "results/v6_0_cache/metrics_by_dataset.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/v6_0_cache/metrics_by_fold.csv": {
+    "arquivo": "results/v6_0_cache/metrics_by_fold.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/v6_0_cache/protocol_before_execution.json": {
+    "arquivo": "results/v6_0_cache/protocol_before_execution.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/v6_0_cache/summary.json": {
+    "arquivo": "results/v6_0_cache/summary.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/v6_1_cache/comparisons.csv": {
+    "arquivo": "results/v6_1_cache/comparisons.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/v6_1_cache/comparisons_by_dataset.csv": {
+    "arquivo": "results/v6_1_cache/comparisons_by_dataset.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/v6_1_cache/metrics_by_dataset.csv": {
+    "arquivo": "results/v6_1_cache/metrics_by_dataset.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/v6_1_cache/metrics_by_fold.csv": {
+    "arquivo": "results/v6_1_cache/metrics_by_fold.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/v6_1_cache/protocol_before_execution.json": {
+    "arquivo": "results/v6_1_cache/protocol_before_execution.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/results/v6_1_cache/summary.json": {
+    "arquivo": "results/v6_1_cache/summary.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/validation/e4_protocol_before_run.json": {
+    "arquivo": "validation/e4_protocol_before_run.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/validation/e5_guarded_protocol.json": {
+    "arquivo": "validation/e5_guarded_protocol.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/validation/e7_pre_run_invalidation.json": {
+    "arquivo": "validation/e7_pre_run_invalidation.json",
+    "redacao_de_identificadores": true
+  },
+  "historico/validation/v2_protocol_before_colab.json": {
+    "arquivo": "validation/v2_protocol_before_colab.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/validation/v2_sensitivity_before_results.json": {
+    "arquivo": "validation/v2_sensitivity_before_results.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/validation/v2_source_quality.csv": {
+    "arquivo": "validation/v2_source_quality.csv",
+    "redacao_de_identificadores": false
+  },
+  "historico/validation/v3_grouped_protocol_before_colab.json": {
+    "arquivo": "validation/v3_grouped_protocol_before_colab.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/validation/v3_protocol_before_colab.json": {
+    "arquivo": "validation/v3_protocol_before_colab.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/validation/v3_protocol_before_execution.json": {
+    "arquivo": "validation/v3_protocol_before_execution.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/validation/v4_1_functional_verification.json": {
+    "arquivo": "validation/v4_1_functional_verification.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/validation/v4_1_protocol_before_colab.json": {
+    "arquivo": "validation/v4_1_protocol_before_colab.json",
+    "redacao_de_identificadores": true
+  },
+  "historico/validation/v4_1_protocol_before_pilot.json": {
+    "arquivo": "validation/v4_1_protocol_before_pilot.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/validation/v4_functional_verification.json": {
+    "arquivo": "validation/v4_functional_verification.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/validation/v4_protocol_before_colab.json": {
+    "arquivo": "validation/v4_protocol_before_colab.json",
+    "redacao_de_identificadores": true
+  },
+  "historico/validation/v4_protocol_before_pilot.json": {
+    "arquivo": "validation/v4_protocol_before_pilot.json",
+    "redacao_de_identificadores": false
+  },
+  "historico/validation/v5_protocol_before_colab.json": {
+    "arquivo": "validation/v5_protocol_before_colab.json",
+    "redacao_de_identificadores": true
+  },
+  "historico/validation/v5_protocol_before_pilot.json": {
+    "arquivo": "validation/v5_protocol_before_pilot.json",
+    "redacao_de_identificadores": false
+  },
+  "src/analyze_v2.py": {
+    "arquivo": "analyze_v2.py",
+    "redacao_de_identificadores": false
+  },
+  "src/analyze_v3.py": {
+    "arquivo": "analyze_v3.py",
+    "redacao_de_identificadores": false
+  },
+  "src/analyze_v4.py": {
+    "arquivo": "analyze_v4.py",
+    "redacao_de_identificadores": false
+  },
+  "src/analyze_v5.py": {
+    "arquivo": "analyze_v5.py",
+    "redacao_de_identificadores": false
+  },
+  "src/colab_export_v2.py": {
+    "arquivo": "colab_export_v2.py",
+    "redacao_de_identificadores": false
+  },
+  "src/diagnose_selector.py": {
+    "arquivo": "diagnose_selector.py",
+    "redacao_de_identificadores": false
+  },
+  "src/diagnose_v3.py": {
+    "arquivo": "diagnose_v3.py",
+    "redacao_de_identificadores": false
+  },
+  "src/meta_des_v2.py": {
+    "arquivo": "meta_des_v2.py",
+    "redacao_de_identificadores": false
+  },
+  "src/meta_des_v3.py": {
+    "arquivo": "meta_des_v3.py",
+    "redacao_de_identificadores": false
+  },
+  "src/postprocess_v2.py": {
+    "arquivo": "postprocess_v2.py",
+    "redacao_de_identificadores": false
+  },
+  "src/run_v5_batch.py": {
+    "arquivo": "run_v5_batch.py",
+    "redacao_de_identificadores": false
+  },
+  "src/summarize_v3_diagnostics.py": {
+    "arquivo": "summarize_v3_diagnostics.py",
+    "redacao_de_identificadores": true
+  },
+  "src/summarize_v4_results.py": {
+    "arquivo": "summarize_v4_results.py",
+    "redacao_de_identificadores": true
+  },
+  "src/verify_v2.py": {
+    "arquivo": "verify_v2.py",
+    "redacao_de_identificadores": false
+  },
+  "src/verify_v4_archive.py": {
+    "arquivo": "verify_v4_archive.py",
+    "redacao_de_identificadores": false
+  }
+}

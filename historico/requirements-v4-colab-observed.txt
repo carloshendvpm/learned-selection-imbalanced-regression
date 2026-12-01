@@ -1,0 +1,9 @@
+# Observed versions in the completed V4.1 Colab run (Python 3.13.18).
+# Pinning these did not eliminate cross-platform nearest-neighbor differences.
+numpy==2.4.6
+pandas==2.2.3
+scipy==1.16.3
+scikit-learn==1.6.1
+resreg==0.2
+# Matplotlib affects reporting only; its version was not in the frozen protocol.
+matplotlib>=3.8,<4

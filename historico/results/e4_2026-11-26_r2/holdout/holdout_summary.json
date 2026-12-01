@@ -1,0 +1,100 @@
+{
+  "phase": "holdout",
+  "development_datasets": 103,
+  "evaluated_datasets": 18,
+  "evaluated_families": 11,
+  "examined": 0,
+  "families_seen_in_training": [
+    "QSAR",
+    "cpu",
+    "friedman"
+  ],
+  "heldout_from_meta_training": true,
+  "H1": {
+    "pipeline": "HET5|STRETCH",
+    "wins": 48,
+    "n": 103,
+    "fraction": 0.466019417475728,
+    "passed": true
+  },
+  "H2": {
+    "subset": "all",
+    "method": "META_PERF",
+    "reference": "BEST_AVG",
+    "n": 18,
+    "median_gain_pct": 5.223922432276106,
+    "wins": 11,
+    "ties": 0,
+    "losses": 7,
+    "bayes_win": 0.66365,
+    "family_ci_low": -10.780435519183012,
+    "family_ci_high": 6.645201912300564,
+    "wilcoxon_p": 0.766029357910156,
+    "holm_secondary_p": null,
+    "passed": false
+  },
+  "H3": {
+    "subset": "all",
+    "n": 18,
+    "median_gain_pct": 1.455193498345464,
+    "wins": 10,
+    "ties": 4,
+    "losses": 4,
+    "bayes_win": 0.8547,
+    "family_ci_low": 0.0,
+    "family_ci_high": 6.88821718732735,
+    "wilcoxon_p": 0.463134765625,
+    "passed": false,
+    "unit": "percentage points decrease in oracle-relative regret"
+  },
+  "meta_metrics": {
+    "BEST_AVG": {
+      "regret": 0.070115745007862,
+      "top1_hit_fraction": 0.0,
+      "top3_hit_fraction": 1.0,
+      "mae_change_vs_rf_pct": 2.040359692032423
+    },
+    "MAJORITY": {
+      "regret": 0.0,
+      "top1_hit_fraction": 1.0,
+      "top3_hit_fraction": 1.0,
+      "mae_change_vs_rf_pct": 7.530590067219544
+    },
+    "META_CLF": {
+      "regret": 0.0,
+      "top1_hit_fraction": 1.0,
+      "top3_hit_fraction": 1.0,
+      "mae_change_vs_rf_pct": 7.057466688740254
+    },
+    "META_PERF": {
+      "regret": 0.004740205963252,
+      "top1_hit_fraction": 0.9,
+      "top3_hit_fraction": 1.0,
+      "mae_change_vs_rf_pct": 3.488483623881544
+    },
+    "META_PERF_12": {
+      "regret": 0.045302220153873,
+      "top1_hit_fraction": 0.3,
+      "top3_hit_fraction": 0.7,
+      "mae_change_vs_rf_pct": 2.536309295585004
+    },
+    "ORACLE": {
+      "regret": 0.0,
+      "top1_hit_fraction": 1.0,
+      "top3_hit_fraction": 1.0,
+      "mae_change_vs_rf_pct": 0.316703192081791
+    },
+    "RANDOM": {
+      "regret": 0.289339275885903,
+      "top1_hit_fraction": 0.055555555555556,
+      "top3_hit_fraction": 0.166666666666667,
+      "mae_change_vs_rf_pct": 6.984279862113551
+    },
+    "RF": {
+      "regret": 0.215595339551121,
+      "top1_hit_fraction": 0.0,
+      "top3_hit_fraction": 0.0,
+      "mae_change_vs_rf_pct": 0.0
+    }
+  }
+}

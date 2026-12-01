@@ -1,0 +1,81 @@
+{
+  "datasets": 103,
+  "families": 44,
+  "folds": 515,
+  "methods": {
+    "DEFAULT": {
+      "family_mean_gain_pct": 0.0,
+      "family_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "dataset_median_gain_pct": 0.0,
+      "dataset_wins": 0,
+      "dataset_ties": 103,
+      "dataset_losses": 0,
+      "dataset_losses_ge_5pct": 0,
+      "worst_dataset_gain_pct": 0.0,
+      "switched_datasets": 0,
+      "switched_folds": 0,
+      "median_mae_change_pct": 0.0
+    },
+    "PAIR_NO_MARGIN": {
+      "family_mean_gain_pct": 9.928126717733077,
+      "family_bootstrap_95": [
+        0.4496389501230977,
+        21.03245992867077
+      ],
+      "dataset_median_gain_pct": -1.1634241773901401,
+      "dataset_wins": 23,
+      "dataset_ties": 23,
+      "dataset_losses": 57,
+      "dataset_losses_ge_5pct": 37,
+      "worst_dataset_gain_pct": -157.29383378361624,
+      "switched_datasets": 80,
+      "switched_folds": 358,
+      "median_mae_change_pct": -2.2718725687124617
+    },
+    "PAIR_GUARDED": {
+      "family_mean_gain_pct": 8.768401389136445,
+      "family_bootstrap_95": [
+        0.3029057772397675,
+        18.496219197252895
+      ],
+      "dataset_median_gain_pct": 0.0,
+      "dataset_wins": 18,
+      "dataset_ties": 44,
+      "dataset_losses": 41,
+      "dataset_losses_ge_5pct": 29,
+      "worst_dataset_gain_pct": -157.29383378361624,
+      "switched_datasets": 59,
+      "switched_folds": 256,
+      "median_mae_change_pct": 0.0
+    },
+    "E4_META_PERF": {
+      "family_mean_gain_pct": 9.037818218458995,
+      "family_bootstrap_95": [
+        0.42265974305297216,
+        18.84260674016674
+      ],
+      "dataset_median_gain_pct": 0.0,
+      "dataset_wins": 29,
+      "dataset_ties": 31,
+      "dataset_losses": 43,
+      "dataset_losses_ge_5pct": 26,
+      "worst_dataset_gain_pct": -67.96400152420014,
+      "switched_datasets": 72,
+      "switched_folds": 266,
+      "median_mae_change_pct": 0.0
+    }
+  },
+  "margin_effect_pp": {
+    "family_mean": -1.1597253285966327,
+    "family_bootstrap_95": [
+      -6.66535932318363,
+      2.5996891744425006
+    ]
+  },
+  "families_with_no_switch_policy": 0,
+  "protocol_sha256": "1d10389d953c2f64cbf4a324ab12b4ae561a2365e10f5f8cd382fc6c15ed27e9",
+  "wall_seconds": 1.4230297920003068
+}
