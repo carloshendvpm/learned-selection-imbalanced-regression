@@ -4,11 +4,13 @@ Experimentos de seleção de regressores por consulta e recomendação de pipeli
 
 ## Colab
 
-1. Extraia o ZIP no seu computador. No Colab, abra **Arquivo → Fazer upload de notebook** e envie **00_COMECE_AQUI.ipynb**.
-2. Selecione **Ambiente de execução → Executar tudo**.
-3. Quando a primeira célula pedir o pacote, envie **ENTREGA_META_LEARN_NOTEBOOK.zip**.
+1. No [espelho anônimo](https://anonymous.4open.science/r/learned-selection-imbalanced-regression-E2A6/), abra [00_COMECE_AQUI.ipynb](00_COMECE_AQUI.ipynb) e clique em **Download file**.
+2. No Colab, selecione **Arquivo → Fazer upload de notebook** e abra o arquivo baixado.
+3. Selecione **Ambiente de execução → Executar tudo**. A primeira célula baixa e extrai a cópia completa do repositório na sessão e confere os arquivos.
 
-O notebook cobre V1–V6 e E1–E9, incluindo E2b e as revisões experimentais. As células recompõem resultados a partir dos arquivos incluídos. Para executar localmente, abra o notebook a partir da pasta extraída do ZIP.
+Se a pasta completa já estiver disponível no Colab, informe seu caminho em `PASTA_PROJETO` na primeira célula. A pasta deve conter `SHA256_MASTER`, `src/`, `data/` e `historico/`. Para baixar a pasta completa e trabalhar localmente, use o botão **ZIP** na árvore de arquivos do espelho e extraia o download antes de abrir o notebook.
+
+O notebook cobre V1–V6 e E1–E9, incluindo E2b e as revisões experimentais. As células recompõem resultados a partir dos arquivos incluídos.
 
 ## Reprodução local
 
