@@ -162,60 +162,32 @@ Registro pré-Colab: validation/v5_protocol_before_colab.json.
 Resultados V5 e roteiro de apresentação serão gerados somente a partir dos
 checkpoints concluídos e auditados, sem preencher números esperados como resultados.
 
-11. EXECUÇÃO SEM MCP E SEM AUTOMAÇÃO DO NAVEGADOR
+11. EXECUÇÃO PELO TERMINAL
 
-Após a solicitação do usuário sobre consumo do Codex, foi identificada a ferramenta
-oficial Google Colab CLI, disponível para macOS/Linux. Ela permite executar scripts,
-enviar/baixar arquivos e exportar logs pelo terminal. A autenticação inicial pode
-exigir navegador; isso não implica automatizar a página durante os experimentos.
-Fonte oficial consultada em 21/11/2026:
-https://github.com/googlecolab/google-colab-cli
-https://developers.googleblog.com/en/introducing-the-google-colab-cli/
+A V5 pode ser executada localmente com Python ou em uma sessão Google Colab
+via CLI. Os dois caminhos usam o mesmo protocolo e os mesmos hiperparâmetros.
+A tentativa inicial de envio por navegador foi interrompida antes dos folds.
 
-Status nesta decisão: o CLI ainda não está instalado/configurado; a rodada V5
-completa ainda não foi iniciada. Motor, análise, 40 testes e piloto funcional de
-oito bases estão prontos. A tentativa de envio do notebook pelo navegador foi
-interrompida. O notebook atual contém operações interativas de upload/download;
-para o CLI, o lançamento deverá usar um script com caminhos explícitos e transferir
-os arquivos pelo próprio CLI, preservando hashes, protocolo e checkpoints.
+Google Colab CLI 0.8.0 foi instalado isoladamente e usou OAuth2. O script
+run_v5_batch.py executa o lote, valida os hashes e exporta checkpoints.
+O lançador remoto transfere os insumos, confere os hashes dos arquivos
+recuperados e encerra a sessão.
 
-A mesma rodada pode rodar localmente com Python e os arquivos já preservados,
-sem autenticação remota. Isso muda o ambiente de execução, não a hipótese ou os
-hiperparâmetros congelados; o ambiente e suas versões devem ser registrados.
-O uso de scripts em lote reduz as interações do agente. A elaboração de código e
-a interpretação de resultados pelo Codex continuam consumindo o limite do produto.
+A validação do lançamento cobriu seleção de conta, integridade e extração
+do ZIP, plano sem criação de sessão e execução de um fold real com 11
+avaliações auditadas. A suíte chegou a 45 testes aprovados nessa etapa.
+Os hashes do motor experimental e da análise permaneceram os mesmos
+do pré-piloto.
 
-12. PREPARAÇÃO CONCLUÍDA DO CLI
+12. REGISTRO DO AMBIENTE
 
-Google Colab CLI 0.8.0 instalado isoladamente em .tools/. Verificação whoami
-sem entrada confirmou ausência de autenticação; o fluxo foi abortado sem criar VM.
-O default observado no executável é OAuth2; a menção a ADC como default no skill
-empacotado está desatualizada. O lançador usa --auth=oauth2 explicitamente.
-Não foi aceito consentimento pelo agente, nem recebido código de autorização no chat.
-
-run_v5_batch.py executa sem upload/download interativo, valida os hashes congelados
-e exporta resultados completos/parciais em finally. run_v5_colab_cli.py envia os
-arquivos, rejeita conta diferente da solicitada, recupera artefatos, verifica hashes,
-exporta o log e solicita parada somente da nova sessão que ele próprio nomeou.
-O encerramento é tentado mesmo se a recuperação de arquivos falhar.
-Configuração/sessões locais e instalação foram excluídas do Git.
-
-Validação adicional: cinco testes do lançador/lote, incluindo rejeição de conta
-incorreta, ZIP inseguro, integridade do pacote, plano sem criar VM e execução não
-interativa de um fold real previamente registrado (11 avaliações, auditadas).
-Suíte total: 45 testes aprovados. Hiperparâmetros e hashes do motor/análise V5
-continuam iguais aos registrados antes do piloto original; nenhum novo escore
-foi usado para escolher configuração.
-
-Estado atual: aguardando autenticação inicial humana do Google pelo arquivo
-autenticar_colab.command. A rodada completa ainda não foi iniciada.
-Instruções: docs/EXECUTAR_V5_TERMINAL.txt.
-Roteiro de apresentação com 12 slides: docs/ROTEIRO_APRESENTACAO.txt.
+Ferramenta de execução: https://github.com/googlecolab/google-colab-cli
+Os parâmetros de execução e os recibos de auditoria estão nos diretórios
+de resultados da V5.
 
 13. AUTENTICAÇÃO E TRANSPORTE NO CLI — 22/11/2026
 
-O usuário concluiu a autorização inicial no seu Terminal. whoami confirmou
-[conta removida]. Não houve compartilhamento de código OAuth no chat.
+A autenticação inicial do CLI foi concluída antes da criação da sessão.
 Uma primeira sessão CPU chegou à instalação, mas o envio monolítico do arquivo
 de 129.733.067 bytes foi recusado por HTTP 400. Nenhum experimento foi iniciado;
 o encerramento dessa sessão foi confirmado no registro cli_cleanup.json.

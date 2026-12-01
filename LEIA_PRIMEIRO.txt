@@ -1,4 +1,0 @@
-Abra 00_COMECE_AQUI.ipynb no Colab e execute todas as células. Quando solicitado, envie ENTREGA_META_LEARN_NOTEBOOK.zip inteiro.
-Para rodar localmente, extraia o pacote, abra o notebook e inicie o kernel na pasta extraída.
-Os registros históricos omitem endereços pessoais e abreviam caminhos locais.
-O fluxo padrão verifica os resultados arquivados sem refazer o treino. Para os comandos de reprodução e auditoria, consulte a seção final do notebook e o README.md.

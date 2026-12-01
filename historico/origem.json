@@ -707,24 +707,8 @@
     "arquivo": "results/e9_2026-11-28/protocolo.json",
     "redacao_de_identificadores": false
   },
-  "historico/results/ijcnn_2027_defesa_revisada/README.md": {
-    "arquivo": "results/ijcnn_2027_defesa_revisada/README.md",
-    "redacao_de_identificadores": false
-  },
   "historico/results/ijcnn_2027_defesa_revisada/paper_selecao_e4/e4_diag_values.tex": {
     "arquivo": "results/ijcnn_2027_defesa_revisada/paper_selecao_e4/e4_diag_values.tex",
-    "redacao_de_identificadores": false
-  },
-  "historico/results/ijcnn_2027_defesa_revisada/slides/RESPOSTA_META_MODELO_E4.md": {
-    "arquivo": "results/ijcnn_2027_defesa_revisada/slides/RESPOSTA_META_MODELO_E4.md",
-    "redacao_de_identificadores": true
-  },
-  "historico/results/ijcnn_2027_defesa_revisada/slides/ROTEIRO.md": {
-    "arquivo": "results/ijcnn_2027_defesa_revisada/slides/ROTEIRO.md",
-    "redacao_de_identificadores": false
-  },
-  "historico/results/ijcnn_2027_diagnostico/PROTOCOLO_SINTETICO_NAO_EXECUTADO.md": {
-    "arquivo": "results/ijcnn_2027_diagnostico/PROTOCOLO_SINTETICO_NAO_EXECUTADO.md",
     "redacao_de_identificadores": false
   },
   "historico/results/ijcnn_2027_diagnostico/PROVENIENCIA.md": {
