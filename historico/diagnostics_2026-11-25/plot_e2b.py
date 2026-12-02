@@ -19,7 +19,7 @@ def plot(e2b, output):
     fig, ax = plt.subplots(figsize=(5.8, 4.0), layout="constrained")
     inside, outside = t[~t.outside_fixed_mae_range], t[t.outside_fixed_mae_range]
     ax.scatter(inside.auc_oof_best, inside.matched_gain_pct, color=TEAL, s=34, alpha=.9,
-               label="Mistura fixa com MAE igual existe")
+               label="MAE-matched fixed mixture exists")
     ax.scatter(outside.auc_oof_best, outside.matched_gain_pct, facecolors="none", edgecolors=RUST, s=40,
                linewidths=1.3, label="Gate abaixo do MAE de toda mistura fixa")
     low = t[t.matched_gain_pct < -20]
@@ -30,8 +30,8 @@ def plot(e2b, output):
         ax.scatter([row.auc_oof_best], [-19.5], marker="v", color=TEAL, s=34)
     ax.set_ylim(-21, None)
     ax.axhline(0, color="#8995a1", lw=.9)
-    ax.set(xlabel="Melhor AUC de raridade no treino OOF",
-           ylabel="Ganho de SERA vs. fixa igualada (%)", title="E3 com as 30 bases (métrica estendida)")
+    ax.set(xlabel="Best rarity AUC on training OOF predictions",
+           ylabel="SERA gain vs MAE-matched fixed mixture (%)", title="E3 with 30 datasets (extended metric)")
     ax.legend(frameon=False, fontsize=8, loc="lower left")
     fig.savefig(output / "figura_4_e3_30_bases.pdf")
     plt.close(fig)
@@ -49,8 +49,8 @@ def plot(e2b, output):
     ax.margins(x=.12, y=.14)
     ax.axhline(0, color="#e1e6e7", lw=.8)
     ax.axvline(0, color="#e1e6e7", lw=.8)
-    ax.set(xlabel="Variação mediana do MAE geral frente à RF (%)",
-           ylabel="Redução mediana de SERA frente à RF (%)", title="Orçamento de +3%: braços do E2 e do E2b")
+    ax.set(xlabel="Median change in global MAE vs RF (%)",
+           ylabel="Median reduction of SERA vs RF (%)", title="Budget +3%: arms of E2 and E2b")
     ax.legend(frameon=False, fontsize=8)
     fig.savefig(output / "figura_5_e2b.pdf")
     plt.close(fig)

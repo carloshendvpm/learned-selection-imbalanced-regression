@@ -32,15 +32,15 @@ def plot(source, output):
                 ax.tick_params(labelsize=7)
             handles, labels = axes[0][0].get_legend_handles_labels()
             fig.legend(handles, labels, loc="outside upper center", ncols=5, frameon=False, fontsize=9)
-            fig.supxlabel("Variação de MAE geral frente à RF (%)")
-            fig.supylabel("Redução de SERA frente à RF (%)")
+            fig.supxlabel("General MAE change compared to RF (%)")
+            fig.supylabel("SERA reduction against RF (%)")
             pdf.savefig(fig)
             plt.close(fig)
     fig, ax = plt.subplots(figsize=(5.8, 4.2), layout="constrained")
     t = t.dropna(subset=["matched_gain_pct"])
     ax.scatter(t.auc_oof_best, t.matched_gain_pct, color=COLORS["G3"], s=35, alpha=.85)
     ax.axhline(0, color="#8995a1", lw=.9)
-    ax.set(xlabel="Melhor AUC de raridade no treino OOF", ylabel="Ganho de SERA vs. fixa igualada (%)",
+    ax.set(xlabel="Best rarity AUC on training OOF predictions", ylabel="SERA gain vs MAE-matched fixed mixture (%)",
            title="Meta-aprendizado entre bases")
     fig.savefig(output/"figura_4_e3.pdf")
     plt.close(fig)

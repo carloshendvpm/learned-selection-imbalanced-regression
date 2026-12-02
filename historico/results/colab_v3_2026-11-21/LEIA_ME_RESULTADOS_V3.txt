@@ -1,50 +1,50 @@
-RESULTADOS V3 — 21/11/2026
+V3 RESULTS, 21 NOVEMBER 2026
 
-Execução concluída no Google Colab: 30 datasets, 5 folds, 3 sementes,
-15 métodos; 450 folds, 6.750 avaliações, zero falhas. Auditoria em nuvem
-concluída sem divergências. O notebook executado preserva os resultados.
+Execution completed on Google Colab: 30 datasets, 5 folds, 3 seeds,
+15 methods; 450 folds, 6.750 ratings, zero failures. Cloud audit
+completed without disagreements. The executed notebook preserves the results.
 
-Comparação com a média do ensemble (SERA; ganho mediano positivo é melhor):
-META-DES adaptado ajustado: 13 vitórias / 30, ganho -0,62%.
-Combinação local por SERA: 23 / 30, ganho +3,28%.
-Combinação convexa global por SERA: 22 / 30, ganho +4,52%.
-Os dois últimos ganhos não são significativos após Holm em 48 comparações
-(p ajustado 0,157 para ambos). Os três perdem para RF com treino completo
-em 30/30 bases. O META-DES adaptado perde para RF ponderado por relevância
-com os mesmos exemplos de treino do pool em 26/30 bases; sua SERA é 7,12%
-maior na mediana (p de Holm 0,00124). Mesmo conjunto de treino do pool não
-implica mesma arquitetura ou mesmo orçamento computacional.
+Comparison with the average ensemble (SERA; positive median gain is better):
+META-DES adapted adjusted: 13 wins / 30, won -0,62%.
+Local combination by SERA: 23 / 30, won +3,28%.
+Global convex combination by SERA: 22 / 30, +4,52% gain.
+The last two gains are not significant after Holm in 48 comparisons
+(p adjusted 0,157 for both). The three lose to RF with full workout
+30/30 datasets. The adapted META-DES loses to RF weighted by relevance
+with the same examples of pool training in 26/30 datasets; its SERA is 7,12%
+larger in the median (p of Holm 0,00124). Same pool training set does not
+implies even architecture or even computational budget.
 
-Conclusão: esta configuração não demonstra superioridade do META-DES
-adaptado. Combinação direta por SERA é uma hipótese exploratória mais
-promissora que competência binária; ainda exige controles fortes e novas
-bases antes de alegar vantagem. Um artigo de avaliação/diagnóstico pode
-ser sustentado por esta evidência; um artigo de superioridade não.
+Conclusion: This setting does not demonstrate superiority of META-DES
+adapted. Direct combination by SERA is a more exploratory hypothesis
+promising that binary competence; still requires strong and new controls
+datasets before claiming advantage. An assessment/diagnosis article can
+be sustained by this evidence; an article of superiority does not.
 
-Limites: mesmas bases já examinadas; sementes não são novas amostras
-independentes. Agrupamento mínimo de famílias resulta em 27 unidades.
-Airfoil usa alvo canônico UCI; divisões agrupam preditores idênticos.
-22 folds não têm raros e 132 têm menos de cinco raros. Relevância PCHIP
-exploratória, sem validação IRon. Categorias codificadas tratadas como
-numéricas também limitam a interpolação SMOTER. Consulte README e protocolo.
+Limits: same datasets already examined; seeds are not new samples
+independent. Minimum grouping of families results in 27 units.
+Airfoil uses canonical target UCI; divisions group identical predictors.
+22 folds do not have rare and 132 have less than five rare. PCHIP Relevance
+Exploratory, no IRon validation. Codified categories treated as
+Numerical also limit SMOTER interpolation. See README and protocol.
 
-PRESERVAÇÃO ATUALIZADA
-O pacote de revisão foi baixado e seu SHA256 verificado. A pasta review/
-contém os 450 relatórios, divisões, tabelas e fontes da rodada.
-O novo diagnóstico pós-hoc está em posthoc_oracle/ e DIAGNOSTICO_V3.html.
-O notebook atualizado foi salvo no Drive da conta confirmada
-[conta removida] e também foi baixado para esta pasta.
-Não houve novos treinamentos nesta etapa.
+PRESERVATION ATUALIZADA
+The revision package has been downloaded and your SHA256 checked. The review/ folder
+contains the 450 reports, divisions, tables and sources of the round.
+The new post-hoc diagnosis is in posthoc_oracle/ and DIAGNOSTICO_V3.html.
+The updated notebook was saved on the Drive of the confirmed account
+[account removed] and was also downloaded to this folder.
+There were no new trainings at this stage.
 
-O melhor membro escolhido com acesso ao alvo vence RF full em 29/30 bases.
-Isso indica espaço retrospectivo, sem provar que essa escolha é aprendível.
-O META-DES captura -1,22% da melhoria até o oráculo convexo na mediana,
-a combinação local 3,91% e a global 5,42%. Os oráculos são exclusivamente
-diagnósticos e nunca foram usados para ajustar os modelos.
+The best chosen member with target access wins RF full in 29/30 datasets.
+This indicates retrospective space, without proving that this choice is learnable.
+META-DES captures -1,22% from improvement to convex oracle at median,
+the local combination 3,91% and the global 5,42%. The oracles are exclusively
+diagnostics and were never used to adjust the models.
 
-Os arquivos completos por consulta (353 MiB) não foram baixados.
-O arquivo original na VM é temporário; não considere esse arquivo
-preservado pelo notebook do Drive. O código permite reproduzir a execução.
+Full files per query (353 MiB) were not downloaded.
+Original file in VM is temporary; do not consider this file
+preserved by the Drive notebook. The code allows you to play the execution.
 SHA256 ZIP completo: 833c2127ecf0a9c1553150ee6829f11749c0648b61fd78a7bbd1eb0349a8e06d
 
 Colab preservado: [archived Colab link omitted]

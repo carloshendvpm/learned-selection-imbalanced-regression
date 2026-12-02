@@ -1,5 +1,5 @@
-Contra estático sem opção RF: 14/30 vitórias, 2 empates e 14 derrotas; redução mediana SERA 0,00%; Holm p=1.
-Contra gate completo estável: 13/30 vitórias, 0 empates; redução mediana SERA -0,24%.
-Contra RF: 21/30 vitórias; redução mediana SERA 7,62%; mudança mediana MAE raro -9,96%; mudança mediana MAE geral 6,65%.
-A correção não atingiu a triagem prática predefinida. A comparação primária não foi significativa após Holm.
-Em mudanças de MAE, sinal positivo indica piora. Ganho SERA positivo indica melhoria.
+Against static without option RF: 14/30 wins, 2 draws and 14 losses; median reduction SERA 0,00%; Holm p=1.
+Against complete gate stable: 13/30 wins, 0 draws; median reduction SERA -0,24%.
+Against RF: 21/30 wins; median reduction SERA 7,62%; median change MAE rare -9,96%; median change MAE general 6,65%.
+The correction did not reach the predefined practical screening. The primary comparison was not significant after Holm.
+In MAE changes, positive sign indicates worsening. SERA positive gain indicates improvement.

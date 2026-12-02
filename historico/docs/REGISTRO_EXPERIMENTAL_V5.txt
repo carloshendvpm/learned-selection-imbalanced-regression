@@ -1,264 +1,264 @@
-REGISTRO EXPERIMENTAL — META-DES INSPIRADO PARA REGRESSÃO DESBALANCEADA
-Versão do estudo: V5.0. Data de preparação: 21/11/2026 (America/Recife).
+EXPERIMENT RECORD: META-DES-INSPIRED CORRECTION FOR IMBALANCED REGRESSION
+Study version: V5.0. Preparation date: 21/11/2026 (America/Recife).
 
-1. PERGUNTA E MOTIVAÇÃO
+1. PERGUNTA AND REMOVATION
 
-Pergunta: uma correção dinâmica de baixa complexidade consegue melhorar uma
-combinação estática forte, mantendo os mesmos especialistas em regressão desbalanceada?
-Hipótese: um gate de quatro parâmetros pode estimar quando aumentar a participação
-de um especialista WERCS, com menor liberdade de ajuste que o gate anterior.
-É hipótese exploratória; não há promessa de ganho ou de novidade genérica.
+Question: a low complexity dynamic correction can improve a
+strong static combination, keeping the same experts in imbalanced regression?
+Hypothesis: a four-parameter gate can estimate when increasing participation
+of a specialist WERCS, with less freedom of adjustment than the previous gate.
+It is an exploratory hypothesis; there is no promise of gain or generic novelty.
 
-A V4.1 terminou com 30 bases, 150 folds, 1.500 avaliações, uma semente e zero falhas.
-Dinâmico vs RF: 23/30 vitórias, ganho mediano SERA 7,88%, redução MAE raro 10,79%,
-mas aumento MAE geral 5,60%. Contra estático com opção RF: 22/30, ganho 1,16%.
-Contra estático sem opção RF: 16/30, ganho descritivo posterior 0,25%.
-Nenhuma das 16 comparações predefinidas passou Holm. A triagem de 2% não foi atingida.
-Hardness histórica não mostrou vantagem clara (15/30 vs variante simples).
+V4.1 ended with 30 datasets, 150 folds, 1.500 ratings, a seed and zero failures.
+Dynamic vs RF: 23/30 wins, median gain SERA 7,88%, rare reduction MAE 10,79%,
+but general MAE increase 5,60%. Against static with RF option: 22/30, 1,16% gain.
+Static counter without option RF: 16/30, later descriptive gain 0,25%.
+None of the 16 predefined comparisons passed Holm. 2% screening was not achieved.
+Historical hardness showed no clear advantage (15/30 vs simple variant).
 
-Esses achados motivam uma meta-tarefa mais restrita. Não autorizam concluir que
-a seleção dinâmica já superou combinações estáticas fortes.
+These findings motivate a more restricted meta-task.
+dynamic selection has already overcome strong static combinations.
 
-2. O QUE FOI PRESERVADO
+2. SHARED COMPONENTS
 
-Fontes fixas das 30 bases do repositório JusciAvelino/imbalancedRegression;
-primeira coluna como alvo; Airfoil canônico UCI, com auditoria de proveniência.
-Grupos de preditores numericamente idênticos ficam juntos em todas as divisões.
-Mesmos cinco folds externos, semente 101 e divisão interna A/V (80%/20% dos grupos).
-Mesmos quatro especialistas RF de 100 árvores: original, ponderado, RO, WERCS.
-Mesmas predições externas, OOF e bancos históricos de dupla exclusão da V4.1.
-Mesmos pesos estáticos globais aprendidos em A e mesma relevância para avaliação.
-Não será treinada nenhuma nova RF nesta rodada: somente gates e pesos âncora internos.
+Fixed 30 datasets sources of the JusciAvelino/imbalancedRegression repository;
+first column as target; Canon Airfoil UCI, with provenance audit.
+Groups of numerically identical predictors stand together in all divisions.
+Same five outer folds, 101 seed and internal division A/V (80%/20% of groups).
+Same four experts RF of 100 trees: original, weighted, RO, WERCS.
+Same external predictions, OOF and double-excluding historical banks of V4.1.
+Same global static weights learned in A and same relevance for evaluation.
+No new RF will be trained in this round: only internal gates and anchor weights.
 
-A base congelada foi treinada anteriormente. Zero novos ajustes de RF não significa
-que o método dispensa treinar especialistas numa aplicação nova. Custo total de
-treinamento e custo incremental desta reanálise são grandezas diferentes.
+The frozen dataset has been previously trained. Zero new RF settings does not mean
+that the method does not train specialists in a new application.
+training and incremental cost of this reanalysis are different quantities.
 
-3. CORREÇÃO DINÂMICA
+3. DYNAMIC CORRECTION
 
 f(x) = f_estatico(x) + alpha * g(z(x)) * [f_WERCS(x) - f_estatico(x)]
 g(z) = sigmoid(logit(0,1) + b + beta^T z)
-alpha pertence a {0,5; 1}. A alternativa estática é avaliada explicitamente.
-São quatro parâmetros aprendidos: intercepto e três coeficientes.
-Penalidades L2: {0,01; 0,1; 1}; padronização no meta-treino, clipping em [-5,5].
-Perda: SERA normalizada pelo risco da âncora no meta-treino, mais L2.
-Relevância degenerada usa o fallback MSE normalizado registrado na V4.1.
+Alpha belongs to {0,5; 1}. The static alternative is explicitly evaluated.
+There are four parameters learned: intercept and three coefficients.
+Penalties L2: {0,01; 0,1; 1}; standardization in meta-training, clipping in [-5,5].
+Loss: SERA normalized by anchor risk in meta-training plus L2.
+Degenerate relevance uses standard fallback MSE registered in V4.1.
 
-O especialista de correção é WERCS fixo, presente desde a V4.1. Não é escolhido
-consultando os resultados de teste desta nova rodada.
+The correction specialist is fixed WERCS, present since the V4.1. It is not chosen
+Consulting the test results of this new round.
 
-As três entradas do gate são:
- a) ganho histórico local de RF para WERCS, ponderado por proximidade;
- b) desvio padrão desse ganho;
- c) desacordo absoluto entre a previsão WERCS e a âncora estática da consulta,
-    dividido pela escala estimada no histórico.
+The three gate entries are:
+ a) local historical gain from RF to WERCS, near-weighted;
+ b) standard deviation of this gain;
+ c) absolute disagreement between the WERCS forecast and the static anchor of the query,
+    divided by the estimated scale in history.
 
-Ganho histórico = phi_H(y_h) * [(P_RF-y_h)^2 - (P_WERCS-y_h)^2] / escala_H^2.
-Esse ganho usa exclusivamente exemplos históricos. A relevância verdadeira do
-alvo da consulta não é observável na inferência e não é usada como entrada.
-O ganho é contra RF, não contra resíduos de pesos estáticos ajustados nos mesmos
-exemplos: evita embutir esse otimismo de ajuste na nova feature de ganho.
+Historical gain = phi_H(y_h) * [(P_RF-y_h)^2 - (P_WERCS-y_h)^2] / escala_H^2.
+This gain uses exclusively historical examples.
+the target of the consultation is not observable in inference and is not used as input.
+The gain is against RF, not against static weight residues adjusted on them
+examples: avoid putting this adjustment optimism into the new gain feature.
 
-4. ISOLAMENTO DOS ALVOS E ÂNCORAS
+4. ISOLAMENTO DOS ALVOS AND ANCHORS
 
-Para cada consulta do fold q em A, o histórico H exclui q. Os bancos de H foram
-gerados por regressores que excluem tanto q quanto o fold do exemplo histórico.
-Pesos estáticos w_q são ajustados usando somente esse banco e y_H. A âncora da
-consulta é P_query @ w_q. Nem y_query nem estatísticas ajustadas com y_query
-entram nas suas features ou na sua âncora. y_query pode participar da perda
-supervisionada do gate, como é necessário no treinamento.
+For each query of fold q in A, H history excludes q. H banks were
+generated by regressors that exclude both q and fold from the historical example.
+w_q static weights are adjusted using only this bench and y_H.
+query is P_query @w_q. Neither y_query nor y_query-adjusted statistics
+enter your features or your anchor. y_query can participate in the loss
+supervised from the gate, as it is necessary in training.
 
-Na validação, o histórico é A; no teste, o histórico é o treino externo completo,
-com banco OOF final da V4.1. A âncora de validação/teste usa os pesos globais de A,
-idênticos ao controle estático. O gate permanece ajustado em A. A mudança entre
-âncoras cross-fitted e âncora final é uma limitação explícita.
+In validation, the history is A; in the test, the history is the complete outer training,
+with OOF final bank of V4.1. The validation/test anchor uses the global weights of A,
+identical to static control. Gate remains set to A. Change between
+cross-fitted anchors and final anchor is an explicit limitation.
 
 5. VIZINHOS E REPRODUTIBILIDADE
 
-A auditoria estrita passou no Colab para a V4.1. No Mac, previsões, pesos e métricas
-foram verificados, mas features divergiram em 198/750 chamadas. As consultas com
-diferenças acima de 10^-6 tinham empate numérico na fronteira do sétimo vizinho.
-Esse limiar foi diagnóstico posterior e não transformou a auditoria local em aprovação.
+The strict audit passed on to Colab for V4.1. On Mac, forecasts, weights and metrics
+were checked, but features diverged in 198/750 calls.
+differences above 10^-6 had numerical draw at the border of the seventh neighbor.
+This threshold was later diagnosed and did not transform the local audit into approval.
 
-A V5 usa centralização e escala populacional com somas math.fsum, distância
-quadrática acumulada atributo por atributo sem produto matricial BLAS, arredondamento
+V5 uses centralization and population scale with math.fsum sums, distance
+quadratic accumulated attribute per attribute without matrix product BLAS, rounding
 a 12 casas decimais, desempate pelo ID original da linha e proximidades calculadas
-com as distâncias quantizadas. O ID da linha só desempata; não é preditor do gate.
-Não se afirma invariância universal: a reconstrução será auditada nas plataformas
-efetivamente usadas. A V4.1 permanece intacta como referência histórica.
+with the quantized distances. ID of the line only undepat; it is not a predictor of gate.
+It is not stated universal invariance: reconstruction will be audited on platforms
+effectively used. V4.1 remains intact as a historical reference.
 
-6. CONTROLES E COMPARAÇÕES REGISTRADAS ANTES DO PILOTO REAL
+6. CONTROLS AND COMPARISONS REGISTERED BEFORE THE REAL-DATA PILOT
 
-Onze métodos: os quatro RF, média, melhor especialista escolhido na validação,
-estático sem opção RF, estático com opção RF, dinâmico original V4.1,
-gate completo de 36 parâmetros com vizinhos estáveis e correção de quatro parâmetros.
+Eleven methods: the four RF, medium, best expert chosen in validation,
+static without RF option, static with RF option, original dynamic V4.1,
+full gate of 36 parameters with stable neighbors and correction of four parameters.
 
-Comparações pareadas por base:
- 1) correção vs estático sem opção RF — comparação primária;
- 2) correção vs gate completo com vizinhos estáveis;
- 3) correção vs RF;
- 4) correção vs média;
- 5) correção vs melhor especialista da validação;
- 6) gate completo estável vs estático sem opção RF;
- 7) gate completo estável vs dinâmico V4.1 — controle da mudança numérica;
- 8) estático sem opção RF vs média.
+Paired comparisons by dataset:
+ 1) correction vs static without RF option — primary comparison;
+ 2) correction vs gate complete with stable neighbors;
+ 3) correction vs RF;
+ 4) correction vs. mean;
+ 5) correction vs. best validation expert;
+ 6) complete gate stable vs static without RF option;
+ 7) Full gate stable vs dynamic V4.1 — numerical change control;
+ 8) static without RF vs. mean option.
 
-As oito comparações são repetidas na sensibilidade de 27 famílias mínimas.
-Holm sobre as 16 comparações. Folds não são tratados como datasets independentes.
-SERA é o endpoint primário; MAE raro, MAE geral e RMSE descrevem as trocas de erro.
-Ganho relativo é calculado em cada base, depois resumido pela mediana.
+The eight comparisons are repeated in the sensitivity of 27 minimum families.
+Holm on 16 comparisons. Folds are not treated as independent datasets.
+SERA is the primary endpoint; rare MAE, general MAE and RMSE describe the error changes.
+Relative gain is calculated in each dataset, then summarized by the median.
 
-Triagem prática exploratória: pelo menos 18/30 vitórias contra estático sem opção RF,
-ganho mediano SERA >=2%, ausência de piora mediana no MAE raro e ganho mediano
-positivo em SERA contra RF. É separada de significância corrigida e mais exigente
-que a V4.1 por usar um controle estático mais forte.
+Exploratory practical screening: at least 18/30 wins against static without RF option,
+median gain SERA >=2%, no median worsening in rare MAE and median gain
+SERA positive against RF. It is separated of corrected and more demanding significance
+that V4.1 for using a stronger static control.
 
-7. VALIDAÇÃO TÉCNICA E CONGELAMENTO
+7. TECHNICAL VALIDATION AND CONGELAMENTO
 
-Testes: gradiente por diferenças finitas, problema sintético contextual,
-correção nula, empate por ID, permutação do histórico e tamanho de blocos,
-coordenadas grandes, mutação dos alvos da consulta/validação/teste,
-preservação das predições dos especialistas, pesos convexos, retomada sem ajuste
-e auditoria que rejeita previsão adulterada.
+Tests: gradient by finite differences, contextual synthetic problem,
+zero correction, ID draw, history permutation and block size,
+large coordinates, mutation of consulta/validation/test targets,
+preservation of the predictions of specialists, convex weights, resumed without adjustment
+and audit that rejects tampered prediction.
 
-Piloto funcional pré-especificado: fold 0 de a1, acceleration, california,
+Pre-specified functional pilot: fold 0 de a1, acceleration, california,
 forestFires, maximal_torque, pdgfr, sensory e wine_quality. Serve para integridade
-e custo. Seus escores de teste não serão usados para escolher configurações.
-O registro JSON guarda hashes do motor, análise, arquivo fonte e horário UTC.
-Checkpoints são gravados por fold, com marcador de conclusão por último.
-Mudanças após o congelamento exigem nova versão e registro de motivo.
+and cost. Your test scores will not be used to choose settings.
+The JSON log saves engine hashes, analysis, source file and UTC time.
+Checkpoints are recorded by fold, with closing marker last.
+Changes after freezing require new version and motive record.
 
-8. ALTERAÇÕES ADIADAS PARA OUTROS ESTUDOS
+8. CHANGES DEFERRED TO FUTURE STUDIES
 
-Validação cruzada interna repetida, restrição do erro global, boosting/SERA,
-relevância de referência IRon e novas bases não entram nesta rodada.
-O gate de correção muda parametrização, features e âncora de treino em conjunto;
-a comparação não atribui eventual ganho somente à quantidade de parâmetros.
+Repeated internal cross-validation, global error restriction, boosting/SERA,
+reference relevance IRon and new datasets do not enter this round.
+The correction gate changes parameterization, features and training anchor together;
+the comparison does not assign any gain only to the amount of parameters.
 
-9. LIMITES PARA ARTIGO E APRESENTAÇÃO
+9. LIMITS FOR THE ARTICLE AND PRESENTATION
 
-As 30 bases já foram vistas, há somente uma semente e a hipótese foi motivada
-por resultados anteriores. Esta é investigação exploratória, não confirmação.
-META-DES.W já usa ponderação em classificação e seleção dinâmica em regressão
-já existe. Não reivindicar novidade genérica de usar pesos ou especialistas.
-Hardness e raridade são conceitos diferentes. A ablação anterior não reproduz
-InHaR, e nenhum resultado deve ser apresentado como reprodução desse artigo.
-SERA/PCHIP atual é exploratória e não idêntica à função automática do IRon.
+The 30 datasets have already been seen, there is only one seed and the hypothesis has been motivated
+This is exploratory research, not confirmation.
+META-DES.W already uses weighting in classification and dynamic selection in regression
+It already exists. Do not claim generic novelty of using weights or specialists.
+Hardness and rarity are different concepts. Previous ablation does not reproduce
+InHaR, and no results should be presented as reproduction of this article.
+SERA/PCHIP is currently exploratory and not identical to the automatic IRon function.
 
-Referências de motivação (não prova de eficácia desta nova adaptação):
+Motivation references (no proof of effectiveness of this new adaptation):
 META-DES.W/H: https://www.cin.ufpe.br/~gdcc/papers/2015-ijcnn-cruz.pdf
 Survey Juscimara: https://doi.org/10.1007/s10462-024-10724-3
 Meta-IR: https://doi.org/10.1007/s10994-025-06766-5
 InHaR: https://arxiv.org/html/2607.20173v1
-Otimização SERA: https://arxiv.org/abs/2206.09991
+Optimization SERA: https://arxiv.org/abs/2206.09991
 MINE: https://www.sciencedirect.com/science/article/pii/S0020025520307192
 
-10. EVIDÊNCIAS E ATUALIZAÇÃO DE RESULTADOS
+10. EVIDENCE AND RESULT UPDATE
 
 V4.1: results/colab_v4_1_2026-11-21/RESULTADOS_V4_1.html.
-Registro pré-piloto V5: validation/v5_protocol_before_pilot.json.
-Validação funcional: validation/v5_functional_verification.json.
-Registro pré-Colab: validation/v5_protocol_before_colab.json.
-Resultados V5 e roteiro de apresentação serão gerados somente a partir dos
-checkpoints concluídos e auditados, sem preencher números esperados como resultados.
+Pre-pilot registration V5: validation/v5_protocol_before_pilot.json.
+Functional validation: validation/v5_functional_verification.json.
+Pre-Colab record: validation/v5_protocol_before_colab.json.
+V5 results and presentation script will be generated only from the
+completed and audited checkpoints without filling in expected numbers as results.
 
-11. EXECUÇÃO PELO TERMINAL
+11. IMPLEMENTATION PELO TERMINAL
 
-A V5 pode ser executada localmente com Python ou em uma sessão Google Colab
-via CLI. Os dois caminhos usam o mesmo protocolo e os mesmos hiperparâmetros.
-A tentativa inicial de envio por navegador foi interrompida antes dos folds.
+V5 can be executed locally with Python or in a Google Colab session
+via CLI. Both paths use the same protocol and the same hyperparameters.
+The initial attempt to upload by browser was interrupted before the folds.
 
-Google Colab CLI 0.8.0 foi instalado isoladamente e usou OAuth2. O script
+Google Colab CLI 0.8.0 ran in an isolated environment and used OAuth2. The script
 run_v5_batch.py executa o lote, valida os hashes e exporta checkpoints.
-O lançador remoto transfere os insumos, confere os hashes dos arquivos
-recuperados e encerra a sessão.
+The remote launcher transfers inputs, checks the hashes of files
+recovered and the session is closed.
 
-A validação do lançamento cobriu seleção de conta, integridade e extração
-do ZIP, plano sem criação de sessão e execução de um fold real com 11
-avaliações auditadas. A suíte chegou a 45 testes aprovados nessa etapa.
-Os hashes do motor experimental e da análise permaneceram os mesmos
-do pré-piloto.
+Launch validation covered account selection, integrity and extraction
+ZIP, plan without session creation and execution of a real fold with 11
+The suite has reached 45 tests approved at this stage.
+The hashes of the experimental engine and analysis remained the same
+from the pre-pilot.
 
-12. REGISTRO DO AMBIENTE
+12. ENVIRONMENT RECORD
 
-Ferramenta de execução: https://github.com/googlecolab/google-colab-cli
-Os parâmetros de execução e os recibos de auditoria estão nos diretórios
-de resultados da V5.
+Execution Tool: https://github.com/googlecolab/google-colab-cli
+The execution parameters and audit receipts are in the directories
+for the V5 results.
 
-13. AUTENTICAÇÃO E TRANSPORTE NO CLI — 22/11/2026
+13. AUTHENTICATION AND TRANSPORTE NO CLI — 22/11/2026
 
-A autenticação inicial do CLI foi concluída antes da criação da sessão.
-Uma primeira sessão CPU chegou à instalação, mas o envio monolítico do arquivo
-de 129.733.067 bytes foi recusado por HTTP 400. Nenhum experimento foi iniciado;
-o encerramento dessa sessão foi confirmado no registro cli_cleanup.json.
+CLI initial authentication was completed before the session was created.
+A first CPU session arrived at the installation, but the monolithic upload of the file
+129.733.067 bytes was refused by HTTP 400. No experiment was started;
+the end of this session was confirmed in the cli_cleanup.json record.
 
-Foi alterado somente o transporte: partes de até 4 MiB, com SHA-256 e tamanho
-verificados. O arquivo remontado precisa ter o SHA-256 original antes da extração.
-O mesmo mecanismo recupera artefatos grandes. Os logs destinados ao projeto
-removem parâmetros de credenciais dos URLs do CLI. Suíte total: 47 testes aprovados.
-Motor experimental e análise permanecem com os mesmos hashes congelados.
+Transport only changed: parts up to 4 MiB, with SHA-256 and size
+verified. The reassembled file needs to have the original SHA-256 before extraction.
+The same mechanism recovers large artifacts. The logs intended for the project
+remove credentials parameters from CLI URLs. Total suite: 47 approved tests.
+Experimental engine and analysis remain with the same frozen hashes.
 
-A segunda execução usa results/colab_v5_2026-11-22/. O envio e a remontagem
-foram confirmados, e os folds começaram pelo CLI. Os resultados finais dependem
-de resumo completo, auditoria, recuperação, conferência dos arquivos e parada da VM.
-document_v5_results.py gera dossiê, figura científica e roteiro de 12 slides a
-partir de resultados reais, sem preencher hipóteses como observações.
+The second execution uses results/colab_v5_2026-11-22/. Uploading and reassembling
+They were confirmed, and the folds started with CLI.
+full summary, audit, recovery, file conference and VM stop.
+document_v5_results.py generates dossier, scientific figure and script of 12 slides a
+from real results, without filling hypotheses as observations.
 
-14. RECUPERAÇÃO DO KERNEL E TEMPOS DE ESPERA
+14. DO KERNEL AND TEMPOS DE ESPERA RECOVERY
 
-Na sessão de 00:01:38, os 150 folds foram calculados, mas o CLI perdeu a espera
-após 30 segundos sem saída durante a auditoria. Os arquivos finais não chegaram
-a ser recuperados; a parada dessa VM foi confirmada. Esses resultados não foram
-usados para selecionar configurações nem mesclados com a rodada seguinte.
+In the 00:01:38 session, the 150 folds were calculated, but the CLI lost the wait
+after 30 seconds dead during audit. Final files did not arrive
+to be recovered; the stoppage of this VM was confirmed.
+used to select settings nor merged with the next round.
 
-O lançador passou a usar --timeout 600 para períodos de silêncio do kernel e
-limites explícitos por subprocesso. O lote salva arquivos de checkpoints antes
-da auditoria e volta a exportar ao final, distinguindo resultados parciais de
+The launcher started using --timeout 600 for kernel silence periods and
+explicit subprocess limits. Batch saves checkpoints files before
+the audit and exports again at the end, distinguishing partial results from
 resumo completo/auditado.
 
-A sessão CPU de 00:07:03 teve uma queda de conexão antes do bootstrap, após
-concluir a transferência. Foram encerrados apenas os processos locais travados,
-preservando a VM e os arquivos. A retomada foi limitada à sessão identificada
-no próprio registro de lançamento; o kernel foi reiniciado e o mesmo lote foi
-executado usando os arquivos já enviados. Não houve nova transferência grande
-nem alteração do motor, análise, hipóteses ou hiperparâmetros.
+The CPU session of 00:07:03 had a connection drop before bootstrap, after
+Only the local cases that have been closed have been completed,
+preserving VM and files. Resumption was limited to the identified session
+in the release log itself; the kernel was restarted and the same batch was
+executed using files already uploaded. There was no large new download
+no engine change, analysis, hypotheses or hyperparameters.
 
-As tentativas e falhas de infraestrutura ficam registradas separadamente em
-attempts/ e cli_logs/. A confirmação final de parada e de recuperação dos arquivos
-fica em cli_cleanup.json. Recuperar checkpoints não equivale a aprovação de auditoria.
+Attempts and infrastructure failures are recorded separately in
+attempts/ and cli_logs/. The final confirmation of stop and recovery of files
+stays in cli_cleanup.json. Recovering checkspoints does not equal audit approval.
 
-15. RESULTADO FINAL CONFIRMADO — 22/11/2026
+15. CONFIRMED FINAL RESULTS, 22 NOVEMBER 2026
 
-Rodada concluída pelo Colab CLI na sessão retomada: 30 bases, 150 folds,
-1.650 avaliações, zero falhas. Auditoria estrita no Colab aprovada; os 39 segmentos
-dos arquivos de revisão/completo foram recuperados e os hashes foram conferidos.
-A parada da VM foi confirmada. A auditoria estrita local também passou nos
-150 folds, reconstruindo features, pesos e métricas com parâmetros preservados,
-sem reajustar regressores ou gates. Isso não é refit completo entre plataformas.
+Round completed by Colab CLI in session resumed: 30 datasets, 150 folds,
+1.650 reviews, zero failures. Strict audit on Colab approved; 39 segments
+the revision/complete files were recovered and hashes were checked.
+The stop of the VM has been confirmed.
+150 folds, reconstructing features, weights and metrics with preserved parameters,
+without readjusting regressors or gates. This is not complete refit between platforms.
 
-Correção vs estático sem opção RF: 14 vitórias, 2 empates, 14 derrotas;
-ganho mediano SERA 0%; p de Holm 1,0. A triagem prática não foi atingida.
-Correção vs gate completo estável: 13 vitórias, 17 derrotas;
-ganho mediano SERA -0,2424%; p de Holm 1,0.
-Correção vs RF: 21 vitórias, 9 derrotas; ganho mediano SERA 7,6214%;
+Fix vs static without option RF: 14 wins, 2 draws, 14 losses;
+median gain SERA 0%; p of Holm 1,0. Practical screening was not achieved.
+Fixed vs gate complete stable: 13 wins, 17 defeats;
+median gain SERA -0,2424%; p of Holm 1,0.
+Correction vs RF: 21 wins, 9 losses; median gain SERA 7,6214%;
 MAE raro reduz 9,9601%, mas MAE geral aumenta 6,6516%; p de Holm 0,7561.
-Tempo acumulado de cálculo dos folds desta reanálise: 123,88 s. Esse valor exclui
-transferências, instalação, auditorias e o treinamento original dos especialistas.
+Cumulative time of calculation of the folds of this reanalysis: 123,88 s. This value excludes
+transfers, installation, audits and the original training of experts.
 
-Conclusão: a hipótese de benefício adicional da simplificação não foi confirmada
-nesta configuração. Ganhar de RF isolado não basta para demonstrar contribuição
-do gate quando há uma combinação estática forte. Não houve busca adicional de
-hiperparâmetros após observar esses resultados. Mantêm-se os limites: uma semente,
-mesmas bases previamente vistas, relevância exploratória e mudanças conjuntas
-de parametrização/features/âncora. Não concluir impossibilidade geral do META-DES
-para regressão nem equivalência entre os métodos a partir de não significância.
+Conclusion: the hypothesis of additional benefit of simplification has not been confirmed
+in this configuration. Winning RF alone is not enough to demonstrate contribution
+the gate when there is a strong static combination.
+hyperparameters after observing these results.
+same datasets previously seen, exploratory relevance and joint changes
+parametrization/features/anchores. Do not complete general impossibility of META-DES
+for regression or equivalence between the methods from non-significant.
 
-Artefatos: results/colab_v5_2026-11-22/. Resumo recuperado coincide exatamente
-com o resumo emitido no CLI. O dossiê e o roteiro final usam esses resultados reais.
-Suíte final do código e lançador: 48 testes aprovados.
+Artifacts: results/colab_v5_2026-11-22/. The recovered summary matches exactly
+with the summary issued in CLI. The dossier and the final script use these real results.
+Final code suite and launcher: 48 tests approved.
 
-O procedimento de correção escolheu dinâmica em 74 folds, estático em 50 e RF em 26.
-A comparação avalia gate e regra de seleção conjuntamente; não demonstra a
-capacidade isolada de um gate sempre aplicado. Preservar RF/estático como opção
-de validação não garante evitar perdas no teste. Todas as 16 comparações tiveram
-p de Holm >=0,7561, inclusive a sensibilidade de famílias mínimas.
+The correction procedure chose dynamic in 74 folds, static in 50 and RF in 26.
+The comparison assesses gate and selection rule together; it does not demonstrate the
+Insulated capacity of a gate always applied. Preserve RF/estatic as option
+validation does not guarantee to avoid losses in the test. All 16 comparisons had
+p of Holm >=0,7561, including the sensitivity of minimum families.

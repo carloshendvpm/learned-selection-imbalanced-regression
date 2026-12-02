@@ -1,4 +1,4 @@
-"""Verifique e reproduza a entrega a partir das evidências arquivadas."""
+"""Verify and reproduce the artifact from archived evidence."""
 
 import argparse
 import csv
@@ -56,11 +56,11 @@ def verify_manifest():
         path = ROOT / relative
         require(sep and re.fullmatch("[0-9a-f]{64}", digest) and relative not in verified
                 and path.resolve().is_relative_to(ROOT) and not path.is_symlink(),
-                f"Entrada inválida no manifesto: {line}")
-        require(path.is_file(), f"Arquivo ausente: {relative}")
-        require(sha256(path.read_bytes()).hexdigest() == digest, f"SHA-256 divergente: {relative}")
+                f"Invalid manifest entry: {line}")
+        require(path.is_file(), f"Missing file: {relative}")
+        require(sha256(path.read_bytes()).hexdigest() == digest, f"SHA-256 mismatch: {relative}")
         verified.add(relative)
-    require(verified, "Manifesto vazio.")
+    require(verified, "Empty manifest.")
     return len(verified)
 
 
@@ -70,66 +70,66 @@ def verify_claims(directory):
     expected = {(dataset, str(fold)) for dataset in spec["development"] for fold in range(5)}
     require(len(choices) == len(expected) == 515
             and {(r["dataset"], r["fold"]) for r in choices} == expected,
-            "Chaves de base e dobra de E4 divergentes.")
+            "E4 dataset and fold keys differ from the protocol.")
     require(all(r["MAJORITY"] == "HET5|STRETCH" for r in choices)
             and sum(r["META_PERF"] != r["MAJORITY"] for r in choices) == 266,
-            "Decisões de E4 divergentes.")
+            "E4 decisions differ from the record.")
     scores = {method: {} for method in ("META_PERF", "MAJORITY", "BEST_AVG")}
     for row in read_csv(directory, "recommendations_reconstructed.csv"):
         method = row["method"]
         if row["experiment"] == "E4" and row["cohort"] == "development" and method in scores:
-            require(row["dataset"] not in scores[method], f"Linha duplicada em E4: {row}")
+            require(row["dataset"] not in scores[method], f"Duplicate row in E4: {row}")
             scores[method][row["dataset"]] = float(row["sera"])
     for method, entries in scores.items():
-        require(entries.keys() == set(spec["development"]), f"Coorte incompleta em E4: {method}")
+        require(entries.keys() == set(spec["development"]), f"Incomplete E4 cohort: {method}")
     for method, result in (("MAJORITY", "0.00"), ("BEST_AVG", "6.16")):
         differences = [100 * (reference - scores["META_PERF"][base]) / reference
                        for base, reference in scores[method].items()]
-        require(f"{median(differences):.2f}" == result, f"Ganho em E4 divergente: {method}")
+        require(f"{median(differences):.2f}" == result, f"E4 gain differs from the record: {method}")
 
     contrasts = read_csv(directory, "central_contrasts.csv")
-    require(len(contrasts) == 360, "Quantidade de contrastes E6/E7 divergente.")
+    require(len(contrasts) == 360, "Unexpected number of E6/E7 contrasts.")
     central = {(r["experiment"], r["method"], r["reference"]): r for r in contrasts
                if r["cohort"] == "development" and r["subset"] == "all"}
     for exp, method, reference, sera, mae in COMPARISONS:
         row = central[exp, method, reference]
         require(f"{float(row['sera_gain_pct']):.2f}" == sera
-                and f"{float(row['mae_change_pct']):.2f}" == mae, f"Contraste divergente: {method} / {reference}")
+                and f"{float(row['mae_change_pct']):.2f}" == mae, f"Contrast differs from the record: {method} / {reference}")
     mass = central["E7", "EXPP|Z_RF", "RF_PHI"]
     require(tuple(f"{float(mass[k]):.2f}" for k in ("family_ci_low", "family_ci_high")) == ("-1.69", "4.93"),
-            "Intervalo familiar E7 divergente.")
+            "E7 family-level interval differs from the record.")
     oracles = {r["cohort"]: r for r in read_csv(directory, "oracle_common_summary.csv")
                if r["pool"] == "EXPP" and r["oracle"] == "l_conv"}
     for cohort, wins, defined, margin in (("development", "83", "103", "30.68"), ("holdout", "10", "18", "4.20")):
         row = oracles[cohort]
         require(row["specialist_wins"] == wins and row["defined"] == defined and row["zero_rf"] == "0"
-                and f"{float(row['median_margin_in_rf_pp']):.2f}" == margin, f"Oráculo divergente: {cohort}")
+                and f"{float(row['median_margin_in_rf_pp']):.2f}" == margin, f"Oracle result differs from the record: {cohort}")
     early = read_json(directory, "early_results.json")["e1"]
     e2 = read_json(directory, "audit_receipt.json")["E2"]
     require(tuple(f"{early[k]['median']:.3f}" for k in ("auc_rarity_anchor", "auc_benefit_wercs"))
-            == ("0.916", "0.511"), "AUCs medianas divergentes.")
+            == ("0.916", "0.511"), "Median AUCs differ from the record.")
     require((e2["old_matched"], e2["relaxed"]) == (19, 11)
             and f"{e2['matched_gain_pct']:.2f}" == "-1.00"
-            and f"{e2['extended_gain_pct']:.2f}" == "-0.08", "Controle de E2 divergente.")
+            and f"{e2['extended_gain_pct']:.2f}" == "-0.08", "E2 control differs from the record.")
 
 
 def demonstrate():
     files = verify_manifest()
     verify_claims(DATA)
     recent, example, changed = verify_defense(DATA)
-    print(f"Integridade verificada em {files} arquivos.")
-    print(f"E4 wine_quality, dobra 0: recomendador {example['META_PERF']}; MAJORITY {example['MAJORITY']}.")
-    print("Desenvolvimento | Ganho em SERA (%) | Variação em MAE (%)")
+    print(f"Verified {files} files.")
+    print(f"E4 wine_quality, fold 0: recommender {example['META_PERF']}; MAJORITY {example['MAJORITY']}.")
+    print("Development | SERA gain (%) | MAE change (%)")
     for exp, method, reference, sera, mae in COMPARISONS:
         print(f"{exp} {method} / {reference} | {float(sera):+.2f} | {float(mae):+.2f}")
-    print("E4 META_PERF vs. MAJORITY: 266/515 decisões diferentes. Ganho mediano em SERA: 0,00%.")
-    print("E7 oráculo convexo EXPP vs. HET5: SERA menor em 83/103 bases.")
-    print("E1/E2: AUCs medianas 0,916 e 0,511. Controle pareado em 19 bases e estendido a 30.")
-    print("E8/E9 | Coorte | Método / referência | Ganho SERA (%) | Variação MAE (%)")
+    print("E4 META_PERF vs. MAJORITY: 266/515 different decisions. Median SERA gain: 0.00%.")
+    print("E7 EXPP vs. HET5 convex oracles: EXPP had lower SERA on 83/103 datasets.")
+    print("E1/E2: median AUCs of 0.916 and 0.511. The control matched 19 datasets, with an extension to 30.")
+    print("E8/E9 | Cohort | Method / reference | SERA gain (%) | MAE change (%)")
     for r in recent:
         print(f"{r['cohort']} | {r['method']} / {r['reference']} | "
               f"{r['sera_gain_pct']:+.2f} | {r['mae_change_pct']:+.2f}")
-    print(f"E9: {changed['development']:.2f}% das predições alteradas em desenvolvimento.")
+    print(f"E9: {changed['development']:.2f}% of predictions changed in development.")
 
 
 def reproduce(output):
@@ -149,10 +149,10 @@ def reproduce(output):
     subprocess.run([sys.executable, str(output / "paper/make_tables.py")], check=True)
     for name in TABLE_FILES:
         require((output / "paper" / name).read_bytes() == (ROOT / "paper" / name).read_bytes(),
-                f"Tabela ou macros geradas divergentes: {name}")
+                f"Generated table or macros differ from the archived files: {name}")
     require(len(list((output / "figures").glob("*.pdf"))) == 4
-            and len(list((output / "figures").glob("*.png"))) == 4, "Figuras incompletas.")
-    print(f"Tabelas e figuras conferidas em {output}")
+            and len(list((output / "figures").glob("*.png"))) == 4, "Incomplete set of figures.")
+    print(f"Verified tables and figures in {output}")
 
 
 def audit(workspace, output):
@@ -161,8 +161,8 @@ def audit(workspace, output):
     protocol = workspace / "validation/e4_r2_protocol_before_run.json"
     e4_runs = workspace / "results/e4_2026-11-26_r2"
     require((workspace / "data/meta_ir").is_dir() and protocol.is_file() and e4_runs.is_dir(),
-            "Informe a raiz do projeto original com o acervo de predições e data/meta_ir.")
-    # Os módulos históricos mantêm suas implementações. Aponte apenas entrada e saída.
+            "Supply the original archive root containing predictions and data/meta_ir.")
+    # Point the historical analysis to the archive and the requested output directory.
     sys.path[:0] = [str(SOURCES / "results/ijcnn_2027_revisao"), str(SOURCES)]
     import pandas as pd
     import verificar_revisao as review
@@ -180,39 +180,42 @@ def audit(workspace, output):
     actual_choices = read_csv(e4_runs, "recommendations_by_fold.csv")
     released_choices = read_csv(output, "e4_escolhas_desenvolvimento.csv")
     expected_choices = [{key: row[key] for key in released_choices[0]} for row in actual_choices]
-    require(released_choices == expected_choices, "As escolhas publicadas em E4 divergem do registro original.")
+    require(released_choices == expected_choices, "Published E4 choices differ from the original record.")
     verify_claims(output)
     receipt = read_json(output, "audit_receipt.json")
     baseline = read_json(DATA, "audit_receipt.json")
     for name in ("prediction_files_E4_E6_E7", "early_prediction_files_E2_E2b",
                  "per_fold_metrics", "direct_contrasts", "oracle_pool_folds",
                  "zero_stack_denominators_across_components"):
-        require(receipt[name] == baseline[name], f"Contagem divergente: {name}")
-    require(receipt["max_normalized_closure_pp"] < 1e-8, "Erro excessivo no fechamento de SERA.")
-    print(f"Acervos conferidos. Resultados recompostos em {output}")
+        require(receipt[name] == baseline[name], f"Count differs from the archived record: {name}")
+    require(receipt["max_normalized_closure_pp"] < 1e-8, "The SERA decomposition closure error exceeds the tolerance.")
+    print(f"Archives verified. Recomputed results in {output}")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_subparsers(dest="mode", required=True)
-    modes.add_parser("verificar", help="confira o pacote e mostre os resultados centrais")
-    render = modes.add_parser("reproduzir", help="regenere tabelas e figuras sem os dados brutos")
-    render.add_argument("--saida", type=Path, required=True)
-    archive = modes.add_parser("auditar", help="recalcule análises a partir das predições arquivadas localmente")
-    archive.add_argument("--acervo", type=Path, required=True)
-    archive.add_argument("--saida", type=Path, required=True)
+    verify = modes.add_parser("verify", aliases=["verificar"], help="check the artifact and print the central results")
+    verify.set_defaults(mode="verify")
+    render = modes.add_parser("reproduce", aliases=["reproduzir"], help="regenerate tables and figures from archived summaries")
+    render.add_argument("--output", "--saida", type=Path, required=True)
+    archive = modes.add_parser("audit", aliases=["auditar"], help="rerun the analysis from locally archived predictions")
+    render.set_defaults(mode="reproduce")
+    archive.set_defaults(mode="audit")
+    archive.add_argument("--archive", "--acervo", type=Path, required=True)
+    archive.add_argument("--output", "--saida", type=Path, required=True)
     args = parser.parse_args()
-    if not __debug__ and args.mode == "auditar":
-        parser.error("Execute a auditoria sem -O e sem PYTHONOPTIMIZE.")
+    if not __debug__ and args.mode == "audit":
+        parser.error("Run the audit with assertions enabled.")
     try:
-        if args.mode == "verificar":
+        if args.mode == "verify":
             demonstrate()
-        elif args.mode == "reproduzir":
-            reproduce(args.saida.resolve())
+        elif args.mode == "reproduce":
+            reproduce(args.output.resolve())
         else:
-            audit(args.acervo.resolve(), args.saida.resolve())
+            audit(args.archive.resolve(), args.output.resolve())
     except (OSError, KeyError, ValueError, AssertionError, subprocess.CalledProcessError) as error:
-        parser.exit(1, f"Verificação ou reprodução interrompida. {error}\n")
+        parser.exit(1, f"Verification or reproduction failed. {error}\n")
 
 
 if __name__ == "__main__":

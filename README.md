@@ -1,65 +1,67 @@
-# Seleção aprendida na regressão desbalanceada
+# Learned selection for imbalanced regression
 
-Experimentos de seleção de regressores por consulta e recomendação de pipelines por base. As métricas principais são SERA e MAE.
+This artifact contains the code and archived results for experiments on per-query ensemble selection and per-dataset pipeline recommendation. The primary metrics are SERA (squared error relevance area) and MAE (mean absolute error).
 
-## Colab
+## Run the notebook in Colab
 
-1. No [espelho anônimo](https://anonymous.4open.science/r/learned-selection-imbalanced-regression-E2A6/), abra [00_COMECE_AQUI.ipynb](00_COMECE_AQUI.ipynb) e clique em **Download file**.
-2. No Colab, selecione **Arquivo → Fazer upload de notebook** e abra o arquivo baixado.
-3. Selecione **Ambiente de execução → Executar tudo**. A primeira célula baixa e extrai a cópia completa do repositório na sessão e confere os arquivos.
+1. In the [anonymous mirror](https://anonymous.4open.science/r/learned-selection-imbalanced-regression-E2A6/), open [00_START_HERE.ipynb](00_START_HERE.ipynb) and select **Download file**.
+2. In Google Colab, select **File → Upload notebook** and open the downloaded file.
+3. Select **Runtime → Run all**. The first cell downloads and extracts the full repository into the session, then verifies the files against its checksum manifest.
 
-Se a pasta completa já estiver disponível no Colab, informe seu caminho em `PASTA_PROJETO` na primeira célula. A pasta deve conter `SHA256_MASTER`, `src/`, `data/` e `historico/`. Para baixar a pasta completa e trabalhar localmente, use o botão **ZIP** na árvore de arquivos do espelho e extraia o download antes de abrir o notebook.
+If the full repository is already available in the runtime, set `PROJECT_DIR` in the first cell to the folder containing `SHA256_MASTER`. To work locally, use the mirror's **ZIP** button to download the repository, extract it, and open the notebook from the extracted folder.
 
-O notebook cobre V1–V6 e E1–E9, incluindo E2b e as revisões experimentais. As células recompõem resultados a partir dos arquivos incluídos.
+The notebook walks through V1–V6 and E1–E9, including E2b and the experimental revisions. The default workflow reads the archived evidence and recomputes the reported summaries.
 
-## Reprodução local
+## Reproduce locally
 
-A conferência usa Python 3.11 ou superior e a biblioteca padrão.
+Verification uses Python 3.11 or newer and the standard library. From the repository root, run:
 
 ```bash
-python3 reproduzir_entrega.py verificar
+python3 reproduzir_entrega.py verify
 ```
 
-O comando verifica a integridade dos arquivos, as escolhas de E4, os contrastes de E6/E7 e as agregações das 605 dobras de E8/E9. Para regenerar tabelas e figuras e rodar os testes sintéticos de E2b e E4, use Python 3.11.18 e as dependências fixadas.
+The command checks file integrity, the E4 recommendations, the E6/E7 contrasts, and the E8/E9 summaries across 605 folds. To regenerate the tables and figures and run the synthetic E2b and E4 tests, use Python 3.11.18 and the pinned dependencies:
 
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python reproduzir_entrega.py reproduzir --saida reproducao
+python reproduzir_entrega.py reproduce --output reproduction
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
-Os diagnósticos de ranking do E4 podem ser recalculados dos CSVs incluídos.
+Recompute the E4 ranking diagnostics from the included CSVs:
 
 ```bash
 PYTHONPATH=src python src/compute_e4_diagnostics.py \
   --results historico/results/e4_2026-11-26_r2 \
   --protocol protocolos/e4_r2_protocol_before_run.json \
-  --output-dir diagnosticos_e4
+  --output-dir e4_diagnostics
 ```
 
-## Arquivos
+## Repository contents
 
-| Pasta | Conteúdo |
+| Directory | Contents |
 | --- | --- |
-| [src/](src/) | Implementações dos experimentos e rotinas de análise |
-| [protocolos/](protocolos/) | Configurações registradas, inventário de bases e mapa de famílias |
-| [data/](data/) | Perdas agregadas por dobra ou base e diagnósticos |
-| [historico/](historico/) | Notebooks, resultados e registros das versões anteriores |
-| [paper/](paper/) | Tabelas e macros LaTeX que a rotina de reprodução confere |
+| [src/](src/) | Experiment implementations and analysis scripts |
+| [protocolos/](protocolos/) | Frozen protocols, dataset inventory, and family map |
+| [data/](data/) | Fold- or dataset-level aggregate losses and diagnostics |
+| [historico/](historico/) | Historical notebooks, reports, and experiment records |
+| [paper/](paper/) | LaTeX tables and macros checked by the reproduction workflow |
 
-## Auditoria com o acervo original
+Archived data, protocols, run identifiers, and checksum-bound experiment code retain their original names and contents. The historical notebooks keep their embedded engines so they can read the original run records. Checksums in historical run receipts refer to the original run records. `SHA256_MASTER` and `SHA256SUMS` verify the files distributed in this repository.
 
-As observações, previsões por consulta e caches necessários ao retreinamento ficam no acervo do projeto. O manifesto [data/predictions_manifest.csv](data/predictions_manifest.csv) registra caminhos e hashes dos arquivos. Com acesso ao acervo, use sua pasta raiz, que contém `results/`, `validation/`, `diagnostics/e1/` e `data/meta_ir/`.
+## Audit against the original archive
+
+The original archive contains the observations, per-query predictions, and caches required for retraining. The [prediction manifest](data/predictions_manifest.csv) records their paths and checksums. Given access to the archive, use its root directory, which contains `results/`, `validation/`, `diagnostics/e1/`, and `data/meta_ir/`.
 
 ```bash
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python reproduzir_entrega.py auditar \
-  --acervo /caminho/do/acervo --saida auditoria
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python reproduzir_entrega.py audit \
+  --archive /path/to/experiment_archive --output audit
 ```
 
-As matrizes OOF internas históricas de E6/E7 ficaram indisponíveis. O pacote permite verificar os resultados agregados dessas rodadas. As 18 bases revisitadas foram examinadas anteriormente e compartilham três famílias com a coorte de desenvolvimento.
+The historical inner OOF banks for E6/E7 are unavailable. The repository supports verification of aggregate results for both rounds. The 18 revisited datasets were evaluated previously and share three families with the development cohort.
 
-## Fontes das bases
+## Dataset sources
 
-As rodadas iniciais usam [imbalancedRegression](https://github.com/JusciAvelino/imbalancedRegression), de Juscimara Avelino, na revisão registrada no notebook. A coorte ampliada usa o catálogo [Meta-IR](https://github.com/JusciAvelino/Meta-IR), de Avelino, Cavalcanti e Cruz. O [protocolo de E4](protocolos/e4_r2_protocol_before_run.json) registra a revisão e o desenho de avaliação.
+The early rounds use Juscimara Avelino's [imbalancedRegression](https://github.com/JusciAvelino/imbalancedRegression) datasets at the revision recorded in the notebook. The larger cohort uses the [Meta-IR](https://github.com/JusciAvelino/Meta-IR) catalog by Avelino, Cavalcanti, and Cruz. The [E4 protocol](protocolos/e4_r2_protocol_before_run.json) records the catalog revision and evaluation design.

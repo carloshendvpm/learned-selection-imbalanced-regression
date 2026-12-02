@@ -1,10 +1,10 @@
 # Como reproduzir o E4
 
-Execute na raiz do repositório com o ambiente Python congelado. O protocolo
-registra Python 3.11.18 e as versões efetivas de NumPy, pandas, SciPy e
-scikit-learn. Os testes anteriores também usam resreg e Matplotlib.
+Run at the repository root with frozen Python environment. The protocol
+records Python 3.11.18 and the effective versions of NumPy, Pandas, SciPy and
+The previous tests also use resreg and Matplotlib.
 
-## Conferir os dados e testar
+## Check the data and run tests
 
     uv venv --seed --python 3.11.18 .venv-e4
     source .venv-e4/bin/activate
@@ -14,13 +14,13 @@ scikit-learn. Os testes anteriores também usam resreg e Matplotlib.
     python e4_des_recommendation.py prepare --snapshot /tmp/meta-ir-e4.zip
     python -m unittest discover -s tests
 
-O comando de preparação confirma o commit, a assinatura do ZIP e a lista
-reservada. O manifesto registra um SHA-256 por CSV.
+Preparation command confirms commit, signature of ZIP and list
+The manifest records an SHA-256 per CSV.
 
-## Piloto e desenvolvimento
+## Pilot and development
 
-Use diretórios de reprodução separados. As duas saídas científicas do
-piloto devem ser idênticas byte a byte. Os tempos são gravados à parte.
+Use separate playback directories. The two scientific outputs of
+Pilot must be identical byte to byte. The times are recorded separately.
 
     out=results/e4_repro
     pilot=validation/e4_repro_pilot.json
@@ -33,21 +33,21 @@ piloto devem ser idênticas byte a byte. Os tempos são gravados à parte.
     python e4_des_recommendation.py base --phase development --protocol "$protocol" --output "$out" --timing "$out/base_timing.json"
     python e4_meta.py development --protocol "$protocol" --output "$out"
 
-A fase base retoma checkpoints válidos no mesmo diretório e recompõe o
-CSV de métricas a partir das predições salvas. O ambiente e os hashes
-precisam corresponder ao registro. Para registrar um experimento novo,
-use um caminho novo com o subcomando freeze e passe o JSON do piloto
-por --pilot-estimate antes de calcular as métricas externas. O corte 0 reproduz os 18 pipelines do experimento final.
+The dataset phase resumes valid checkspoints in the same directory and rebuilds the
+CSV metrics from saved predictions. Environment and hashes
+To register a new experiment,
+use a new path with the freezer subcommand and pass the pilot JSON
+by --pilot-estimate before calculating external metrics. The 0 cut reproduces the 18 pipelines of the final experiment.
 
-## Coorte reservada e relatório
+## Reserved cohort and report
 
-Após concluir a rodada de desenvolvimento e a auditoria, rode a coorte
-reservada uma vez no diretório de reprodução.
+After completing the development round and auditing, turn the cohort
+reserved once in the playback directory.
 
     python e4_meta.py holdout --protocol "$protocol" --output "$out"
     python e4_meta.py report --protocol "$protocol" --output "$out"
 
-O histórico de treino fica em training_ledger.json. A rodada de
-desenvolvimento exclui a família inteira. Na avaliação reservada, o
-meta-modelo usa todas as bases de desenvolvimento, conforme registrado,
-e o resumo identifica famílias em comum.
+Training history is in training_ledger.json. The round of
+development excludes the whole family.
+meta-model uses all datasets development, as recorded,
+and the summary identifies families in common.

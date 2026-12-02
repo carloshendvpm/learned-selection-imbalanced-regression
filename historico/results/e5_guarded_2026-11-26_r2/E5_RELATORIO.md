@@ -1,53 +1,53 @@
-# E5 · Recomendação com margem calibrada por família
+# E5 · Recommendation with a family-calibrated margin
 
-Reanálise exploratória de 103 bases e 44 famílias de desenvolvimento do E4, com 515 folds. A coorte de 18 bases do E4 ficou fora desta rodada. O E5 lê os meta-atributos e as perdas já auditadas do E4.
+Exploratory reanalysis of 103 E4 development datasets from 44 families across 515 folds. The 18 held-out E4 datasets were excluded. E5 reads the previously audited E4 meta-features and losses.
 
-## Regra e validação
+## Decision rule and validation
 
-O padrão é HET5|STRETCH. Um Ridge multissaída estima, para cada candidato, a diferença de log SERA contra o padrão. O treinamento resume os folds de cada base e atribui peso total igual a cada família. O modelo pontua cada fold retido com os meta-atributos do respectivo treino. A diferença em log é convertida em um escore percentual.
+The default is HET5|STRETCH. A multi-output Ridge model estimates each candidate's log-SERA difference from the default. Meta-training summarizes folds by dataset and assigns equal total weight to each family. The model scores each held-out fold using meta-features from its training set. Log differences are converted to percentage scores.
 
-Em cada divisão externa, cinco partições internas excluem famílias inteiras para produzir escores fora do ajuste. A margem é escolhida entre os valores registrados usando o ganho médio realizado, com peso igual por família. A opção de manter o padrão sempre faz parte da grade. Quando duas opções empatam, prevalece a maior margem. A regra troca apenas quando o escore do melhor candidato supera estritamente essa margem.
+In each outer split, five inner splits exclude whole families to produce out-of-fit scores. Select a margin from the registered grid using realized mean gain with equal weight per family. Keeping the default for all cases is also a grid option. Ties favor the larger margin. Switch only when the best candidate's score strictly exceeds the margin.
 
-## Resultados fora da família de treino
+## Out-of-family results
 
-O ganho por base compara a soma de SERA nos folds com a soma do padrão. A medida primária é a média dos ganhos por família, cada qual com peso igual. O IC95% reamostra essas médias. A mediana das bases aparece à parte.
+Dataset-level gain compares the sum of SERA across folds with the corresponding sum for the default. The primary summary is the equally weighted mean of the family gains. The 95% CI resamples family means. The dataset median is reported separately.
 
-| Regra | Média por família | IC95% | Mediana por base | V/E/D | Bases com piora ≥ 5% | Bases com troca | Δ MAE mediano |
+| Rule | Mean across families | 95% CI | Dataset median | Wins / ties / losses | Datasets with deterioration ≥ 5% | Datasets with a switch | Median ΔMAE |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| DEFAULT | 0,00% | [0,00%; 0,00%] | 0,00% | 0/103/0 | 0 | 0 | 0,00% |
-| PAIR_NO_MARGIN | 9,93% | [0,45%; 21,03%] | -1,16% | 23/23/57 | 37 | 80 | -2,27% |
-| PAIR_GUARDED | 8,77% | [0,30%; 18,50%] | 0,00% | 18/44/41 | 29 | 59 | 0,00% |
-| E4_META_PERF | 9,04% | [0,42%; 18,84%] | 0,00% | 29/31/43 | 26 | 72 | 0,00% |
+| DEFAULT | 0.00% | [0.00%; 0.00%] | 0.00% | 0/103/0 | 0 | 0 | 0.00% |
+| PAIR_NO_MARGIN | 9.93% | [0.45%; 21.03%] | -1.16% | 23/23/57 | 37 | 80 | -2.27% |
+| PAIR_GUARDED | 8.77% | [0.30%; 18.50%] | 0.00% | 18/44/41 | 29 | 59 | 0.00% |
+| E4_META_PERF | 9.04% | [0.42%; 18.84%] | 0.00% | 29/31/43 | 26 | 72 | 0.00% |
 
-PAIR_NO_MARGIN usa o mesmo Ridge e troca com escore acima de zero. E4_META_PERF é a escolha original do E4 e serve de referência de contexto. A comparação entre as duas regras PAIR isola a margem.
+PAIR_NO_MARGIN uses the same Ridge model and switches whenever the score exceeds zero. E4_META_PERF is the original E4 recommendation and provides context. Comparing the two PAIR rules isolates the margin.
 
-A margem mudou o ganho médio por família em -1,16 p.p. frente à regra sem margem (IC95% de -6,67 a 2,60 p.p.).
+The margin changed mean family-level gain by -1.16 pp versus the rule without a margin, with a 95% CI from -6.67 to 2.60 pp.
 
-A calibração escolheu preservar sempre o padrão em 0 das 44 famílias externas. Os CSVs guardam os escores, as escolhas por fold, todo o caminho da calibração e os ganhos por base e por família.
+Calibration selected the always-default policy for 0 of the 44 outer families. The CSVs record scores, per-fold choices, the calibration path, and gains by dataset and family.
 
-O E5 foi motivado por resultados dessas mesmas bases. A validação por família protege o ajuste da regra. Uma avaliação em novas famílias é necessária para testar generalização da hipótese exploratória.
+E5 was motivated by findings on these same datasets. Family-level validation protects fitting of the rule. Testing the exploratory hypothesis requires evaluation on new families.
 
-## Reprodução
+## Reproduction
 
-A partir da raiz do projeto, use o ambiente Python registrado no protocolo e uma pasta nova para a saída.
+From the project root, use the Python environment registered in the protocol and a new folder for output.
 
     python e5_guarded.py register --protocol validation/e5_guarded_r2_protocol.json
     python e5_guarded.py run --protocol validation/e5_guarded_r2_protocol.json --output results/e5_guarded_repro
     python -m unittest discover -s tests -p 'test_e5_guarded.py'
 
-## Margens, perdas extremas e auditoria
+## Margins, extreme losses, and audit
 
-| Margem prevista | Famílias externas |
+| Margem prevista | External households |
 | ---: | ---: |
-| 7,5% | 1 |
+| 7.5% | 1 |
 | 10% | 2 |
 | 15% | 5 |
 | 20% | 7 |
 | 30% | 27 |
 | 50% | 2 |
 
-A mediana das médias por família foi de 0,00%. A pior base foi QSAR-TID-12536. A regra mudou os cinco folds e a SERA subiu 157,29% frente ao padrão. A calibração otimizou o ganho médio por família. Uma contagem menor de pioras de 5% ainda pode coexistir com uma perda extrema.
+The median of the family means was 0.00%. The worst dataset was QSAR-TID-12536. The rule switched in all five folds and SERA increased by 157.29% relative to the default. Calibration optimized mean gain over families. Fewer losses of 5% can still coexist with an extreme loss.
 
-A primeira execução parou antes de salvar resultados devido ao nome do índice na exportação. O protocolo r2 foi registrado após a correção, com os mesmos critérios analíticos. Os 77 testes passaram. A auditoria conferiu 2.060 perdas contra o cache do E4, a condição estrita de troca e as divisões por família. Uma repetição reproduziu seis artefatos gerados pelo programa byte a byte, antes deste apêndice de verificação.
+The first run stopped before saving results because of the index name during export. The r2 protocol was registered after the fix, with the same analytical criteria. All 77 tests passed. The audit checked 2,060 losses against the E4 cache, the strict switching condition, and the family splits. A rerun reproduced six outputs byte for byte before this verification appendix was added.
 
-[Verificação e hashes](verification.json) · [Escores por fold](decisions_by_fold.csv) · [Margens da calibração](calibration_by_family.csv) · [Registro das divisões](training_ledger.json)
+[Verification and hashes](verification.json) · [Scorres per fold](decisions_by_fold.csv) · [Calibration Margins](calibration_by_family.csv) · [Register of Divisions](training_ledger.json)]

@@ -1,90 +1,90 @@
-# Correção seletiva com tolerância de MAE
+# Selective correction with MAE tolerance
 
-A pergunta do projeto é se uma correção por consulta reduz a SERA de um
-ensemble estático dentro de uma tolerância predefinida de aumento do MAE
-geral. O experimento usa as 30 bases, os cinco folds agrupados e a semente 101
-da V5. As duas variantes reutilizam os quatro regressores congelados e treinam
-apenas o meta-modelo dentro de cada base.
+The project question is whether a query correction reduces the SERA of a
+static ensemble within a predefined MAE increase tolerance
+general. The experiment uses the 30 datasets, the five folds grouped and the seed 101
+from V5. The two variants reuse the four frozen regressors and train
+only the meta-model within each dataset.
 
-## Protocolo
+## Protocol
 
-Para cada consulta, o ensemble estático produz a âncora. A previsão candidata
-corrigida percorre metade da distância entre a âncora e a previsão WERCS.
-O meta-modelo estima dois efeitos pareados da correção.
+For each query, the static ensemble produces the anchor.
+corrected runs half the distance between anchor and forecast WERCS.
+The meta-model estimates two paired effects of correction.
 
-- O benefício é a redução esperada na contribuição para a SERA escalada.
-- O custo é o aumento esperado de erro absoluto, dividido pela escala do
-  treino. Um custo negativo indica redução de erro absoluto.
+- The benefit is the expected reduction in the contribution to the climbing SERA.
+- The cost is the expected increase in absolute error, divided by the scale of the
+  A negative cost indicates absolute error reduction.
 
-A V6.0 aprende os efeitos diretamente com Ridge multissaída. A V6.1 preserva
-a mesma arquitetura e fatora os alvos pela magnitude e direção da correção.
-Com o resíduo normalizado `r = (y − âncora) / escala` e o deslocamento
-`d = (corrigida − âncora) / escala`, o benefício é
-`d × φ(y) × (2r − d)`. O custo é `|d| × taxa`, com taxa entre −1 e 1.
-Assim, ambos os efeitos previstos são zero quando a correção é zero e o
-custo previsto respeita o limite da desigualdade triangular.
+V6.0 learns the effects directly from multi-output Ridge. V6.1 preserves
+the same architecture and factor targets by magnitude and direction of correction.
+With standard residue `r = (y − âncora) / escala` and displacement
+`d = (corrigida − âncora) / escala`, the benefit is
+`d × φ(y) × (2r − d)`. The cost is `|d| × taxa`, with a rate between −1 and 1.
+Thus, both the predicted effects are zero when the correction is zero and the
+the predicted cost respects the triangle inequality bound.
 
-Os alvos e os sinais de meta-treino usam predições fora da amostra, pesos
-e relevância estimados sem o fold da consulta, e históricos com dupla
-exclusão. A validação interna escolhe o peso λ do custo na regra
-`benefício previsto − λ × custo previsto > 0`. A regra selecionada
-maximiza a redução de SERA nessa validação dentro de uma tolerância
-exploratória de **+1% de MAE geral frente à âncora estática**. A validação
-pode escolher manter a âncora para todas as consultas. A tolerância é
-medida novamente no teste externo.
+Targets and meta-training signals use out-of-sample predictions, weights
+and estimated relevance without the fold of the query, and historical with double
+exclusion. Internal validation chooses the λ weight of the cost in the rule
+`predicted benefit − λ × predicted cost > 0`. The selected rule
+maximizes the reduction of SERA in this validation within a tolerance
+Exploratory of **+1% of general MAE facing static anchor**. Validation
+can choose to keep anchor for all queries. Tolerance is
+measured again in the outer test.
 
-O contraste primário compara a regra seletiva com a **melhor correção
-fixa** escolhida em uma grade de intensidades, incluindo zero, na mesma
-validação e sob a mesma tolerância. As ablações incluem a correção fixa
-com a mesma intensidade de 0,5 e a regra seletiva que usa somente SERA
-(λ = 0). A V5 e o Random Forest original dão contexto. O oráculo usa o
-alvo de teste para escolher entre a âncora e a correção de 0,5 e mede
-apenas o espaço retrospectivo dessa escolha.
+The primary contrast compares the selective rule with the best correction
+fixed** chosen in a grid of intensities, including zero, in the same
+validation and under the same tolerance. Ablations include fixed correction
+with the same 0,5 intensity and selective rule that uses only SERA
+(λ = 0). The original V5 and Random Forest give context.
+test target to choose between anchor and 0,5 correction and measure
+only the retrospective space of this choice.
 
-## Resultados exploratórios
+## Exploratory results
 
-As duas execuções completaram **150 folds e 1.200 avaliações cada**.
-Os folds são resumidos dentro de cada base. Uma vitória exige SERA
-menor que a da melhor correção fixa. O critério prático exploratório
-exige redução relativa de SERA de pelo menos 2% e MAE dentro da
-tolerância de +1% frente à âncora.
+The two executions completed **150 folds and 1.200 reviews each**.
+Folds are summarized within each dataset. A win requires SERA
+less than the best fixed correction. The exploratory practical criterion
+requires relative reduction of SERA of at least 2% and MAE within the
++1% tolerance against anchor.
 
-| Variante seletiva | Vitórias / empates / derrotas | Ganho mediano de SERA | Bases dentro do limite de MAE | Vitórias com ganho ≥ 2% e MAE dentro do limite |
+| Selective variant | Wins / ties / losses | Median SERA gain | Datasets within MAE cap | Wins with ≥ 2% gain and MAE within cap |
 | --- | ---: | ---: | ---: | ---: |
-| V6.0 · efeitos diretos | 15 / 2 / 13 | 0,034% | 27/30 | 2/30 |
-| V6.1 · efeitos fatorados | 19 / 2 / 9 | 0,199% | 28/30 | 8/30 |
+| V6.0 · direct effects | 15 / 2 / 13 | 0.034% | 27/30 | 2/30 |
+| V6.1 · factored effects | 19 / 2 / 9 | 0.199% | 28/30 | 8/30 |
 
-A V6.1 melhorou a SERA em 22 bases frente à âncora estática, com
-ganho mediano de 0,336%. Frente à V6.0, obteve 22 vitórias, dois empates
-e seis derrotas, com ganho mediano de 0,461%. Os controles fixos, a
-âncora e as referências V5 e RF foram idênticos nas duas execuções.
+V6.1 improved SERA in 22 datasets in front of static anchor, with
+Average 0,336% gain. Faced with V6.0, he won 22 wins, two draws
+and six losses, with a median gain of 0,461%.
+anchor and references V5 and RF were identical in both executions.
 
-Na V6.1, a seletiva só por SERA respeitou a tolerância de MAE em 19
-bases e a seletiva com custo respeitou em 28. As violações externas
-diminuíram de 46 para 17 dos 150 folds. A melhor correção fixa violou
-o limite em 29 folds e o respeitou em 24 bases. No resultado por base,
-as duas violações da regra seletiva com custo foram em `pdgfr`
+In V6.1, the selective SERA only respected the tolerance of MAE in 19
+datasets and the selective with cost respected in 28. External violations
+decreased from 46 to 17 of 150 folds. The best fixed correction violated
+the limit in 29 folds and respected it in 24 datasets. In the result by dataset,
+the two violations of the selective rule with cost were in `pdgfr`.
 (+2,11%) e `triazines` (+1,86%).
 
-O intervalo exploratório de 95% do ganho mediano por família, calculado
-por bootstrap sobre as 27 famílias mínimas, foi de **−0,001% a +1,217%**
-na comparação primária da V6.1. O ganho mediano global ficou abaixo
-do limiar prático de 2%. O oráculo com a mesma intensidade obteve
-3,93% de redução mediana de SERA sobre a âncora.
+The exploratory interval of 95% of median family gain, calculated
+by bootstrap on the 27 minimum families, it was **−0,001% to +1,217%**
+in the primary comparison of V6.1. The overall median gain was below
+of the practical threshold of 2%. The oracle with the same intensity obtained
+3,93% median reduction of SERA on anchor.
 
-Para a disciplina, o resultado sustenta uma análise do compromisso entre
-ganho de SERA e piora de MAE. A fatoração melhora descritivamente os
-resultados da versão direta, com ganhos concentrados em parte das bases.
-A V6.1 decorreu do diagnóstico da V6.0 e foi avaliada nas mesmas bases e
-com uma semente. Uma alegação de superioridade para o IJCNN depende de
-replicação com protocolo congelado e bases independentes.
+For the discipline, the result supports an analysis of the commitment between
+SERA gain and worsening of MAE. Factoring improves descriptively
+results of the direct version, with concentrated gains in part of the datasets.
+V6.1 resulted from the diagnosis of V6.0 and was evaluated in the same datasets and
+with a seed. A claim of superiority for IJCNN depends on
+replication with frozen protocol and independent datasets.
 
 ## Reproduzir
 
-Use o Python do projeto com NumPy, pandas, SciPy, scikit-learn e resreg.
-Os protocolos nas pastas de resultados registram as versões efetivas, o
-hash da implementação usada e o hash do protocolo de origem.
-Use o arquivo completo da V5, que contém `traces.npz` em cada fold.
+Use Python for the project with NumPy, pandas, SciPy, scikit-learn and resreg.
+The protocols in the results folders record the actual versions, the
+hash of the implementation used and hash of the source protocol.
+Use the full V5 file, which contains `traces.npz` in each fold.
 
 ```bash
 python -m unittest discover -s tests -p 'test_v6.py' -v
@@ -100,7 +100,7 @@ python meta_des_v6.py \
   --effect-model factorized
 ```
 
-Cada pasta de execução salva protocolo, resumo, métricas por fold e
-por base, comparações agregadas e diferenças pareadas por base.
-As saídas originais estão em [V6.0](../results/v6_0_cache/comparisons.csv)
+Each execution folder saves protocol, summary, metrics per fold and
+by dataset, aggregate comparisons and dataset paired differences.
+The original outputs are in [V6.0](../results/v6_0_cache/comparisons.csv)
 e [V6.1](../results/v6_1_cache/comparisons.csv).
